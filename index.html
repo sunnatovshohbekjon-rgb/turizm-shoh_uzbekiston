@@ -1,950 +1,1897 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
+
 <html lang="uz">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TURIZM_SHOH_UZBEKISTON</title>
-    <style>
-        * { box-sizing: border-box; min-width: 0; }
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            max-width: 100%;
-            overflow-x: hidden;
-            font-family: "Segoe UI", Arial, sans-serif;
-            background: #eef2f6;
-            color: #16202a;
-        }
-        .page-wrap {
-            width: 100%;
-            max-width: 1140px;
-            margin: 0 auto;
-            background: #ffffff;
-            min-height: 100vh;
-            padding: 12px 14px 28px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .search-top {
-            display: flex;
-            align-items: center;
-            width: 100%;
-            border: 1.5px solid #cfd6df;
-            border-radius: 8px;
-            overflow: hidden;
-            background: #fff;
-            margin-bottom: 14px;
-        }
-        .search-top .icon-left {
-            padding: 0 10px;
-            font-size: 15px;
-            color: #333;
-            flex-shrink: 0;
-        }
-        .search-top input {
-            flex: 1;
-            width: 100%;
-            border: none;
-            outline: none;
-            padding: 10px 6px;
-            font-size: 14px;
-        }
-        .search-top button {
-            background: #0b5ed7;
-            color: #fff;
-            border: none;
-            padding: 10px 14px;
-            font-size: 15px;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
 
-        /* BOSH SAHIFA HEADERI */
-        .top-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
-        }
-        .hero-box {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            max-width: 100%;
-        }
-        .hero-box img.emblem {
-            width: 64px;
-            height: 64px;
-            object-fit: contain;
-            flex-shrink: 0;
-        }
-        .hero-title {
-            margin: 0;
-            font-size: 16px;
-            font-weight: 800;
-            letter-spacing: 0.2px;
-            line-height: 1.2;
-            color: #111827;
-            overflow-wrap: anywhere;
-        }
-        .hero-sub {
-            margin: 3px 0 0;
-            font-size: 15px;
-            font-style: italic;
-            font-family: Georgia, "Times New Roman", serif;
-            color: #1f2937;
-        }
-        .lang-menu-row {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 8px;
-            margin-left: auto;
-            position: relative;
-        }
-        .lang-select {
-            border: 1.5px solid #cbd5e1;
-            border-radius: 7px;
-            padding: 6px 8px;
-            font-size: 12.5px;
-            font-weight: 600;
-            background: #fff;
-            color: #111827;
-            cursor: pointer;
-        }
-        .menu-btn {
-            border: 1.5px solid #cbd5e1;
-            border-radius: 7px;
-            background: #fff;
-            font-size: 13px;
-            font-weight: 600;
-            color: #111827;
-            cursor: pointer;
-            padding: 6px 10px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            white-space: nowrap;
-        }
-        .menu-dropdown {
-            display: none;
-            position: absolute;
-            top: 38px;
-            right: 0;
-            background: #fff;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
-            min-width: 205px;
-            z-index: 30;
-            overflow: hidden;
-        }
-        .menu-dropdown a, .menu-dropdown button {
-            display: block;
-            width: 100%;
-            text-align: left;
-            padding: 10px 14px;
-            border: none;
-            background: #fff;
-            color: #111827;
-            text-decoration: none;
-            font-size: 14px;
-            cursor: pointer;
-            border-bottom: 1px solid #f1f5f9;
-        }
-        .menu-dropdown a:last-child, .menu-dropdown button:last-child {
-            border-bottom: none;
-        }
-        .menu-dropdown a:hover, .menu-dropdown button:hover {
-            background: #f1f5f9;
-        }
+<meta charset="UTF-8">
 
-        /* 6 TA BO'LIM TUGMALARI */
-        .cat-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 7px;
-            margin-bottom: 14px;
-            width: 100%;
-        }
-        .cat-btn {
-            width: 100%;
-            border: 1.5px solid #cfd6df;
-            border-radius: 7px;
-            background: #fff;
-            padding: 7px 5px;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            font-size: 10.5px;
-            font-weight: 700;
-            color: #111827;
-            cursor: pointer;
-            text-align: left;
-            min-height: 48px;
-            line-height: 1.15;
-            overflow: hidden;
-            overflow-wrap: anywhere;
-        }
-        .cat-btn:hover {
-            border-color: #0b5ed7;
-            background: #f8fbff;
-        }
-        .cat-ico {
-            font-size: 15px;
-            flex-shrink: 0;
-        }
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        /* BOSH SAHIFA 4 TA RASM */
-        .showcase-4 {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-            margin-bottom: 14px;
-            width: 100%;
-        }
-        .show-card {
-            border: 1.5px solid #d5dce5;
-            border-radius: 9px;
-            background: #fff;
-            overflow: hidden;
-            cursor: pointer;
-        }
-        .show-card img {
-            width: 100%;
-            height: 120px;
-            object-fit: cover;
-            display: block;
-        }
-        .show-caption {
-            padding: 8px 6px;
-            text-align: center;
-            font-size: 12px;
-            font-weight: 700;
-            color: #111827;
-            line-height: 1.25;
-            overflow-wrap: anywhere;
-        }
+<title>TURIZM_SHOH_UZBEKISTON</title>
 
-        /* BO'LIM ICHKI SAHIFASI (YANGI MAKET) */
-        .sec-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-        .back-pill {
-            border: 1.5px solid #cbd5e1;
-            background: #fff;
-            color: #111827;
-            padding: 7px 12px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .sec-brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .sec-brand img {
-            width: 56px;
-            height: 56px;
-            object-fit: contain;
-            flex-shrink: 0;
-        }
-        .sec-brand-title {
-            margin: 0;
-            font-size: 15px;
-            font-weight: 800;
-            color: #111827;
-            line-height: 1.15;
-        }
-        .sec-brand-sub {
-            margin: 2px 0 0;
-            font-size: 13.5px;
-            font-weight: 700;
-            color: #1e293b;
-        }
-        .sec-brand-tag {
-            margin: 2px 0 0;
-            font-size: 12.5px;
-            font-style: italic;
-            font-family: Georgia, "Times New Roman", serif;
-            color: #475569;
-        }
+<style>
 
-        .reg-carousel-title {
-            margin: 0 0 10px;
-            font-size: 15px;
-            font-weight: 700;
-            color: #111827;
-        }
-        .reg-carousel {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 8px;
-            margin-bottom: 14px;
-            scrollbar-width: thin;
-        }
-        .reg-chip {
-            flex: 0 0 auto;
-            min-width: 138px;
-            max-width: 165px;
-            border: 1.5px solid #d1d5db;
-            border-radius: 9px;
-            background: #fff;
-            padding: 7px 9px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            text-align: left;
-        }
-        .reg-chip.active {
-            border: 2px solid #64748b;
-            background: #f8fafc;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-        }
-        .reg-chip img {
-            width: 34px;
-            height: 34px;
-            border-radius: 6px;
-            object-fit: cover;
-            flex-shrink: 0;
-        }
-        .reg-chip-text {
-            font-size: 11.5px;
-            font-weight: 700;
-            color: #111827;
-            line-height: 1.2;
-        }
-        .reg-chip-count {
-            display: block;
-            font-size: 10px;
-            font-weight: 500;
-            color: #64748b;
-            margin-top: 2px;
-        }
+* { box-sizing: border-box; min-width: 0; }
 
-        .sec-list-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 12px;
-            flex-wrap: wrap;
-        }
-        .sec-list-bar h3 {
-            margin: 0;
-            font-size: 15px;
-            font-weight: 700;
-            color: #111827;
-        }
-        .add-outline-btn {
-            border: 1.5px solid #cbd5e1;
-            background: #fff;
-            color: #1e293b;
-            padding: 6px 11px;
-            border-radius: 7px;
-            font-size: 12.5px;
-            font-weight: 600;
-            text-decoration: none;
-            white-space: nowrap;
-        }
+html, body {
 
-        .empty-card {
-            border: 1.5px dashed #cbd5e1;
-            border-radius: 12px;
-            background: #fafbfc;
-            padding: 36px 16px;
-            text-align: center;
-            margin-bottom: 16px;
-        }
-        .empty-ico {
-            font-size: 38px;
-            color: #94a3b8;
-            margin-bottom: 10px;
-        }
-        .empty-title {
-            margin: 0 0 6px;
-            font-size: 15px;
-            font-weight: 700;
-            color: #1e293b;
-        }
-        .empty-sub {
-            margin: 0 0 16px;
-            font-size: 12.5px;
-            color: #64748b;
-        }
-        .add-primary-btn {
-            display: inline-block;
-            background: #1d3b66;
-            color: #fff;
-            text-decoration: none;
-            padding: 9px 18px;
-            border-radius: 7px;
-            font-size: 13px;
-            font-weight: 600;
-        }
+margin: 0;
 
-        .items-list {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-        .place-card {
-            background: #fff;
-            border: 1.5px solid #dbe2ea;
-            border-radius: 9px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .place-card img {
-            width: 100%;
-            height: 175px;
-            object-fit: cover;
-            display: block;
-        }
-        .place-body {
-            padding: 12px;
-        }
-        .place-body small {
-            color: #0b5ed7;
-            font-weight: 700;
-        }
-        .place-body h4 {
-            margin: 5px 0;
-            font-size: 15.5px;
-        }
-        .place-body p {
-            margin: 0;
-            font-size: 13px;
-            color: #475569;
-        }
-        .price-tag {
-            display: inline-block;
-            margin-top: 8px;
-            padding: 5px 9px;
-            background: #fef3c7;
-            color: #92400e;
-            border-radius: 6px;
-            font-size: 12.5px;
-            font-weight: 700;
-        }
-        .place-foot {
-            padding: 0 12px 12px;
-        }
-        .map-link {
-            display: block;
-            text-align: center;
-            padding: 8px 12px;
-            background: #15803d;
-            color: #fff;
-            text-decoration: none;
-            border-radius: 7px;
-            font-size: 13px;
-            font-weight: 600;
-        }
+padding: 0;
 
-        .footer-divider {
-            height: 3px;
-            background: #0b3d7a;
-            margin: 14px 0 10px;
-            border-radius: 2px;
-        }
-        .footer-box {
-            text-align: center;
-        }
-        .footer-top {
-            font-size: 13px;
-            font-weight: 800;
-            color: #111827;
-            letter-spacing: 0.3px;
-        }
-        .footer-place {
-            margin-top: 3px;
-            font-size: 19px;
-            font-style: italic;
-            font-family: Georgia, "Times New Roman", serif;
-            color: #111827;
-        }
+width: 100%;
 
-        @media (min-width: 768px) {
-            .page-wrap { padding: 24px 32px 36px; }
-            .hero-box img.emblem { width: 92px; height: 92px; }
-            .hero-title { font-size: 25px; }
-            .hero-sub { font-size: 21px; }
-            .cat-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-            .cat-btn {
-                flex-direction: column;
-                justify-content: center;
-                text-align: center;
-                padding: 14px 8px;
-                font-size: 13px;
-                min-height: 82px;
-            }
-            .cat-ico { font-size: 24px; }
-            .showcase-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-            .show-card img { height: 175px; }
-            .items-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-        }
-    </style>
+max-width: 100%;
+
+overflow-x: hidden;
+
+font-family: "Segoe UI", Arial, sans-serif;
+
+background: #eef2f6;
+
+color: #16202a;
+
+}
+
+.page-wrap {
+
+width: 100%;
+
+max-width: 1140px;
+
+margin: 0 auto;
+
+background: #ffffff;
+
+min-height: 100vh;
+
+padding: 12px 14px 28px;
+
+display: flex;
+
+flex-direction: column;
+
+justify-content: space-between;
+
+}
+
+.search-top {
+
+display: flex;
+
+align-items: center;
+
+width: 100%;
+
+border: 1.5px solid #cfd6df;
+
+border-radius: 8px;
+
+overflow: hidden;
+
+background: #fff;
+
+margin-bottom: 14px;
+
+}
+
+.search-top .icon-left {
+
+padding: 0 10px;
+
+font-size: 15px;
+
+color: #333;
+
+flex-shrink: 0;
+
+}
+
+.search-top input {
+
+flex: 1;
+
+width: 100%;
+
+border: none;
+
+outline: none;
+
+padding: 10px 6px;
+
+font-size: 14px;
+
+}
+
+.search-top button {
+
+background: #0b5ed7;
+
+color: #fff;
+
+border: none;
+
+padding: 10px 14px;
+
+font-size: 15px;
+
+cursor: pointer;
+
+flex-shrink: 0;
+
+}
+
+
+
+/* BOSH SAHIFA HEADERI */
+
+.top-header {
+
+display: flex;
+
+justify-content: space-between;
+
+align-items: center;
+
+gap: 10px;
+
+flex-wrap: wrap;
+
+margin-bottom: 12px;
+
+}
+
+.hero-box {
+
+display: flex;
+
+align-items: center;
+
+gap: 10px;
+
+max-width: 100%;
+
+}
+
+.hero-box img.emblem {
+
+width: 64px;
+
+height: 64px;
+
+object-fit: contain;
+
+flex-shrink: 0;
+
+}
+
+.hero-title {
+
+margin: 0;
+
+font-size: 16px;
+
+font-weight: 800;
+
+letter-spacing: 0.2px;
+
+line-height: 1.2;
+
+color: #111827;
+
+overflow-wrap: anywhere;
+
+}
+
+.hero-sub {
+
+margin: 3px 0 0;
+
+font-size: 15px;
+
+font-style: italic;
+
+font-family: Georgia, "Times New Roman", serif;
+
+color: #1f2937;
+
+}
+
+.lang-menu-row {
+
+display: flex;
+
+justify-content: flex-end;
+
+align-items: center;
+
+gap: 8px;
+
+margin-left: auto;
+
+position: relative;
+
+}
+
+.lang-select {
+
+border: 1.5px solid #cbd5e1;
+
+border-radius: 7px;
+
+padding: 6px 8px;
+
+font-size: 12.5px;
+
+font-weight: 600;
+
+background: #fff;
+
+color: #111827;
+
+cursor: pointer;
+
+}
+
+.menu-btn {
+
+border: 1.5px solid #cbd5e1;
+
+border-radius: 7px;
+
+background: #fff;
+
+font-size: 13px;
+
+font-weight: 600;
+
+color: #111827;
+
+cursor: pointer;
+
+padding: 6px 10px;
+
+display: flex;
+
+align-items: center;
+
+gap: 5px;
+
+white-space: nowrap;
+
+}
+
+.menu-dropdown {
+
+display: none;
+
+position: absolute;
+
+top: 38px;
+
+right: 0;
+
+background: #fff;
+
+border: 1px solid #cbd5e1;
+
+border-radius: 8px;
+
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+
+min-width: 205px;
+
+z-index: 30;
+
+overflow: hidden;
+
+}
+
+.menu-dropdown a, .menu-dropdown button {
+
+display: block;
+
+width: 100%;
+
+text-align: left;
+
+padding: 10px 14px;
+
+border: none;
+
+background: #fff;
+
+color: #111827;
+
+text-decoration: none;
+
+font-size: 14px;
+
+cursor: pointer;
+
+border-bottom: 1px solid #f1f5f9;
+
+}
+
+.menu-dropdown a:last-child, .menu-dropdown button:last-child {
+
+border-bottom: none;
+
+}
+
+.menu-dropdown a:hover, .menu-dropdown button:hover {
+
+background: #f1f5f9;
+
+}
+
+
+
+/* 6 TA BO'LIM TUGMALARI */
+
+.cat-grid {
+
+display: grid;
+
+grid-template-columns: repeat(3, minmax(0, 1fr));
+
+gap: 7px;
+
+margin-bottom: 14px;
+
+width: 100%;
+
+}
+
+.cat-btn {
+
+width: 100%;
+
+border: 1.5px solid #cfd6df;
+
+border-radius: 7px;
+
+background: #fff;
+
+padding: 7px 5px;
+
+display: flex;
+
+align-items: center;
+
+gap: 4px;
+
+font-size: 10.5px;
+
+font-weight: 700;
+
+color: #111827;
+
+cursor: pointer;
+
+text-align: left;
+
+min-height: 48px;
+
+line-height: 1.15;
+
+overflow: hidden;
+
+overflow-wrap: anywhere;
+
+}
+
+.cat-btn:hover {
+
+border-color: #0b5ed7;
+
+background: #f8fbff;
+
+}
+
+.cat-ico {
+
+font-size: 15px;
+
+flex-shrink: 0;
+
+}
+
+
+
+/* BOSH SAHIFA 4 TA RASM */
+
+.showcase-4 {
+
+display: grid;
+
+grid-template-columns: repeat(2, minmax(0, 1fr));
+
+gap: 10px;
+
+margin-bottom: 14px;
+
+width: 100%;
+
+}
+
+.show-card {
+
+border: 1.5px solid #d5dce5;
+
+border-radius: 9px;
+
+background: #fff;
+
+overflow: hidden;
+
+cursor: pointer;
+
+}
+
+.show-card img {
+
+width: 100%;
+
+height: 120px;
+
+object-fit: cover;
+
+display: block;
+
+}
+
+.show-caption {
+
+padding: 8px 6px;
+
+text-align: center;
+
+font-size: 12px;
+
+font-weight: 700;
+
+color: #111827;
+
+line-height: 1.25;
+
+overflow-wrap: anywhere;
+
+}
+
+
+
+/* BO'LIM ICHKI SAHIFASI (YANGI MAKET) */
+
+.sec-header {
+
+display: flex;
+
+align-items: center;
+
+gap: 12px;
+
+margin-bottom: 16px;
+
+}
+
+.back-pill {
+
+border: 1.5px solid #cbd5e1;
+
+background: #fff;
+
+color: #111827;
+
+padding: 7px 12px;
+
+border-radius: 8px;
+
+font-size: 13px;
+
+font-weight: 700;
+
+cursor: pointer;
+
+white-space: nowrap;
+
+flex-shrink: 0;
+
+}
+
+.sec-brand {
+
+display: flex;
+
+align-items: center;
+
+gap: 10px;
+
+}
+
+.sec-brand img {
+
+width: 56px;
+
+height: 56px;
+
+object-fit: contain;
+
+flex-shrink: 0;
+
+}
+
+.sec-brand-title {
+
+margin: 0;
+
+font-size: 15px;
+
+font-weight: 800;
+
+color: #111827;
+
+line-height: 1.15;
+
+}
+
+.sec-brand-sub {
+
+margin: 2px 0 0;
+
+font-size: 13.5px;
+
+font-weight: 700;
+
+color: #1e293b;
+
+}
+
+.sec-brand-tag {
+
+margin: 2px 0 0;
+
+font-size: 12.5px;
+
+font-style: italic;
+
+font-family: Georgia, "Times New Roman", serif;
+
+color: #475569;
+
+}
+
+
+
+.reg-carousel-title {
+
+margin: 0 0 10px;
+
+font-size: 15px;
+
+font-weight: 700;
+
+color: #111827;
+
+}
+
+.reg-carousel {
+
+display: flex;
+
+gap: 8px;
+
+overflow-x: auto;
+
+padding-bottom: 8px;
+
+margin-bottom: 14px;
+
+scrollbar-width: thin;
+
+}
+
+.reg-chip {
+
+flex: 0 0 auto;
+
+min-width: 138px;
+
+max-width: 165px;
+
+border: 1.5px solid #d1d5db;
+
+border-radius: 9px;
+
+background: #fff;
+
+padding: 7px 9px;
+
+display: flex;
+
+align-items: center;
+
+gap: 8px;
+
+cursor: pointer;
+
+text-align: left;
+
+}
+
+.reg-chip.active {
+
+border: 2px solid #64748b;
+
+background: #f8fafc;
+
+box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+
+}
+
+.reg-chip img {
+
+width: 34px;
+
+height: 34px;
+
+border-radius: 6px;
+
+object-fit: cover;
+
+flex-shrink: 0;
+
+}
+
+.reg-chip-text {
+
+font-size: 11.5px;
+
+font-weight: 700;
+
+color: #111827;
+
+line-height: 1.2;
+
+}
+
+.reg-chip-count {
+
+display: block;
+
+font-size: 10px;
+
+font-weight: 500;
+
+color: #64748b;
+
+margin-top: 2px;
+
+}
+
+
+
+.sec-list-bar {
+
+display: flex;
+
+justify-content: space-between;
+
+align-items: center;
+
+gap: 8px;
+
+margin-bottom: 12px;
+
+flex-wrap: wrap;
+
+}
+
+.sec-list-bar h3 {
+
+margin: 0;
+
+font-size: 15px;
+
+font-weight: 700;
+
+color: #111827;
+
+}
+
+.add-outline-btn {
+
+border: 1.5px solid #cbd5e1;
+
+background: #fff;
+
+color: #1e293b;
+
+padding: 6px 11px;
+
+border-radius: 7px;
+
+font-size: 12.5px;
+
+font-weight: 600;
+
+text-decoration: none;
+
+white-space: nowrap;
+
+}
+
+
+
+.empty-card {
+
+border: 1.5px dashed #cbd5e1;
+
+border-radius: 12px;
+
+background: #fafbfc;
+
+padding: 36px 16px;
+
+text-align: center;
+
+margin-bottom: 16px;
+
+}
+
+.empty-ico {
+
+font-size: 38px;
+
+color: #94a3b8;
+
+margin-bottom: 10px;
+
+}
+
+.empty-title {
+
+margin: 0 0 6px;
+
+font-size: 15px;
+
+font-weight: 700;
+
+color: #1e293b;
+
+}
+
+.empty-sub {
+
+margin: 0 0 16px;
+
+font-size: 12.5px;
+
+color: #64748b;
+
+}
+
+.add-primary-btn {
+
+display: inline-block;
+
+background: #1d3b66;
+
+color: #fff;
+
+text-decoration: none;
+
+padding: 9px 18px;
+
+border-radius: 7px;
+
+font-size: 13px;
+
+font-weight: 600;
+
+}
+
+
+
+.items-list {
+
+display: grid;
+
+grid-template-columns: minmax(0, 1fr);
+
+gap: 12px;
+
+margin-bottom: 16px;
+
+}
+
+.place-card {
+
+background: #fff;
+
+border: 1.5px solid #dbe2ea;
+
+border-radius: 9px;
+
+overflow: hidden;
+
+display: flex;
+
+flex-direction: column;
+
+justify-content: space-between;
+
+}
+
+.place-card img {
+
+width: 100%;
+
+height: 175px;
+
+object-fit: cover;
+
+display: block;
+
+}
+
+.place-body {
+
+padding: 12px;
+
+}
+
+.place-body small {
+
+color: #0b5ed7;
+
+font-weight: 700;
+
+}
+
+.place-body h4 {
+
+margin: 5px 0;
+
+font-size: 15.5px;
+
+}
+
+.place-body p {
+
+margin: 0;
+
+font-size: 13px;
+
+color: #475569;
+
+}
+
+.price-tag {
+
+display: inline-block;
+
+margin-top: 8px;
+
+padding: 5px 9px;
+
+background: #fef3c7;
+
+color: #92400e;
+
+border-radius: 6px;
+
+font-size: 12.5px;
+
+font-weight: 700;
+
+}
+
+.place-foot {
+
+padding: 0 12px 12px;
+
+}
+
+.map-link {
+
+display: block;
+
+text-align: center;
+
+padding: 8px 12px;
+
+background: #15803d;
+
+color: #fff;
+
+text-decoration: none;
+
+border-radius: 7px;
+
+font-size: 13px;
+
+font-weight: 600;
+
+}
+
+
+
+.footer-divider {
+
+height: 3px;
+
+background: #0b3d7a;
+
+margin: 14px 0 10px;
+
+border-radius: 2px;
+
+}
+
+.footer-box {
+
+text-align: center;
+
+}
+
+.footer-top {
+
+font-size: 13px;
+
+font-weight: 800;
+
+color: #111827;
+
+letter-spacing: 0.3px;
+
+}
+
+.footer-place {
+
+margin-top: 3px;
+
+font-size: 19px;
+
+font-style: italic;
+
+font-family: Georgia, "Times New Roman", serif;
+
+color: #111827;
+
+}
+
+
+
+@media (min-width: 768px) {
+
+.page-wrap { padding: 24px 32px 36px; }
+
+.hero-box img.emblem { width: 92px; height: 92px; }
+
+.hero-title { font-size: 25px; }
+
+.hero-sub { font-size: 21px; }
+
+.cat-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+
+.cat-btn {
+
+flex-direction: column;
+
+justify-content: center;
+
+text-align: center;
+
+padding: 14px 8px;
+
+font-size: 13px;
+
+min-height: 82px;
+
+}
+
+.cat-ico { font-size: 24px; }
+
+.showcase-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+.show-card img { height: 175px; }
+
+.items-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+}
+
+</style>
+
 </head>
+
 <body>
-    <div class="page-wrap">
-        <div>
-            <form class="search-top" onsubmit="event.preventDefault(); onSearchSubmit();">
-                <span class="icon-left">🔍</span>
-                <input type="text" id="qInput" placeholder="Qidiruv..." oninput="onSearchLive()">
-                <button type="submit" aria-label="Qidirish">🔍</button>
-            </form>
 
-            <!-- 1. BOSH SAHIFA KO'RINISHI -->
-            <div id="homeView">
-                <div class="top-header">
-                    <div class="hero-box">
-                        <img class="emblem" src="images/gerb.png" alt="Gerb" onerror="this.style.display='none'">
-                        <div>
-                            <h1 class="hero-title">TURIZM_SHOH_UZBEKISTON</h1>
-                            <p class="hero-sub" id="welcomeText">O'zbekistonga xush kelibiz!</p>
-                        </div>
-                    </div>
+<div class="page-wrap">
 
-                    <div class="lang-menu-row">
-                        <select id="langSelect" class="lang-select" onchange="applyLang()">
-                            <option value="uz">🌐 O'zbek</option>
-                            <option value="ru">🌐 Русский</option>
-                            <option value="en">🌐 English</option>
-                        </select>
+<div>
 
-                        <button type="button" class="menu-btn" onclick="toggleMenu()">
-                            <span>☰</span>
-                            <span id="menuLabel">Menyu</span>
-                        </button>
+<form class="search-top" onsubmit="event.preventDefault(); onSearchSubmit();">
 
-                        <div class="menu-dropdown" id="menuDropdown">
-                            <button type="button" onclick="openSection('obidalar')">🏛️ Tarixiy Obidalar</button>
-                            <button type="button" onclick="openSection('mehmonxonalar')">🛏️ Mehmonxonalar</button>
-                            <button type="button" onclick="openSection('kafe')">🍽️ Kafe va Restoranlar</button>
-                            <button type="button" onclick="openSection('transport')">🚌 Transport Bo'limi</button>
-                            <button type="button" onclick="openSection('muzeylar')">🏛️ Muzeylar</button>
-                            <button type="button" onclick="openSection('hunarmandchilik')">🏺 Hunarmandchilik</button>
-                            <a href="admin.html">🔐 Admin Panel</a>
-                        </div>
-                    </div>
-                </div>
+<span class="icon-left">🔍</span>
 
-                <div class="cat-grid">
-                    <button type="button" class="cat-btn" onclick="openSection('obidalar')">
-                        <span class="cat-ico">🏛️</span>
-                        <span id="cat-obidalar">Tarixiy Obidalar</span>
-                    </button>
-                    <button type="button" class="cat-btn" onclick="openSection('mehmonxonalar')">
-                        <span class="cat-ico">🛏️</span>
-                        <span id="cat-mehmonxonalar">Mehmonxonalar</span>
-                    </button>
-                    <button type="button" class="cat-btn" onclick="openSection('kafe')">
-                        <span class="cat-ico">🍽️</span>
-                        <span id="cat-kafe">Kafe va Restoranlar</span>
-                    </button>
-                    <button type="button" class="cat-btn" onclick="openSection('transport')">
-                        <span class="cat-ico">🚌</span>
-                        <span id="cat-transport">Transport Bo'limi</span>
-                    </button>
-                    <button type="button" class="cat-btn" onclick="openSection('muzeylar')">
-                        <span class="cat-ico">🏛️</span>
-                        <span id="cat-muzeylar">Muzeylar</span>
-                    </button>
-                    <button type="button" class="cat-btn" onclick="openSection('hunarmandchilik')">
-                        <span class="cat-ico">🏺</span>
-                        <span id="cat-hunarmandchilik">Hunarmandchilik</span>
-                    </button>
-                </div>
+<input type="text" id="qInput" placeholder="Qidiruv..." oninput="onSearchLive()">
 
-                <div class="showcase-4">
-                    <div class="show-card" onclick="openSection('obidalar')">
-                        <img src="images/oqsoroy.jpg" alt="Oqsaroy va Amir Temur haykali">
-                        <div class="show-caption" id="cap-1">Oqsaroy va Amir Temur haykali — Shahrisabz</div>
-                    </div>
-                    <div class="show-card" onclick="openSection('transport')">
-                        <img src="images/xarita.jpg" alt="O'zbekiston xaritasi">
-                        <div class="show-caption" id="cap-2">O'zbekiston xaritasi</div>
-                    </div>
-                    <div class="show-card" onclick="openSection('muzeylar')">
-                        <img src="images/muzey.jpg" alt="Muzeylar — Shahrisabz">
-                        <div class="show-caption" id="cap-3">Muzeylar — Shahrisabz</div>
-                    </div>
-                    <div class="show-card" onclick="openSection('hunarmandchilik')">
-                        <img src="images/hunarmand.jpg" alt="Hunarmandchilik — Shahrisabz">
-                        <div class="show-caption" id="cap-4">Hunarmandchilik — Shahrisabz</div>
-                    </div>
-                </div>
-            </div>
+<button type="submit" aria-label="Qidirish">🔍</button>
 
-            <!-- 2. BO'LIM ICHKI SAHIFASI (TARIXIY OBIDALAR, MEHMONXONALAR VA BOSHQA BO'LIMLAR) -->
-            <div id="sectionView" style="display:none;">
-                <div class="sec-header">
-                    <button type="button" class="back-pill" onclick="goHome()">← Orqaga</button>
-                    <div class="sec-brand">
-                        <img src="images/gerb.png" alt="Gerb" onerror="this.style.display='none'">
-                        <div>
-                            <h2 class="sec-brand-title">TURIZM_SHOH_UZBEKISTON</h2>
-                            <div class="sec-brand-sub" id="secSubtitle">Tarixiy Obidalar — 12 viloyat</div>
-                            <div class="sec-brand-tag" id="secTagline">O'zbekistonning eng mashhur tarixiy yodgorliklari</div>
-                        </div>
-                    </div>
-                </div>
+</form>
 
-                <h4 class="reg-carousel-title" id="carouselHeading">Viloyatlar bo'yicha obidalar</h4>
-                <div class="reg-carousel" id="regionCarousel"></div>
 
-                <div class="sec-list-bar">
-                    <h3 id="selectedRegionHeading">Samarqand viloyati obidalari</h3>
-                    
-                </div>
 
-                <div id="sectionContent"></div>
-            </div>
-        </div>
+<!-- 1. BOSH SAHIFA KO'RINISHI -->
 
-        <div>
-            <div class="footer-divider"></div>
-            <div class="footer-box">
-                <div class="footer-top">2026. TURIZM_SHOH_UZBEKISTON</div>
-                <div class="footer-place" id="footerPlace">Qashqadaryo viloyati Shahrisabz</div>
-            </div>
-        </div>
-    </div>
+<div id="homeView">
 
-    <script>
-        const REGIONS_12 = [
-            { name: "Samarqand viloyati", thumb: "images/registon.jpg" },
-            { name: "Qashqadaryo viloyati", thumb: "images/oqsoroy.jpg" },
-            { name: "Buxoro viloyati", thumb: "https://upload.wikimedia.org/wikipedia/commons/6/69/Ark_of_Bukhara_2023.9.jpg" },
-            { name: "Xorazm viloyati", thumb: "images/oqsoroy.jpg" },
-            { name: "Toshkent viloyati", thumb: "images/xarita.jpg" },
-            { name: "Farg'ona viloyati", thumb: "images/hunarmand.jpg" },
-            { name: "Andijon viloyati", thumb: "images/muzey.jpg" },
-            { name: "Namangan viloyati", thumb: "images/hunarmand.jpg" },
-            { name: "Surxondaryo viloyati", thumb: "images/oqsoroy.jpg" },
-            { name: "Navoiy viloyati", thumb: "images/xarita.jpg" },
-            { name: "Jizzax viloyati", thumb: "images/muzey.jpg" },
-            { name: "Sirdaryo viloyati", thumb: "images/xarita.jpg" }
-        ];
+<div class="top-header">
 
-        const SECTION_META = {
-            obidalar: {
-                title: "Tarixiy Obidalar",
-                tagline: "O'zbekistonning eng mashhur tarixiy yodgorliklari",
-                carouselTitle: "Viloyatlar bo'yicha tarixiy obidalar",
-                plural: "obidalari",
-                emptyWord: "tarixiy obidalar",
-                addLabel: "+ Obida qo'shish",
-                icon: "🏛️"
-            },
-            mehmonxonalar: {
-                title: "Mehmonxonalar",
-                tagline: "O'zbekistondagi eng yaxshi mehmonxonalar",
-                carouselTitle: "Viloyatlar bo'yicha mehmonxonalar",
-                plural: "mehmonxonalari",
-                emptyWord: "mehmonxonalar",
-                addLabel: "+ Mehmonxona qo'shish",
-                icon: "🏨"
-            },
-            kafe: {
-                title: "Kafe va Restoranlar",
-                tagline: "Milliy va zamonaviy taomlar maskanlari",
-                carouselTitle: "Viloyatlar bo'yicha kafe va restoranlar",
-                plural: "kafe va restoranlari",
-                emptyWord: "kafe va restoranlar",
-                addLabel: "+ Kafe qo'shish",
-                icon: "🍽️"
-            },
-            transport: {
-                title: "Transport Bo'limi",
-                tagline: "Shaharlararo qulay yo'nalishlar va narxlar",
-                carouselTitle: "Viloyatlar bo'yicha transport qatnovlari",
-                plural: "transport yo'nalishlari",
-                emptyWord: "transport yo'nalishlari",
-                addLabel: "+ Transport qo'shish",
-                icon: "🚌"
-            },
-            muzeylar: {
-                title: "Muzeylar",
-                tagline: "Boy tarix va madaniy meros ko'rgazmalari",
-                carouselTitle: "Viloyatlar bo'yicha muzeylar",
-                plural: "muzeylari",
-                emptyWord: "muzeylar",
-                addLabel: "+ Muzey qo'shish",
-                icon: "🏛️"
-            },
-            hunarmandchilik: {
-                title: "Hunarmandchilik",
-                tagline: "Milliy kashtachilik, kulolchilik va usta hunarmandlar",
-                carouselTitle: "Viloyatlar bo'yicha hunarmandchilik",
-                plural: "hunarmandchilik ustaxonalari",
-                emptyWord: "hunarmandchilik obyektlari",
-                addLabel: "+ Ustaxona qo'shish",
-                icon: "🏺"
-            }
-        };
+<div class="hero-box">
 
-        const DEFAULT_ITEMS = [
-            { id: 1, section: "obidalar", region: "Qashqadaryo viloyati", name: "Oqsaroy va Amir Temur haykali — Shahrisabz", info: "Shahrisabz shahri — Amir Temur davri me'moriy yodgorligi", price: "", image: "images/oqsoroy.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.0566,66.8289" },
-            { id: 2, section: "obidalar", region: "Qashqadaryo viloyati", name: "Dorut Tilovat majmuasi", info: "Shahrisabz shahri — Ko'k gumbaz va tarixiy maqbaralar majmuasi", price: "", image: "images/dorut_tilovat.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.0512,66.8261" },
-            { id: 3, section: "obidalar", region: "Buxoro viloyati", name: "Buxoro Arki (Ark qal'asi)", info: "Buxoro shahri — qadimiy Ark qal'asi va hukmdorlar qarorgohi", price: "", image: "https://upload.wikimedia.org/wikipedia/commons/6/69/Ark_of_Bukhara_2023.9.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.7778,64.4106" },
-            { id: 4, section: "mehmonxonalar", region: "Qashqadaryo viloyati", name: "Shahrisabz Boutique Hotel", info: "Shahrisabz markazi — qulay mehmonxona xizmatlari", price: "250 000 so'mdan", image: "images/mehmonxona.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+Boutique+Hotel" },
-            { id: 5, section: "kafe", region: "Qashqadaryo viloyati", name: "Hisor Milliy Taomlari", info: "Shahrisabz — an'anaviy milliy taomlar va restoran", price: "", image: "images/kafe.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+milliy+taomlar" },
-            { id: 6, section: "transport", region: "Qashqadaryo viloyati", name: "Shahrisabz — Qarshi / Samarqand qatnovi", info: "Shaharlararo transport va sayohat yo'nalishlari", price: "25 000 so'mdan", image: "images/xarita.jpg", fallback: "images/xarita.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+avtovokzal" },
-            { id: 7, section: "muzeylar", region: "Qashqadaryo viloyati", name: "Muzeylar — Shahrisabz", info: "Tarix va madaniyat muzeyi eksponatlari", price: "", image: "images/muzey.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+muzeyi" },
-            { id: 8, section: "hunarmandchilik", region: "Qashqadaryo viloyati", name: "Hunarmandchilik — Shahrisabz", info: "Milliy kashtachilik, yog'och o'ymakorligi va kulolchilik", price: "", image: "images/hunarmand.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+hunarmandchilik" }
-        ];
+<img class="emblem" src="images/gerb.png" alt="Gerb" onerror="this.style.display='none'">
 
-        const I18N = {
-            uz: {
-                searchPh: "Qidiruv...",
-                welcome: "O'zbekistonga xush kelibiz!",
-                menu: "Menyu",
-                obidalar: "Tarixiy Obidalar",
-                mehmonxonalar: "Mehmonxonalar",
-                kafe: "Kafe va Restoranlar",
-                transport: "Transport Bo'limi",
-                muzeylar: "Muzeylar",
-                hunarmandchilik: "Hunarmandchilik",
-                cap1: "Oqsaroy va Amir Temur haykali — Shahrisabz",
-                cap2: "O'zbekiston xaritasi",
-                cap3: "Muzeylar — Shahrisabz",
-                cap4: "Hunarmandchilik — Shahrisabz",
-                footerPlace: "Qashqadaryo viloyati Shahrisabz",
-                mapBtn: "📍 Lakatsiya (Xarita)",
-                pricePrefix: "Narx: "
-            },
-            ru: {
-                searchPh: "Поиск...",
-                welcome: "Добро пожаловать в Узбекистан!",
-                menu: "Меню",
-                obidalar: "Исторические памятники",
-                mehmonxonalar: "Гостиницы",
-                kafe: "Кафе и рестораны",
-                transport: "Транспортный отдел",
-                muzeylar: "Музеи",
-                hunarmandchilik: "Ремесленничество",
-                cap1: "Оксарой и памятник Амира Темура — Шахрисабз",
-                cap2: "Карта Узбекистана",
-                cap3: "Музеи — Шахрисабз",
-                cap4: "Ремесленничество — Шахрисабз",
-                footerPlace: "Кашкадарьинская область, Шахрисабз",
-                mapBtn: "📍 Локация (Карта)",
-                pricePrefix: "Цена: "
-            },
-            en: {
-                searchPh: "Search...",
-                welcome: "Welcome to Uzbekistan!",
-                menu: "Menu",
-                obidalar: "Historical Monuments",
-                mehmonxonalar: "Hotels",
-                kafe: "Cafes & Restaurants",
-                transport: "Transport Section",
-                muzeylar: "Museums",
-                hunarmandchilik: "Crafts",
-                cap1: "Oqsaroy & Amir Temur Monument — Shahrisabz",
-                cap2: "Map of Uzbekistan",
-                cap3: "Museums — Shahrisabz",
-                cap4: "Crafts — Shahrisabz",
-                footerPlace: "Kashkadarya Region, Shahrisabz",
-                mapBtn: "📍 Location (Map)",
-                pricePrefix: "Price: "
-            }
-        };
+<div>
 
-        let currentSection = "";
-        let selectedRegion = "Qashqadaryo viloyati";
+<h1 class="hero-title">TURIZM_SHOH_UZBEKISTON</h1>
 
-        function getLangPack() {
-            const code = document.getElementById("langSelect").value || "uz";
-            return I18N[code] || I18N.uz;
-        }
+<p class="hero-sub" id="welcomeText">O'zbekistonga xush kelibiz!</p>
 
-        function applyLang() {
-            const t = getLangPack();
-            document.getElementById("welcomeText").textContent = t.welcome;
-            document.getElementById("menuLabel").textContent = t.menu;
-            document.getElementById("cat-obidalar").textContent = t.obidalar;
-            document.getElementById("cat-mehmonxonalar").textContent = t.mehmonxonalar;
-            document.getElementById("cat-kafe").textContent = t.kafe;
-            document.getElementById("cat-transport").textContent = t.transport;
-            document.getElementById("cat-muzeylar").textContent = t.muzeylar;
-            document.getElementById("cat-hunarmandchilik").textContent = t.hunarmandchilik;
-            document.getElementById("cap-1").textContent = t.cap1;
-            document.getElementById("cap-2").textContent = t.cap2;
-            document.getElementById("cap-3").textContent = t.cap3;
-            document.getElementById("cap-4").textContent = t.cap4;
-            document.getElementById("footerPlace").textContent = t.footerPlace;
-            if (!currentSection) {
-                document.getElementById("qInput").placeholder = t.searchPh;
-            }
-        }
+</div>
 
-        function toggleMenu() {
-            const dd = document.getElementById("menuDropdown");
-            dd.style.display = (dd.style.display === "block") ? "none" : "block";
-        }
+</div>
 
-        document.addEventListener("click", function(e) {
-            if (!e.target.closest(".lang-menu-row")) {
-                document.getElementById("menuDropdown").style.display = "none";
-            }
-        });
 
-        function getItems() {
-            const raw = localStorage.getItem("turizm_shoh_items_v7");
-            if (!raw) {
-                localStorage.setItem("turizm_shoh_items_v7", JSON.stringify(DEFAULT_ITEMS));
-                return DEFAULT_ITEMS;
-            }
-            try {
-                const parsed = JSON.parse(raw);
-                return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_ITEMS;
-            } catch (e) {
-                return DEFAULT_ITEMS;
-            }
-        }
 
-        function normalizeMapUrl(v) {
-            v = String(v || "").trim();
-            if (!v) return "";
-            if (/^https?:\/\//i.test(v)) return v;
-            if (/^maps\.google\.com|^goo\.gl\/maps|^maps\.app\.goo\.gl/i.test(v)) return "https://" + v;
-            return "https://maps.google.com/?q=" + encodeURIComponent(v);
-        }
+<div class="lang-menu-row">
 
-        function openSection(secKey) {
-            currentSection = secKey;
-            document.getElementById("menuDropdown").style.display = "none";
-            document.getElementById("qInput").value = "";
-            document.getElementById("homeView").style.display = "none";
-            document.getElementById("sectionView").style.display = "block";
-            renderSectionView();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
+<select id="langSelect" class="lang-select" onchange="applyLang()">
 
-        function goHome() {
-            currentSection = "";
-            document.getElementById("qInput").value = "";
-            document.getElementById("qInput").placeholder = getLangPack().searchPh;
-            document.getElementById("sectionView").style.display = "none";
-            document.getElementById("homeView").style.display = "block";
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
+<option value="uz">🌐 O'zbek</option>
 
-        function selectRegionCard(regName) {
-            selectedRegion = regName;
-            renderSectionView();
-        }
+<option value="ru">🌐 Русский</option>
 
-        function onSearchSubmit() {
-            if (!currentSection) {
-                openSection("obidalar");
-                return;
-            }
-            renderSectionView();
-        }
+<option value="en">🌐 English</option>
 
-        function onSearchLive() {
-            if (currentSection) {
-                renderSectionView();
-            }
-        }
+</select>
 
-        function renderSectionView() {
-            const meta = SECTION_META[currentSection] || SECTION_META.obidalar;
-            const allItems = getItems();
-            const q = document.getElementById("qInput").value.trim().toLowerCase();
-            const t = getLangPack();
 
-            document.getElementById("qInput").placeholder = "Qidiruv: " + meta.title + "...";
-            document.getElementById("secSubtitle").textContent = meta.title + " — 12 viloyat";
-            document.getElementById("secTagline").textContent = meta.tagline;
-            document.getElementById("carouselHeading").textContent = meta.carouselTitle;
-            document.getElementById("selectedRegionHeading").textContent = selectedRegion + " " + meta.plural;
-            
 
-            const carouselEl = document.getElementById("regionCarousel");
-            carouselEl.innerHTML = REGIONS_12.map(r => {
-                const count = allItems.filter(it => it.section === currentSection && it.region === r.name).length;
-                const isAct = (r.name === selectedRegion) ? "active" : "";
-                return `
-                    <button type="button" class="reg-chip ${isAct}" onclick="selectRegionCard('${r.name.replace(/'/g, "\\'")}')">
-                        <img src="${r.thumb}" alt="" onerror="this.src='images/oqsoroy.jpg'">
-                        <div class="reg-chip-text">
-                            ${r.name}
-                            <span class="reg-chip-count">(${count} ta ${meta.emptyWord})</span>
-                        </div>
-                    </button>
-                `;
-            }).join("");
+<button type="button" class="menu-btn" onclick="toggleMenu()">
 
-            const filtered = allItems.filter(it => {
-                const okSec = it.section === currentSection;
-                const okReg = it.region === selectedRegion;
-                const okQ = !q ||
-                    it.name.toLowerCase().includes(q) ||
-                    it.info.toLowerCase().includes(q) ||
-                    String(it.price || "").toLowerCase().includes(q);
-                return okSec && okReg && okQ;
-            }).sort((a, b) => b.id - a.id);
+<span>☰</span>
 
-            const contentEl = document.getElementById("sectionContent");
-            if (!filtered.length) {
-                contentEl.innerHTML = `
-                    <div class="empty-card">
-                        <div class="empty-ico">${meta.icon}</div>
-                        <p class="empty-title">Hozircha ${meta.emptyWord} kiritilmagan</p>
-                        <p class="empty-sub">Ushbu viloyat bo'yicha ${meta.emptyWord} ro'yxati bo'sh</p>
-                        
-                    </div>
-                `;
-                return;
-            }
+<span id="menuLabel">Menyu</span>
 
-            contentEl.innerHTML = `<div class="items-list">` + filtered.map(it => {
-                const fb = it.fallback || "images/oqsoroy.jpg";
-                const mapHref = normalizeMapUrl(it.location_url);
-                const priceHtml = (it.section === "transport" || it.price)
-                    ? `<div class="price-tag">💵 ${t.pricePrefix}${it.price || "Kelishiladi"}</div>`
-                    : "";
-                return `
-                    <div class="place-card">
-                        <div>
-                            <img src="${it.image || fb}" alt="${it.name}" data-fb="${fb}" onerror="if(this.src.indexOf(this.dataset.fb)===-1){this.src=this.dataset.fb;}">
-                            <div class="place-body">
-                                <small>${it.region}</small>
-                                <h4>${it.name}</h4>
-                                <p>${it.info}</p>
-                                ${priceHtml}
-                            </div>
-                        </div>
-                        <div class="place-foot">
-                            ${mapHref ? `<a class="map-link" href="${mapHref}" target="_blank" rel="noopener">${t.mapBtn}</a>` : ""}
-                        </div>
-                    </div>
-                `;
-            }).join("") + `</div>`;
-        }
+</button>
 
-        applyLang();
-    </script>
+
+
+<div class="menu-dropdown" id="menuDropdown">
+
+<button type="button" onclick="openSection('obidalar')">🏛️ Tarixiy Obidalar</button>
+
+<button type="button" onclick="openSection('mehmonxonalar')">🛏️ Mehmonxonalar</button>
+
+<button type="button" onclick="openSection('kafe')">🍽️ Kafe va Restoranlar</button>
+
+<button type="button" onclick="openSection('transport')">🚌 Transport Bo'limi</button>
+
+<button type="button" onclick="openSection('muzeylar')">🏛️ Muzeylar</button>
+
+<button type="button" onclick="openSection('hunarmandchilik')">🏺 Hunarmandchilik</button>
+
+<a href="admin.html">🔐 Admin Panel</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="cat-grid">
+
+<button type="button" class="cat-btn" onclick="openSection('obidalar')">
+
+<span class="cat-ico">🏛️</span>
+
+<span id="cat-obidalar">Tarixiy Obidalar</span>
+
+</button>
+
+<button type="button" class="cat-btn" onclick="openSection('mehmonxonalar')">
+
+<span class="cat-ico">🛏️</span>
+
+<span id="cat-mehmonxonalar">Mehmonxonalar</span>
+
+</button>
+
+<button type="button" class="cat-btn" onclick="openSection('kafe')">
+
+<span class="cat-ico">🍽️</span>
+
+<span id="cat-kafe">Kafe va Restoranlar</span>
+
+</button>
+
+<button type="button" class="cat-btn" onclick="openSection('transport')">
+
+<span class="cat-ico">🚌</span>
+
+<span id="cat-transport">Transport Bo'limi</span>
+
+</button>
+
+<button type="button" class="cat-btn" onclick="openSection('muzeylar')">
+
+<span class="cat-ico">🏛️</span>
+
+<span id="cat-muzeylar">Muzeylar</span>
+
+</button>
+
+<button type="button" class="cat-btn" onclick="openSection('hunarmandchilik')">
+
+<span class="cat-ico">🏺</span>
+
+<span id="cat-hunarmandchilik">Hunarmandchilik</span>
+
+</button>
+
+</div>
+
+
+
+<div class="showcase-4">
+
+<div class="show-card" onclick="openSection('obidalar')">
+
+<img src="images/oqsoroy.jpg" alt="Oqsaroy va Amir Temur haykali">
+
+<div class="show-caption" id="cap-1">Oqsaroy va Amir Temur haykali — Shahrisabz</div>
+
+</div>
+
+<div class="show-card" onclick="openSection('transport')">
+
+<img src="images/xarita.jpg" alt="O'zbekiston xaritasi">
+
+<div class="show-caption" id="cap-2">O'zbekiston xaritasi</div>
+
+</div>
+
+<div class="show-card" onclick="openSection('muzeylar')">
+
+<img src="images/muzey.jpg" alt="Muzeylar — Shahrisabz">
+
+<div class="show-caption" id="cap-3">Muzeylar — Shahrisabz</div>
+
+</div>
+
+<div class="show-card" onclick="openSection('hunarmandchilik')">
+
+<img src="images/hunarmand.jpg" alt="Hunarmandchilik — Shahrisabz">
+
+<div class="show-caption" id="cap-4">Hunarmandchilik — Shahrisabz</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- 2. BO'LIM ICHKI SAHIFASI (TARIXIY OBIDALAR, MEHMONXONALAR VA BOSHQA BO'LIMLAR) -->
+
+<div id="sectionView" style="display:none;">
+
+<div class="sec-header">
+
+<button type="button" class="back-pill" onclick="goHome()">← Orqaga</button>
+
+<div class="sec-brand">
+
+<img src="images/gerb.png" alt="Gerb" onerror="this.style.display='none'">
+
+<div>
+
+<h2 class="sec-brand-title">TURIZM_SHOH_UZBEKISTON</h2>
+
+<div class="sec-brand-sub" id="secSubtitle">Tarixiy Obidalar — 12 viloyat</div>
+
+<div class="sec-brand-tag" id="secTagline">O'zbekistonning eng mashhur tarixiy yodgorliklari</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<h4 class="reg-carousel-title" id="carouselHeading">Viloyatlar bo'yicha obidalar</h4>
+
+<div class="reg-carousel" id="regionCarousel"></div>
+
+
+
+<div class="sec-list-bar">
+
+<h3 id="selectedRegionHeading">Samarqand viloyati obidalari</h3>
+
+
+</div>
+
+
+
+<div id="sectionContent"></div>
+
+</div>
+
+</div>
+
+
+
+<div>
+
+<div class="footer-divider"></div>
+
+<div class="footer-box">
+
+<div class="footer-top">2026. TURIZM_SHOH_UZBEKISTON</div>
+
+<div class="footer-place" id="footerPlace">Qashqadaryo viloyati Shahrisabz</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+const REGIONS_12 = [
+
+{ name: "Samarqand viloyati", thumb: "images/registon.jpg" },
+
+{ name: "Qashqadaryo viloyati", thumb: "images/oqsoroy.jpg" },
+
+{ name: "Buxoro viloyati", thumb: "https://upload.wikimedia.org/wikipedia/commons/6/69/Ark_of_Bukhara_2023.9.jpg" },
+
+{ name: "Xorazm viloyati", thumb: "images/oqsoroy.jpg" },
+
+{ name: "Toshkent viloyati", thumb: "images/xarita.jpg" },
+
+{ name: "Farg'ona viloyati", thumb: "images/hunarmand.jpg" },
+
+{ name: "Andijon viloyati", thumb: "images/muzey.jpg" },
+
+{ name: "Namangan viloyati", thumb: "images/hunarmand.jpg" },
+
+{ name: "Surxondaryo viloyati", thumb: "images/oqsoroy.jpg" },
+
+{ name: "Navoiy viloyati", thumb: "images/xarita.jpg" },
+
+{ name: "Jizzax viloyati", thumb: "images/muzey.jpg" },
+
+{ name: "Sirdaryo viloyati", thumb: "images/xarita.jpg" }
+
+];
+
+
+
+const SECTION_META = {
+
+obidalar: {
+
+title: "Tarixiy Obidalar",
+
+tagline: "O'zbekistonning eng mashhur tarixiy yodgorliklari",
+
+carouselTitle: "Viloyatlar bo'yicha tarixiy obidalar",
+
+plural: "obidalari",
+
+emptyWord: "tarixiy obidalar",
+
+addLabel: "+ Obida qo'shish",
+
+icon: "🏛️"
+
+},
+
+mehmonxonalar: {
+
+title: "Mehmonxonalar",
+
+tagline: "O'zbekistondagi eng yaxshi mehmonxonalar",
+
+carouselTitle: "Viloyatlar bo'yicha mehmonxonalar",
+
+plural: "mehmonxonalari",
+
+emptyWord: "mehmonxonalar",
+
+addLabel: "+ Mehmonxona qo'shish",
+
+icon: "🏨"
+
+},
+
+kafe: {
+
+title: "Kafe va Restoranlar",
+
+tagline: "Milliy va zamonaviy taomlar maskanlari",
+
+carouselTitle: "Viloyatlar bo'yicha kafe va restoranlar",
+
+plural: "kafe va restoranlari",
+
+emptyWord: "kafe va restoranlar",
+
+addLabel: "+ Kafe qo'shish",
+
+icon: "🍽️"
+
+},
+
+transport: {
+
+title: "Transport Bo'limi",
+
+tagline: "Shaharlararo qulay yo'nalishlar va narxlar",
+
+carouselTitle: "Viloyatlar bo'yicha transport qatnovlari",
+
+plural: "transport yo'nalishlari",
+
+emptyWord: "transport yo'nalishlari",
+
+addLabel: "+ Transport qo'shish",
+
+icon: "🚌"
+
+},
+
+muzeylar: {
+
+title: "Muzeylar",
+
+tagline: "Boy tarix va madaniy meros ko'rgazmalari",
+
+carouselTitle: "Viloyatlar bo'yicha muzeylar",
+
+plural: "muzeylari",
+
+emptyWord: "muzeylar",
+
+addLabel: "+ Muzey qo'shish",
+
+icon: "🏛️"
+
+},
+
+hunarmandchilik: {
+
+title: "Hunarmandchilik",
+
+tagline: "Milliy kashtachilik, kulolchilik va usta hunarmandlar",
+
+carouselTitle: "Viloyatlar bo'yicha hunarmandchilik",
+
+plural: "hunarmandchilik ustaxonalari",
+
+emptyWord: "hunarmandchilik obyektlari",
+
+addLabel: "+ Ustaxona qo'shish",
+
+icon: "🏺"
+
+}
+
+};
+
+
+
+const DEFAULT_ITEMS = [
+
+{ id: 1, section: "obidalar", region: "Qashqadaryo viloyati", name: "Oqsaroy va Amir Temur haykali — Shahrisabz", info: "Shahrisabz shahri — Amir Temur davri me'moriy yodgorligi", price: "", image: "images/oqsoroy.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.0566,66.8289" },
+
+{ id: 2, section: "obidalar", region: "Qashqadaryo viloyati", name: "Dorut Tilovat majmuasi", info: "Shahrisabz shahri — Ko'k gumbaz va tarixiy maqbaralar majmuasi", price: "", image: "images/dorut_tilovat.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.0512,66.8261" },
+
+{ id: 3, section: "obidalar", region: "Buxoro viloyati", name: "Buxoro Arki (Ark qal'asi)", info: "Buxoro shahri — qadimiy Ark qal'asi va hukmdorlar qarorgohi", price: "", image: "https://upload.wikimedia.org/wikipedia/commons/6/69/Ark_of_Bukhara_2023.9.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.7778,64.4106" },
+
+{ id: 4, section: "mehmonxonalar", region: "Qashqadaryo viloyati", name: "Shahrisabz Boutique Hotel", info: "Shahrisabz markazi — qulay mehmonxona xizmatlari", price: "250 000 so'mdan", image: "images/mehmonxona.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+Boutique+Hotel" },
+
+{ id: 5, section: "kafe", region: "Qashqadaryo viloyati", name: "Hisor Milliy Taomlari", info: "Shahrisabz — an'anaviy milliy taomlar va restoran", price: "", image: "images/kafe.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+milliy+taomlar" },
+
+{ id: 6, section: "transport", region: "Qashqadaryo viloyati", name: "Shahrisabz — Qarshi / Samarqand qatnovi", info: "Shaharlararo transport va sayohat yo'nalishlari", price: "25 000 so'mdan", image: "images/xarita.jpg", fallback: "images/xarita.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+avtovokzal" },
+
+{ id: 7, section: "muzeylar", region: "Qashqadaryo viloyati", name: "Muzeylar — Shahrisabz", info: "Tarix va madaniyat muzeyi eksponatlari", price: "", image: "images/muzey.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+muzeyi" },
+
+{ id: 8, section: "hunarmandchilik", region: "Qashqadaryo viloyati", name: "Hunarmandchilik — Shahrisabz", info: "Milliy kashtachilik, yog'och o'ymakorligi va kulolchilik", price: "", image: "images/hunarmand.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+hunarmandchilik" }
+
+];
+
+
+
+const I18N = {
+
+uz: {
+
+searchPh: "Qidiruv...",
+
+welcome: "O'zbekistonga xush kelibiz!",
+
+menu: "Menyu",
+
+obidalar: "Tarixiy Obidalar",
+
+mehmonxonalar: "Mehmonxonalar",
+
+kafe: "Kafe va Restoranlar",
+
+transport: "Transport Bo'limi",
+
+muzeylar: "Muzeylar",
+
+hunarmandchilik: "Hunarmandchilik",
+
+cap1: "Oqsaroy va Amir Temur haykali — Shahrisabz",
+
+cap2: "O'zbekiston xaritasi",
+
+cap3: "Muzeylar — Shahrisabz",
+
+cap4: "Hunarmandchilik — Shahrisabz",
+
+footerPlace: "Qashqadaryo viloyati Shahrisabz",
+
+mapBtn: "📍 Lakatsiya (Xarita)",
+
+pricePrefix: "Narx: "
+
+},
+
+ru: {
+
+searchPh: "Поиск...",
+
+welcome: "Добро пожаловать в Узбекистан!",
+
+menu: "Меню",
+
+obidalar: "Исторические памятники",
+
+mehmonxonalar: "Гостиницы",
+
+kafe: "Кафе и рестораны",
+
+transport: "Транспортный отдел",
+
+muzeylar: "Музеи",
+
+hunarmandchilik: "Ремесленничество",
+
+cap1: "Оксарой и памятник Амира Темура — Шахрисабз",
+
+cap2: "Карта Узбекистана",
+
+cap3: "Музеи — Шахрисабз",
+
+cap4: "Ремесленничество — Шахрисабз",
+
+footerPlace: "Кашкадарьинская область, Шахрисабз",
+
+mapBtn: "📍 Локация (Карта)",
+
+pricePrefix: "Цена: "
+
+},
+
+en: {
+
+searchPh: "Search...",
+
+welcome: "Welcome to Uzbekistan!",
+
+menu: "Menu",
+
+obidalar: "Historical Monuments",
+
+mehmonxonalar: "Hotels",
+
+kafe: "Cafes & Restaurants",
+
+transport: "Transport Section",
+
+muzeylar: "Museums",
+
+hunarmandchilik: "Crafts",
+
+cap1: "Oqsaroy & Amir Temur Monument — Shahrisabz",
+
+cap2: "Map of Uzbekistan",
+
+cap3: "Museums — Shahrisabz",
+
+cap4: "Crafts — Shahrisabz",
+
+footerPlace: "Kashkadarya Region, Shahrisabz",
+
+mapBtn: "📍 Location (Map)",
+
+pricePrefix: "Price: "
+
+}
+
+};
+
+
+
+let currentSection = "";
+
+let selectedRegion = "Qashqadaryo viloyati";
+
+
+
+function getLangPack() {
+
+const code = document.getElementById("langSelect").value || "uz";
+
+return I18N[code] || I18N.uz;
+
+}
+
+
+
+function applyLang() {
+
+const t = getLangPack();
+
+document.getElementById("welcomeText").textContent = t.welcome;
+
+document.getElementById("menuLabel").textContent = t.menu;
+
+document.getElementById("cat-obidalar").textContent = t.obidalar;
+
+document.getElementById("cat-mehmonxonalar").textContent = t.mehmonxonalar;
+
+document.getElementById("cat-kafe").textContent = t.kafe;
+
+document.getElementById("cat-transport").textContent = t.transport;
+
+document.getElementById("cat-muzeylar").textContent = t.muzeylar;
+
+document.getElementById("cat-hunarmandchilik").textContent = t.hunarmandchilik;
+
+document.getElementById("cap-1").textContent = t.cap1;
+
+document.getElementById("cap-2").textContent = t.cap2;
+
+document.getElementById("cap-3").textContent = t.cap3;
+
+document.getElementById("cap-4").textContent = t.cap4;
+
+document.getElementById("footerPlace").textContent = t.footerPlace;
+
+if (!currentSection) {
+
+document.getElementById("qInput").placeholder = t.searchPh;
+
+}
+
+}
+
+
+
+function toggleMenu() {
+
+const dd = document.getElementById("menuDropdown");
+
+dd.style.display = (dd.style.display === "block") ? "none" : "block";
+
+}
+
+
+
+document.addEventListener("click", function(e) {
+
+if (!e.target.closest(".lang-menu-row")) {
+
+document.getElementById("menuDropdown").style.display = "none";
+
+}
+
+});
+
+
+
+function getItems() {
+
+const raw = localStorage.getItem("turizm_shoh_items_v7");
+
+if (!raw) {
+
+localStorage.setItem("turizm_shoh_items_v7", JSON.stringify(DEFAULT_ITEMS));
+
+return DEFAULT_ITEMS;
+
+}
+
+try {
+
+const parsed = JSON.parse(raw);
+
+return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_ITEMS;
+
+} catch (e) {
+
+return DEFAULT_ITEMS;
+
+}
+
+}
+
+
+
+function normalizeMapUrl(v) {
+
+v = String(v || "").trim();
+
+if (!v) return "";
+
+if (/^https?:\/\//i.test(v)) return v;
+
+if (/^maps\.google\.com|^goo\.gl\/maps|^maps\.app\.goo\.gl/i.test(v)) return "https://" + v;
+
+return "https://maps.google.com/?q=" + encodeURIComponent(v);
+
+}
+
+
+
+function openSection(secKey) {
+
+currentSection = secKey;
+
+document.getElementById("menuDropdown").style.display = "none";
+
+document.getElementById("qInput").value = "";
+
+document.getElementById("homeView").style.display = "none";
+
+document.getElementById("sectionView").style.display = "block";
+
+renderSectionView();
+
+window.scrollTo({ top: 0, behavior: "smooth" });
+
+}
+
+
+
+function goHome() {
+
+currentSection = "";
+
+document.getElementById("qInput").value = "";
+
+document.getElementById("qInput").placeholder = getLangPack().searchPh;
+
+document.getElementById("sectionView").style.display = "none";
+
+document.getElementById("homeView").style.display = "block";
+
+window.scrollTo({ top: 0, behavior: "smooth" });
+
+}
+
+
+
+function selectRegionCard(regName) {
+
+selectedRegion = regName;
+
+renderSectionView();
+
+}
+
+
+
+function onSearchSubmit() {
+
+if (!currentSection) {
+
+openSection("obidalar");
+
+return;
+
+}
+
+renderSectionView();
+
+}
+
+
+
+function onSearchLive() {
+
+if (currentSection) {
+
+renderSectionView();
+
+}
+
+}
+
+
+
+function renderSectionView() {
+
+const meta = SECTION_META[currentSection] || SECTION_META.obidalar;
+
+const allItems = getItems();
+
+const q = document.getElementById("qInput").value.trim().toLowerCase();
+
+const t = getLangPack();
+
+
+
+document.getElementById("qInput").placeholder = "Qidiruv: " + meta.title + "...";
+
+document.getElementById("secSubtitle").textContent = meta.title + " — 12 viloyat";
+
+document.getElementById("secTagline").textContent = meta.tagline;
+
+document.getElementById("carouselHeading").textContent = meta.carouselTitle;
+
+document.getElementById("selectedRegionHeading").textContent = selectedRegion + " " + meta.plural;
+
+
+
+
+const carouselEl = document.getElementById("regionCarousel");
+
+carouselEl.innerHTML = REGIONS_12.map(r => {
+
+const count = allItems.filter(it => it.section === currentSection && it.region === r.name).length;
+
+const isAct = (r.name === selectedRegion) ? "active" : "";
+
+return `
+
+<button type="button" class="reg-chip ${isAct}" onclick="selectRegionCard('${r.name.replace(/'/g, "\\'")}')">
+
+<img src="${r.thumb}" alt="" onerror="this.src='images/oqsoroy.jpg'">
+
+<div class="reg-chip-text">
+
+${r.name}
+
+<span class="reg-chip-count">(${count} ta ${meta.emptyWord})</span>
+
+</div>
+
+</button>
+
+`;
+
+}).join("");
+
+
+
+const filtered = allItems.filter(it => {
+
+const okSec = it.section === currentSection;
+
+const okReg = it.region === selectedRegion;
+
+const okQ = !q ||
+
+it.name.toLowerCase().includes(q) ||
+
+it.info.toLowerCase().includes(q) ||
+
+String(it.price || "").toLowerCase().includes(q);
+
+return okSec && okReg && okQ;
+
+}).sort((a, b) => b.id - a.id);
+
+
+
+const contentEl = document.getElementById("sectionContent");
+
+if (!filtered.length) {
+
+contentEl.innerHTML = `
+
+<div class="empty-card">
+
+<div class="empty-ico">${meta.icon}</div>
+
+<p class="empty-title">Hozircha ${meta.emptyWord} kiritilmagan</p>
+
+<p class="empty-sub">Ushbu viloyat bo'yicha ${meta.emptyWord} ro'yxati bo'sh</p>
+
+
+</div>
+
+`;
+
+return;
+
+}
+
+
+
+contentEl.innerHTML = `<div class="items-list">` + filtered.map(it => {
+
+const fb = it.fallback || "images/oqsoroy.jpg";
+
+const mapHref = normalizeMapUrl(it.location_url);
+
+const priceHtml = (it.section === "transport" || it.price)
+
+? `<div class="price-tag">💵 ${t.pricePrefix}${it.price || "Kelishiladi"}</div>`
+
+: "";
+
+return `
+
+<div class="place-card">
+
+<div>
+
+<img src="${it.image || fb}" alt="${it.name}" data-fb="${fb}" onerror="if(this.src.indexOf(this.dataset.fb)===-1){this.src=this.dataset.fb;}">
+
+<div class="place-body">
+
+<small>${it.region}</small>
+
+<h4>${it.name}</h4>
+
+<p>${it.info}</p>
+
+${priceHtml}
+
+</div>
+
+</div>
+
+<div class="place-foot">
+
+${mapHref ? `<a class="map-link" href="${mapHref}" target="_blank" rel="noopener">${t.mapBtn}</a>` : ""}
+
+</div>
+
+</div>
+
+`;
+
+}).join("") + `</div>`;
+
+}
+
+
+
+applyLang();
+
+</script>
+
 </body>
-</html>
+
+</html>  
+
