@@ -1,5 +1,303 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TURIZM_SHOH_UZBEKISTON</title>
+    <style>
+        * { box-sizing: border-box; min-width: 0; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #eef2f6;
+            color: #16202a;
+        }
+        .page-wrap {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            background: #ffffff;
+            min-height: 100vh;
+            padding: 12px 14px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .search-top {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            border: 1.5px solid #cfd6df;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+            margin-bottom: 14px;
+        }
+        .search-top .icon-left {
+            padding: 0 10px;
+            font-size: 15px;
+            color: #333;
+            flex-shrink: 0;
+        }
+        .search-top input {
+            flex: 1;
+            width: 100%;
+            border: none;
+            outline: none;
+            padding: 10px 6px;
+            font-size: 14px;
+        }
+        .search-top button {
+            background: #0b5ed7;
+            color: #fff;
+            border: none;
+            padding: 10px 14px;
+            font-size: 15px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
 
+        /* BOSH SAHIFA HEADERI */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .hero-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 100%;
+        }
+        .hero-box img.emblem {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        .hero-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            line-height: 1.2;
+            color: #111827;
+            overflow-wrap: anywhere;
+        }
+        .hero-sub {
+            margin: 3px 0 0;
+            font-size: 15px;
+            font-style: italic;
+            font-family: Georgia, "Times New Roman", serif;
+            color: #1f2937;
+        }
+        .lang-menu-row {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+            position: relative;
+        }
+        .lang-select {
+            border: 1.5px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 6px 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            background: #fff;
+            color: #111827;
+            cursor: pointer;
+        }
+        .menu-btn {
+            border: 1.5px solid #cbd5e1;
+            border-radius: 7px;
+            background: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            color: #111827;
+            cursor: pointer;
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .menu-dropdown {
+            display: none;
+            position: absolute;
+            top: 38px;
+            right: 0;
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+            min-width: 205px;
+            z-index: 30;
+            overflow: hidden;
+        }
+        .menu-dropdown a, .menu-dropdown button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 10px 14px;
+            border: none;
+            background: #fff;
+            color: #111827;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .menu-dropdown a:last-child, .menu-dropdown button:last-child {
+            border-bottom: none;
+        }
+        .menu-dropdown a:hover, .menu-dropdown button:hover {
+            background: #f1f5f9;
+        }
 
+        /* 6 TA BO'LIM TUGMALARI */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 7px;
+            margin-bottom: 14px;
+            width: 100%;
+        }
+        .cat-btn {
+            width: 100%;
+            border: 1.5px solid #cfd6df;
+            border-radius: 7px;
+            background: #fff;
+            padding: 7px 5px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #111827;
+            cursor: pointer;
+            text-align: left;
+            min-height: 48px;
+            line-height: 1.15;
+            overflow: hidden;
+            overflow-wrap: anywhere;
+        }
+        .cat-btn:hover {
+            border-color: #0b5ed7;
+            background: #f8fbff;
+        }
+        .cat-ico {
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        /* BOSH SAHIFA 4 TA RASM */
+        .showcase-4 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+            width: 100%;
+        }
+        .show-card {
+            border: 1.5px solid #d5dce5;
+            border-radius: 9px;
+            background: #fff;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .show-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            display: block;
+        }
+        .show-caption {
+            padding: 8px 6px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.25;
+            overflow-wrap: anywhere;
+        }
+
+        /* BO'LIM ICHKI SAHIFASI */
+        .sec-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .back-pill {
+            border: 1.5px solid #cbd5e1;
+            background: #fff;
+            color: #111827;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .sec-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .sec-brand img {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        .sec-brand-title {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 800;
+            color: #111827;
+            line-height: 1.15;
+        }
+        .sec-brand-sub {
+            margin: 2px 0 0;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .sec-brand-tag {
+            margin: 2px 0 0;
+            font-size: 12.5px;
+            font-style: italic;
+            font-family: Georgia, "Times New Roman", serif;
+            color: #475569;
+        }
+
+        .reg-carousel-title {
+            margin: 0 0 10px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #111827;
+        }
+        .reg-carousel {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+            scrollbar-width: thin;
+        }
+        .reg-chip {
+            flex: 0 0 auto;
+            min-width: 138px;
             max-width: 165px;
             border: 1.5px solid #d1d5db;
             border-radius: 9px;
@@ -12,9 +310,9 @@
             text-align: left;
         }
         .reg-chip.active {
-            border: 2px solid #64748b;
-            background: #f8fafc;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+            border: 2px solid #0b5ed7;
+            background: #f0f6ff;
+            box-shadow: 0 2px 6px rgba(11, 94, 215, 0.12);
         }
         .reg-chip img {
             width: 34px;
@@ -51,17 +349,6 @@
             font-weight: 700;
             color: #111827;
         }
-        .add-outline-btn {
-            border: 1.5px solid #cbd5e1;
-            background: #fff;
-            color: #1e293b;
-            padding: 6px 11px;
-            border-radius: 7px;
-            font-size: 12.5px;
-            font-weight: 600;
-            text-decoration: none;
-            white-space: nowrap;
-        }
 
         .empty-card {
             border: 1.5px dashed #cbd5e1;
@@ -83,19 +370,9 @@
             color: #1e293b;
         }
         .empty-sub {
-            margin: 0 0 16px;
+            margin: 0;
             font-size: 12.5px;
             color: #64748b;
-        }
-        .add-primary-btn {
-            display: inline-block;
-            background: #1d3b66;
-            color: #fff;
-            text-decoration: none;
-            padding: 9px 18px;
-            border-radius: 7px;
-            font-size: 13px;
-            font-weight: 600;
         }
 
         .items-list {
@@ -295,7 +572,7 @@
                 </div>
             </div>
 
-            <!-- 2. BO'LIM ICHKI SAHIFASI (TARIXIY OBIDALAR, MEHMONXONALAR VA BOSHQA BO'LIMLAR) -->
+            <!-- 2. BO'LIM ICHKI SAHIFASI -->
             <div id="sectionView" style="display:none;">
                 <div class="sec-header">
                     <button type="button" class="back-pill" onclick="goHome()">← Orqaga</button>
@@ -313,8 +590,7 @@
                 <div class="reg-carousel" id="regionCarousel"></div>
 
                 <div class="sec-list-bar">
-                    <h3 id="selectedRegionHeading">Samarqand viloyati obidalari</h3>
-                    
+                    <h3 id="selectedRegionHeading">Qashqadaryo viloyati obidalari</h3>
                 </div>
 
                 <div id="sectionContent"></div>
@@ -334,16 +610,16 @@
         const REGIONS_12 = [
             { name: "Samarqand viloyati", thumb: "images/registon.jpg" },
             { name: "Qashqadaryo viloyati", thumb: "images/oqsoroy.jpg" },
-            { name: "Buxoro viloyati", thumb: "https://upload.wikimedia.org/wikipedia/commons/6/69/Ark_of_Bukhara_2023.9.jpg" },
-            { name: "Xorazm viloyati", thumb: "images/oqsoroy.jpg" },
-            { name: "Toshkent viloyati", thumb: "images/xarita.jpg" },
-            { name: "Farg'ona viloyati", thumb: "images/hunarmand.jpg" },
-            { name: "Andijon viloyati", thumb: "images/muzey.jpg" },
-            { name: "Namangan viloyati", thumb: "images/hunarmand.jpg" },
-            { name: "Surxondaryo viloyati", thumb: "images/oqsoroy.jpg" },
-            { name: "Navoiy viloyati", thumb: "images/xarita.jpg" },
-            { name: "Jizzax viloyati", thumb: "images/muzey.jpg" },
-            { name: "Sirdaryo viloyati", thumb: "images/xarita.jpg" }
+            { name: "Buxoro viloyati", thumb: "images/buxoro.jpg" },
+            { name: "Xorazm viloyati", thumb: "images/xorazm.jpg" },
+            { name: "Toshkent viloyati", thumb: "images/toshkent.jpg" },
+            { name: "Farg'ona viloyati", thumb: "images/fargona.jpg" },
+            { name: "Andijon viloyati", thumb: "images/andijon.jpg" },
+            { name: "Namangan viloyati", thumb: "images/namangan.jpg" },
+            { name: "Surxondaryo viloyati", thumb: "images/surxondaryo.jpg" },
+            { name: "Navoiy viloyati", thumb: "images/navoiy.jpg" },
+            { name: "Jizzax viloyati", thumb: "images/jizzax.jpg" },
+            { name: "Sirdaryo viloyati", thumb: "images/sirdaryo.jpg" }
         ];
 
         const SECTION_META = {
@@ -353,7 +629,6 @@
                 carouselTitle: "Viloyatlar bo'yicha tarixiy obidalar",
                 plural: "obidalari",
                 emptyWord: "tarixiy obidalar",
-                addLabel: "+ Obida qo'shish",
                 icon: "🏛️"
             },
             mehmonxonalar: {
@@ -362,7 +637,6 @@
                 carouselTitle: "Viloyatlar bo'yicha mehmonxonalar",
                 plural: "mehmonxonalari",
                 emptyWord: "mehmonxonalar",
-                addLabel: "+ Mehmonxona qo'shish",
                 icon: "🏨"
             },
             kafe: {
@@ -371,7 +645,6 @@
                 carouselTitle: "Viloyatlar bo'yicha kafe va restoranlar",
                 plural: "kafe va restoranlari",
                 emptyWord: "kafe va restoranlar",
-                addLabel: "+ Kafe qo'shish",
                 icon: "🍽️"
             },
             transport: {
@@ -380,7 +653,6 @@
                 carouselTitle: "Viloyatlar bo'yicha transport qatnovlari",
                 plural: "transport yo'nalishlari",
                 emptyWord: "transport yo'nalishlari",
-                addLabel: "+ Transport qo'shish",
                 icon: "🚌"
             },
             muzeylar: {
@@ -389,7 +661,6 @@
                 carouselTitle: "Viloyatlar bo'yicha muzeylar",
                 plural: "muzeylari",
                 emptyWord: "muzeylar",
-                addLabel: "+ Muzey qo'shish",
                 icon: "🏛️"
             },
             hunarmandchilik: {
@@ -398,20 +669,19 @@
                 carouselTitle: "Viloyatlar bo'yicha hunarmandchilik",
                 plural: "hunarmandchilik ustaxonalari",
                 emptyWord: "hunarmandchilik obyektlari",
-                addLabel: "+ Ustaxona qo'shish",
                 icon: "🏺"
             }
         };
 
         const DEFAULT_ITEMS = [
-            { id: 1, section: "obidalar", region: "Qashqadaryo viloyati", name: "Oqsaroy va Amir Temur haykali — Shahrisabz", info: "Shahrisabz shahri — Amir Temur davri me'moriy yodgorligi", price: "", image: "images/oqsoroy.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.0566,66.8289" },
+            { id: 1, section: "obidalar", region: "Qashqadaryo viloyati", name: "Oqsaroy va Amir Temur haykali — Shahrisabz", info: "Shahrisabz shahri — Amir Temur davri me'moriy yodgorligi", price: "", image: "images/oqsoroy.jpg", fallback: "images/gerb.png", location_url: "https://maps.google.com/?q=39.0566,66.8289" },
             { id: 2, section: "obidalar", region: "Qashqadaryo viloyati", name: "Dorut Tilovat majmuasi", info: "Shahrisabz shahri — Ko'k gumbaz va tarixiy maqbaralar majmuasi", price: "", image: "images/dorut_tilovat.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.0512,66.8261" },
-            { id: 3, section: "obidalar", region: "Buxoro viloyati", name: "Buxoro Arki (Ark qal'asi)", info: "Buxoro shahri — qadimiy Ark qal'asi va hukmdorlar qarorgohi", price: "", image: "https://upload.wikimedia.org/wikipedia/commons/6/69/Ark_of_Bukhara_2023.9.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.7778,64.4106" },
-            { id: 4, section: "mehmonxonalar", region: "Qashqadaryo viloyati", name: "Shahrisabz Boutique Hotel", info: "Shahrisabz markazi — qulay mehmonxona xizmatlari", price: "250 000 so'mdan", image: "images/mehmonxona.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+Boutique+Hotel" },
-            { id: 5, section: "kafe", region: "Qashqadaryo viloyati", name: "Hisor Milliy Taomlari", info: "Shahrisabz — an'anaviy milliy taomlar va restoran", price: "", image: "images/kafe.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+milliy+taomlar" },
-            { id: 6, section: "transport", region: "Qashqadaryo viloyati", name: "Shahrisabz — Qarshi / Samarqand qatnovi", info: "Shaharlararo transport va sayohat yo'nalishlari", price: "25 000 so'mdan", image: "images/xarita.jpg", fallback: "images/xarita.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+avtovokzal" },
-            { id: 7, section: "muzeylar", region: "Qashqadaryo viloyati", name: "Muzeylar — Shahrisabz", info: "Tarix va madaniyat muzeyi eksponatlari", price: "", image: "images/muzey.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+muzeyi" },
-            { id: 8, section: "hunarmandchilik", region: "Qashqadaryo viloyati", name: "Hunarmandchilik — Shahrisabz", info: "Milliy kashtachilik, yog'och o'ymakorligi va kulolchilik", price: "", image: "images/hunarmand.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+hunarmandchilik" }
+            { id: 3, section: "obidalar", region: "Buxoro viloyati", name: "Buxoro Arki (Ark qal'asi)", info: "Buxoro shahri — qadimiy Ark qal'asi va hukmdorlar qarorgohi", price: "", image: "images/buxoro.jpg", fallback: "images/gerb.png", location_url: "https://maps.google.com/?q=39.7778,64.4106" },
+            { id: 4, section: "mehmonxonalar", region: "Qashqadaryo viloyati", name: "Shahrisabz Boutique Hotel", info: "Shahrisabz markazi — qulay mehmonxona xizmatlari", price: "250 000 so'mdan", image: "images/mehmonxona.jpg", fallback: "images/gerb.png", location_url: "https://maps.google.com/?q=Shahrisabz+Boutique+Hotel" },
+            { id: 5, section: "kafe", region: "Qashqadaryo viloyati", name: "Hisor Milliy Taomlari", info: "Shahrisabz — an'anaviy milliy taomlar va restoran", price: "", image: "images/kafe.jpg", fallback: "images/gerb.png", location_url: "https://maps.google.com/?q=Shahrisabz+milliy+taomlar" },
+            { id: 6, section: "transport", region: "Qashqadaryo viloyati", name: "Shahrisabz — Qarshi / Samarqand qatnovi", info: "Shaharlararo transport va sayohat yo'nalishlari", price: "25 000 so'mdan", image: "images/xarita.jpg", fallback: "images/gerb.png", location_url: "https://maps.google.com/?q=Shahrisabz+avtovokzal" },
+            { id: 7, section: "muzeylar", region: "Qashqadaryo viloyati", name: "Muzeylar — Shahrisabz", info: "Tarix va madaniyat muzeyi eksponatlari", price: "", image: "images/muzey.jpg", fallback: "images/gerb.png", location_url: "https://maps.google.com/?q=Shahrisabz+muzeyi" },
+            { id: 8, section: "hunarmandchilik", region: "Qashqadaryo viloyati", name: "Hunarmandchilik — Shahrisabz", info: "Milliy kashtachilik, yog'och o'ymakorligi va kulolchilik", price: "", image: "images/hunarmand.jpg", fallback: "images/gerb.png", location_url: "https://maps.google.com/?q=Shahrisabz+hunarmandchilik" }
         ];
 
         const I18N = {
@@ -431,7 +701,10 @@
                 cap4: "Hunarmandchilik — Shahrisabz",
                 footerPlace: "Qashqadaryo viloyati Shahrisabz",
                 mapBtn: "📍 Lakatsiya (Xarita)",
-                pricePrefix: "Narx: "
+                pricePrefix: "Narx: ",
+                emptyTitleSuffix: "kiritilmagan",
+                emptySubPrefix: "Ushbu viloyat bo'yicha",
+                emptySubSuffix: "ro'yxati bo'sh"
             },
             ru: {
                 searchPh: "Поиск...",
@@ -449,7 +722,10 @@
                 cap4: "Ремесленничество — Шахрисабз",
                 footerPlace: "Кашкадарьинская область, Шахрисабз",
                 mapBtn: "📍 Локация (Карта)",
-                pricePrefix: "Цена: "
+                pricePrefix: "Цена: ",
+                emptyTitleSuffix: "пока не добавлены",
+                emptySubPrefix: "Список по этому региону",
+                emptySubSuffix: "пуст"
             },
             en: {
                 searchPh: "Search...",
@@ -467,7 +743,10 @@
                 cap4: "Crafts — Shahrisabz",
                 footerPlace: "Kashkadarya Region, Shahrisabz",
                 mapBtn: "📍 Location (Map)",
-                pricePrefix: "Price: "
+                pricePrefix: "Price: ",
+                emptyTitleSuffix: "not added yet",
+                emptySubPrefix: "List for this region",
+                emptySubSuffix: "is empty"
             }
         };
 
@@ -496,6 +775,8 @@
             document.getElementById("footerPlace").textContent = t.footerPlace;
             if (!currentSection) {
                 document.getElementById("qInput").placeholder = t.searchPh;
+            } else {
+                renderSectionView();
             }
         }
 
@@ -576,12 +857,11 @@
             const q = document.getElementById("qInput").value.trim().toLowerCase();
             const t = getLangPack();
 
-            document.getElementById("qInput").placeholder = "Qidiruv: " + meta.title + "...";
+            document.getElementById("qInput").placeholder = t.searchPh + " (" + meta.title + ")";
             document.getElementById("secSubtitle").textContent = meta.title + " — 12 viloyat";
             document.getElementById("secTagline").textContent = meta.tagline;
             document.getElementById("carouselHeading").textContent = meta.carouselTitle;
             document.getElementById("selectedRegionHeading").textContent = selectedRegion + " " + meta.plural;
-            
 
             const carouselEl = document.getElementById("regionCarousel");
             carouselEl.innerHTML = REGIONS_12.map(r => {
@@ -589,7 +869,7 @@
                 const isAct = (r.name === selectedRegion) ? "active" : "";
                 return `
                     <button type="button" class="reg-chip ${isAct}" onclick="selectRegionCard('${r.name.replace(/'/g, "\\'")}')">
-                        <img src="${r.thumb}" alt="" onerror="this.src='images/oqsoroy.jpg'">
+                        <img src="${r.thumb}" alt="" onerror="this.onerror=null;this.src='images/gerb.png';">
                         <div class="reg-chip-text">
                             ${r.name}
                             <span class="reg-chip-count">(${count} ta ${meta.emptyWord})</span>
@@ -613,16 +893,15 @@
                 contentEl.innerHTML = `
                     <div class="empty-card">
                         <div class="empty-ico">${meta.icon}</div>
-                        <p class="empty-title">Hozircha ${meta.emptyWord} kiritilmagan</p>
-                        <p class="empty-sub">Ushbu viloyat bo'yicha ${meta.emptyWord} ro'yxati bo'sh</p>
-                        
+                        <p class="empty-title">${meta.emptyWord} ${t.emptyTitleSuffix}</p>
+                        <p class="empty-sub">${t.emptySubPrefix} ${meta.emptyWord} ${t.emptySubSuffix}</p>
                     </div>
                 `;
                 return;
             }
 
             contentEl.innerHTML = `<div class="items-list">` + filtered.map(it => {
-                const fb = it.fallback || "images/oqsoroy.jpg";
+                const fb = it.fallback || "images/gerb.png";
                 const mapHref = normalizeMapUrl(it.location_url);
                 const priceHtml = (it.section === "transport" || it.price)
                     ? `<div class="price-tag">💵 ${t.pricePrefix}${it.price || "Kelishiladi"}</div>`
@@ -650,4 +929,3 @@
     </script>
 </body>
 </html>
-
