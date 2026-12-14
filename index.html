@@ -1209,11 +1209,18 @@ min-height: 82px;
 <div class="reg-carousel" id="regionCarousel"></div>
 
 
+  
 
-<div class="sec-list-bar">
-
-<h3 id="selectedRegionHeading">Samarqand viloyati obidalari</h3>
-
+<selectedRegionHeadingselectedRegionHeading
+  const listBarEl = document.querySelector(".sec-list-bar");
+            if (listBarEl) {
+                listBarEl.innerHTML = `
+                    <h3 id="selectedRegionHeading">${trRegion(selectedRegion)} ${meta.plural}</h3>
+                    <button type="button" class="add-outline-btn" onclick="openAddModal()">
+                        ${meta.addLabel || "+ Qo'shish"}
+                    </button>
+                `;
+            }
 
 </div>
 
@@ -1776,7 +1783,85 @@ const REGION_TR = {
         applyLang();
 
 </script>
+<!-- QO'SHISH MODAL OYNASI -->
+<div id="addModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center; padding:15px;">
+  <div style="background:#fff; width:100%; max-width:480px; padding:20px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.2); position:relative;">
+    <h3 style="margin-top:0; color:#1e293b;" id="modalTitle">Yangi ma'lumot qo'shish</h3>
+    <form onsubmit="saveNewItem(event)">
+      <div style="margin-bottom:12px;">
+        <label style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">Nomi / Sarlavha:</label>
+        <input type="text" id="newItemName" required style="width:100%; padding:9px; border:1.5px solid #cbd5e1; border-radius:7px;">
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">Tavsif / Ma'lumot:</label>
+        <textarea id="newItemInfo" required style="width:100%; height:70px; padding:9px; border:1.5px solid #cbd5e1; border-radius:7px; resize:none;"></textarea>
+      </div>
+      <div style="margin-bottom:12px;" id="priceRow">
+        <label style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">Narxi (ixtiyoriy):</label>
+        <input type="text" id="newItemPrice" style="width:100%; padding:9px; border:1.5px solid #cbd5e1; border-radius:7px;" placeholder="Masalan: 25 000 so'm">
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">Rasm manzili (URL / images/...):</label>
+        <input type="text" id="newItemImg" style="width:100%; padding:9px; border:1.5px solid #cbd5e1; border-radius:7px;" placeholder="images/oqsoroy.jpg">
+      </div>
+      <div style="margin-bottom:16px;">
+        <label style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">Xarita (Google Maps manzili):</label>
+        <input type="text" id="newItemMap" style="width:100%; padding:9px; border:1.5px solid #cbd5e1; border-radius:7px;" placeholder="https://maps.google.com/...">
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button type="button" onclick="closeAddModal()" style="padding:9px 15px; border:1.5px solid #cbd5e1; background:#f1f5f9; border-radius:7px; cursor:pointer; font-weight:600;">Bekor qilish</button>
+        <button type="submit" style="padding:9px 18px; border:none; background:#0b5ed7; color:#fff; border-radius:7px; cursor:pointer; font-weight:600;">Saqlash</button>
+      </div>
+    </form>
+  </div>
+</div>
 
+<script>
+function openAddModal() {
+  const meta = (typeof trSection === "function") ? trSection(currentSection) : SECTION_META[currentSection];
+  const regLabel = (typeof trRegion === "function") ? trRegion(selectedRegion) : selectedRegion;
+  document.getElementById("modalTitle").textContent = `${regLabel}ga ${meta.title.toLowerCase()} qo'shish`;
+  document.getElementById("priceRow").style.display = (currentSection === "mehmonxonalar" || currentSection === "transport") ? "block" : "none";
+  document.getElementById("newItemName").value = "";
+  document.getElementById("newItemInfo").value = "";
+  document.getElementById("newItemPrice").value = "";
+  document.getElementById("newItemImg").value = "images/oqsoroy.jpg";
+  document.getElementById("newItemMap").value = "";
+  document.getElementById("addModal").style.display = "flex";
+}
+
+function closeAddModal() {
+  document.getElementById("addModal").style.display = "none";
+}
+
+function saveNewItem(e) {
+  e.preventDefault();
+  const name = document.getElementById("newItemName").value.trim();
+  const info = document.getElementById("newItemInfo").value.trim();
+  const price = document.getElementById("newItemPrice").value.trim();
+  const image = document.getElementById("newItemImg").value.trim() || "images/oqsoroy.jpg";
+  const map = document.getElementById("newItemMap").value.trim();
+
+  const allItems = getItems();
+  const newItem = {
+    id: Date.now(),
+    section: currentSection,
+    region: selectedRegion,
+    name: name,
+    info: info,
+    price: price,
+    image: image,
+    fallback: "images/oqsoroy.jpg",
+    location_url: map
+  };
+
+  allItems.push(newItem);
+  localStorage.setItem("turizm_shoh_items_v8", JSON.stringify(allItems));
+  closeAddModal();
+  renderSectionView();
+  alert("Muvaffaqiyatli qo'shildi!");
+}
+</script>
 </body>
 
 </html>  
