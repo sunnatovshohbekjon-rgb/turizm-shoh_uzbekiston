@@ -77,6 +77,15 @@ textarea {
   height: 75px;
   resize: vertical;
 }
+.preview-img {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  margin-top: 6px;
+  display: block;
+}
 .list-wrap {
   margin-top: 24px;
   border-top: 2px solid #e2e8f0;
@@ -92,6 +101,18 @@ textarea {
   padding: 12px;
   margin-bottom: 10px;
   flex-wrap: wrap;
+}
+.item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.item-thumb {
+  width: 72px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 7px;
+  flex-shrink: 0;
 }
 .item-meta small {
   color: #0b5ed7;
@@ -131,7 +152,7 @@ textarea {
       <div class="grid-2">
         <div>
           <label>Bo'lim</label>
-          <select id="secSelect">
+          <select id="secSelect" onchange="onSecChange()">
             <option value="obidalar">Tarixiy Obidalar</option>
             <option value="mehmonxonalar">Mehmonxonalar</option>
             <option value="kafe">Kafe va Restoranlar</option>
@@ -177,8 +198,11 @@ textarea {
 
       <div class="grid-2">
         <div>
-          <label>Rasm manzili (URL yoki images/...)</label>
-          <input type="text" id="itemImg" value="images/oqsoroy.jpg">
+          <label>Rasm faylini yuklash (kompyuter/telefondan)</label>
+          <input type="file" id="itemFile" accept="image/*" onchange="handleFileSelect(event)">
+          <label style="margin-top:8px;">Yoki rasm manzili (URL / images/...)</label>
+          <input type="text" id="itemImg" value="images/oqsoroy.jpg" oninput="updatePreview()">
+          <img id="imgPreview" class="preview-img" src="images/oqsoroy.jpg" alt="Ko'rinish">
         </div>
         <div>
           <label>Xarita havolasi (Google Maps)</label>
@@ -197,14 +221,23 @@ textarea {
 </div>
 
 <script>
-const STORAGE_KEY = "turizm_shoh_items_v8";
+const STORAGE_KEY = "turizm_shoh_items_v9";
 const ADMIN_PASS = "1234";
+
+const SECTION_DEFAULT_IMG = {
+  obidalar: "images/oqsoroy.jpg",
+  mehmonxonalar: "images/muzey.jpg",
+  kafe: "images/hunarmand.jpg",
+  transport: "images/xarita.jpg",
+  muzeylar: "images/muzey.jpg",
+  hunarmandchilik: "images/hunarmand.jpg"
+};
 
 const DEFAULT_ITEMS = [
   { id: 1, section: "obidalar", region: "Qashqadaryo viloyati", name: "Oqsaroy va Amir Temur haykali — Shahrisabz", info: "Shahrisabz shahri — Amir Temur davri me'moriy yodgorligi", price: "", image: "images/oqsoroy.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.0566,66.8289" },
-  { id: 2, section: "obidalar", region: "Qashqadaryo viloyati", name: "Dorut Tilovat majmuasi", info: "Shahrisabz shahri — Ko'k gumbaz va tarixiy maqbaralar majmuasi", price: "", image: "images/dorut_tilovat.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.0512,66.8261" },
-  { id: 3, section: "obidalar", region: "Buxoro viloyati", name: "Buxoro Arki (Ark qal'asi)", info: "Buxoro shahri — qadimiy Ark qal'asi va hukmdorlar qarorgohi", price: "", image: "https://upload.wikimedia.org/wikipedia/commons/6/69/Ark_of_Bukhara_2023.9.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.7778,64.4106" },
-  { id: 4, section: "mehmonxonalar", region: "Qashqadaryo viloyati", name: "Shahrisabz Boutique Hotel", info: "Shahrisabz markazi — qulay mehmonxona xizmatlari", price: "250 000 so'mdan", image: "images/mehmonxona.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+Boutique+Hotel" },
+  { id: 2, section: "obidalar", region: "Qashqadaryo viloyati", name: "Dorut Tilovat majmuasi", info: "Shahrisabz shahri — Ko'k gumbaz va tarixiy maqbaralar majmuasi", price: "", image: "images/dorut_tilovat.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=39.0512,66.8261" },
+  { id: 3, section: "obidalar", region: "Buxoro viloyati", name: "Buxoro Arki (Ark qal'asi)", info: "Buxoro shahri — qadimiy Ark qal'asi va hukmdorlar qarorgohi", price: "", image: "https://upload.wikimedia.org/wikipedia/commons/6/69/Ark_of_Bukhara_2023.9.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=39.7778,64.4106" },
+  { id: 4, section: "mehmonxonalar", region: "Qashqadaryo viloyati", name: "Shahrisabz Boutique Hotel", info: "Shahrisabz markazi — qulay mehmonxona xizmatlari", price: "250 000 so'mdan", image: "images/mehmonxona.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+Boutique+Hotel" },
   { id: 5, section: "kafe", region: "Qashqadaryo viloyati", name: "Hisor Milliy Taomlari", info: "Shahrisabz — an'anaviy milliy taomlar va restoran", price: "", image: "images/kafe.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+milliy+taomlar" },
   { id: 6, section: "transport", region: "Qashqadaryo viloyati", name: "Shahrisabz — Qarshi / Samarqand qatnovi", info: "Shaharlararo transport va sayohat yo'nalishlari", price: "25 000 so'mdan", image: "images/xarita.jpg", fallback: "images/xarita.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+avtovokzal" },
   { id: 7, section: "muzeylar", region: "Qashqadaryo viloyati", name: "Muzeylar — Shahrisabz", info: "Tarix va madaniyat muzeyi eksponatlari", price: "", image: "images/muzey.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+muzeyi" },
@@ -241,23 +274,61 @@ function loginAdmin() {
   }
 }
 
+function onSecChange() {
+  const sec = document.getElementById("secSelect").value;
+  const defImg = SECTION_DEFAULT_IMG[sec] || "images/oqsoroy.jpg";
+  document.getElementById("itemImg").value = defImg;
+  document.getElementById("imgPreview").src = defImg;
+}
+
+function updatePreview() {
+  const val = document.getElementById("itemImg").value.trim();
+  if (val) document.getElementById("imgPreview").src = val;
+}
+
+function handleFileSelect(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement("canvas");
+      const maxW = 800;
+      const scale = img.width > maxW ? (maxW / img.width) : 1;
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+      document.getElementById("itemImg").value = dataUrl;
+      document.getElementById("imgPreview").src = dataUrl;
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
 function addAdminItem(e) {
   e.preventDefault();
+  const sec = document.getElementById("secSelect").value;
+  const fb = SECTION_DEFAULT_IMG[sec] || "images/muzey.jpg";
+  const imgVal = document.getElementById("itemImg").value.trim() || fb;
+
   const list = readItems();
   list.push({
     id: Date.now(),
-    section: document.getElementById("secSelect").value,
+    section: sec,
     region: document.getElementById("regSelect").value,
     name: document.getElementById("itemName").value.trim(),
     info: document.getElementById("itemInfo").value.trim(),
     price: document.getElementById("itemPrice").value.trim(),
-    image: document.getElementById("itemImg").value.trim() || "images/oqsoroy.jpg",
-    fallback: "images/oqsoroy.jpg",
+    image: imgVal,
+    fallback: fb,
     location_url: document.getElementById("itemMap").value.trim()
   });
   writeItems(list);
   e.target.reset();
-  document.getElementById("itemImg").value = "images/oqsoroy.jpg";
+  onSecChange();
   alert("Ma'lumot saytga qo'shildi!");
 }
 
@@ -282,10 +353,13 @@ function renderAdminList() {
   }
   wrap.innerHTML = list.map(it => `
     <div class="item-row">
-      <div class="item-meta">
-        <small>${it.section} • ${it.region}</small>
-        <h4>${it.name}</h4>
-        <p>${it.info}${it.price ? " — <b>" + it.price + "</b>" : ""}</p>
+      <div class="item-left">
+        <img class="item-thumb" src="${it.image}" alt="" onerror="this.src='${it.fallback || "images/muzey.jpg"}'">
+        <div class="item-meta">
+          <small>${it.section} • ${it.region}</small>
+          <h4>${it.name}</h4>
+          <p>${it.info}${it.price ? " — <b>" + it.price + "</b>" : ""}</p>
+        </div>
       </div>
       <button type="button" class="btn btn-red" onclick="deleteAdminItem(${it.id})">O'chirish</button>
     </div>
