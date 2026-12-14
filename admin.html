@@ -13,13 +13,13 @@ body {
   color: #16202a;
   padding: 16px;
 }
-.admin-wrap {
-  max-width: 820px;
+.box {
+  max-width: 960px;
   margin: 0 auto;
   background: #fff;
   border-radius: 12px;
   padding: 20px;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
 .top-bar {
   display: flex;
@@ -27,155 +27,212 @@ body {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  border-bottom: 2px solid #e2e8f0;
-  padding-bottom: 12px;
   margin-bottom: 18px;
 }
-.top-bar h1 { margin: 0; font-size: 20px; color: #0b3d7a; }
-.back-btn {
+.top-bar h1 {
+  margin: 0;
+  font-size: 20px;
+}
+.top-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
   text-decoration: none;
-  background: #0b5ed7;
-  color: #fff;
-  padding: 8px 14px;
-  border-radius: 7px;
-  font-size: 13.5px;
-  font-weight: 600;
+  display: inline-block;
 }
-.form-grid {
+.btn-blue { background: #0b5ed7; color: #fff; }
+.btn-green { background: #15803d; color: #fff; }
+.btn-red { background: #dc2626; color: #fff; }
+.btn-gray { background: #e2e8f0; color: #1e293b; }
+
+.grid-2 {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px;
+  margin-bottom: 12px;
 }
-@media (min-width: 640px) {
-  .form-grid { grid-template-columns: 1fr 1fr; }
-  .full-row { grid-column: 1 / -1; }
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 5px;
 }
-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
 input, select, textarea {
   width: 100%;
   padding: 9px 10px;
   border: 1.5px solid #cbd5e1;
-  border-radius: 7px;
-  font-size: 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-family: inherit;
 }
-textarea { height: 75px; resize: vertical; }
-.save-btn {
-  background: #15803d;
-  color: #fff;
-  border: none;
-  padding: 11px 18px;
-  border-radius: 7px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
+textarea {
+  height: 75px;
+  resize: vertical;
+}
+.list-wrap {
+  margin-top: 24px;
+  border-top: 2px solid #e2e8f0;
+  padding-top: 16px;
 }
 .item-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 12px;
   border: 1px solid #dbe2ea;
-  border-radius: 8px;
-  margin-top: 10px;
+  border-radius: 9px;
+  padding: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
 }
-.del-btn {
-  background: #dc2626;
-  color: #fff;
-  border: none;
-  padding: 6px 11px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 12.5px;
-  font-weight: 600;
+.item-meta small {
+  color: #0b5ed7;
+  font-weight: 700;
+}
+.item-meta h4 {
+  margin: 4px 0;
+  font-size: 15px;
+}
+.item-meta p {
+  margin: 0;
+  font-size: 13px;
+  color: #475569;
 }
 </style>
 </head>
 <body>
-<div class="admin-wrap">
+<div class="box">
   <div class="top-bar">
     <h1>🔐 Admin Panel — TURIZM_SHOH_UZBEKISTON</h1>
-    <a href="index.html" class="back-btn">← Asosiy saytga qaytish</a>
-  </div>
-
-  <!-- PAROL OYNASI -->
-  <div id="loginBox">
-    <p style="margin-top:0;">Boshqaruv paneliga kirish uchun admin parolini kiriting:</p>
-    <div style="display:flex; gap:8px; max-width:360px;">
-      <input type="password" id="adminPass" placeholder="Parol (standart: admin123)">
-      <button type="button" class="save-btn" onclick="checkLogin()">Kirish</button>
+    <div class="top-actions">
+      <a href="index.html" class="btn btn-gray">← Asosiy saytga qaytish</a>
+      <button type="button" class="btn btn-gray" onclick="resetDefaults()">Standart ro'yxatni tiklash</button>
     </div>
   </div>
 
-  <!-- ADMIN BOSHQARUV QISMI -->
+  <div id="loginBox">
+    <p>Admin panelga kirish uchun parolni kiriting (standart parol: <b>1234</b>):</p>
+    <div style="display:flex; gap:8px; max-width:320px;">
+      <input type="password" id="adminPass" placeholder="Parol">
+      <button type="button" class="btn btn-blue" onclick="loginAdmin()">Kirish</button>
+    </div>
+  </div>
+
   <div id="panelBox" style="display:none;">
-    <form onsubmit="addAdminItem(event)" class="form-grid">
-      <div>
-        <label>Bo'lim:</label>
-        <select id="secSelect">
-          <option value="obidalar">Tarixiy Obidalar</option>
-          <option value="mehmonxonalar">Mehmonxonalar</option>
-          <option value="kafe">Kafe va Restoranlar</option>
-          <option value="transport">Transport Bo'limi</option>
-          <option value="muzeylar">Muzeylar</option>
-          <option value="hunarmandchilik">Hunarmandchilik</option>
-        </select>
+    <form onsubmit="addAdminItem(event)">
+      <div class="grid-2">
+        <div>
+          <label>Bo'lim</label>
+          <select id="secSelect">
+            <option value="obidalar">Tarixiy Obidalar</option>
+            <option value="mehmonxonalar">Mehmonxonalar</option>
+            <option value="kafe">Kafe va Restoranlar</option>
+            <option value="transport">Transport Bo'limi</option>
+            <option value="muzeylar">Muzeylar</option>
+            <option value="hunarmandchilik">Hunarmandchilik</option>
+          </select>
+        </div>
+        <div>
+          <label>Viloyat</label>
+          <select id="regSelect">
+            <option>Samarqand viloyati</option>
+            <option selected>Qashqadaryo viloyati</option>
+            <option>Buxoro viloyati</option>
+            <option>Xorazm viloyati</option>
+            <option>Toshkent viloyati</option>
+            <option>Farg'ona viloyati</option>
+            <option>Andijon viloyati</option>
+            <option>Namangan viloyati</option>
+            <option>Surxondaryo viloyati</option>
+            <option>Navoiy viloyati</option>
+            <option>Jizzax viloyati</option>
+            <option>Sirdaryo viloyati</option>
+          </select>
+        </div>
       </div>
-      <div>
-        <label>Viloyat:</label>
-        <select id="regSelect">
-          <option value="Samarqand viloyati">Samarqand viloyati</option>
-          <option value="Qashqadaryo viloyati" selected>Qashqadaryo viloyati</option>
-          <option value="Buxoro viloyati">Buxoro viloyati</option>
-          <option value="Xorazm viloyati">Xorazm viloyati</option>
-          <option value="Toshkent viloyati">Toshkent viloyati</option>
-          <option value="Farg'ona viloyati">Farg'ona viloyati</option>
-          <option value="Andijon viloyati">Andijon viloyati</option>
-          <option value="Namangan viloyati">Namangan viloyati</option>
-          <option value="Surxondaryo viloyati">Surxondaryo viloyati</option>
-          <option value="Navoiy viloyati">Navoiy viloyati</option>
-          <option value="Jizzax viloyati">Jizzax viloyati</option>
-          <option value="Sirdaryo viloyati">Sirdaryo viloyati</option>
-        </select>
+
+      <div class="grid-2">
+        <div>
+          <label>Nomi / Sarlavha</label>
+          <input type="text" id="itemName" required placeholder="Masalan: Registon maydoni">
+        </div>
+        <div>
+          <label>Narxi (ixtiyoriy)</label>
+          <input type="text" id="itemPrice" placeholder="Masalan: 30 000 so'm">
+        </div>
       </div>
-      <div class="full-row">
-        <label>Obyekt nomi:</label>
-        <input type="text" id="itemName" required placeholder="Masalan: Registon maydoni">
+
+      <div style="margin-bottom:12px;">
+        <label>Tavsif / Ma'lumot</label>
+        <textarea id="itemInfo" required placeholder="Obyekt haqida qisqacha ma'lumot..."></textarea>
       </div>
-      <div class="full-row">
-        <label>Tavsif / Ma'lumot:</label>
-        <textarea id="itemInfo" required placeholder="Qisqacha ma'lumot kiriting..."></textarea>
+
+      <div class="grid-2">
+        <div>
+          <label>Rasm manzili (URL yoki images/...)</label>
+          <input type="text" id="itemImg" value="images/oqsoroy.jpg">
+        </div>
+        <div>
+          <label>Xarita havolasi (Google Maps)</label>
+          <input type="text" id="itemMap" placeholder="https://maps.google.com/?q=...">
+        </div>
       </div>
-      <div>
-        <label>Narxi (ixtiyoriy):</label>
-        <input type="text" id="itemPrice" placeholder="Masalan: 25 000 so'mdan">
-      </div>
-      <div>
-        <label>Rasm manzili:</label>
-        <input type="text" id="itemImg" value="images/oqsoroy.jpg">
-      </div>
-      <div class="full-row">
-        <label>Google Maps havolasi:</label>
-        <input type="text" id="itemMap" placeholder="https://maps.google.com/?q=...">
-      </div>
-      <div class="full-row">
-        <button type="submit" class="save-btn">+ Ma'lumotni saytga qo'shish</button>
-      </div>
+
+      <button type="submit" class="btn btn-green">+ Saytga qo'shish</button>
     </form>
 
-    <h3 style="margin-top:24px;">Qo'shilgan ma'lumotlar ro'yxati (<span id="totalCount">0</span> ta)</h3>
-    <div id="adminList"></div>
+    <div class="list-wrap">
+      <h3>Kiritilgan obyektlar (<span id="totalCount">0</span>)</h3>
+      <div id="adminItemsList"></div>
+    </div>
   </div>
 </div>
 
 <script>
 const STORAGE_KEY = "turizm_shoh_items_v8";
-const ADMIN_PASS = "admin123";
+const ADMIN_PASS = "1234";
 
-function checkLogin() {
-  const val = document.getElementById("adminPass").value;
-  if (val === ADMIN_PASS) {
-    sessionStorage.setItem("turizm_admin_ok", "1");
+const DEFAULT_ITEMS = [
+  { id: 1, section: "obidalar", region: "Qashqadaryo viloyati", name: "Oqsaroy va Amir Temur haykali — Shahrisabz", info: "Shahrisabz shahri — Amir Temur davri me'moriy yodgorligi", price: "", image: "images/oqsoroy.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.0566,66.8289" },
+  { id: 2, section: "obidalar", region: "Qashqadaryo viloyati", name: "Dorut Tilovat majmuasi", info: "Shahrisabz shahri — Ko'k gumbaz va tarixiy maqbaralar majmuasi", price: "", image: "images/dorut_tilovat.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.0512,66.8261" },
+  { id: 3, section: "obidalar", region: "Buxoro viloyati", name: "Buxoro Arki (Ark qal'asi)", info: "Buxoro shahri — qadimiy Ark qal'asi va hukmdorlar qarorgohi", price: "", image: "https://upload.wikimedia.org/wikipedia/commons/6/69/Ark_of_Bukhara_2023.9.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.7778,64.4106" },
+  { id: 4, section: "mehmonxonalar", region: "Qashqadaryo viloyati", name: "Shahrisabz Boutique Hotel", info: "Shahrisabz markazi — qulay mehmonxona xizmatlari", price: "250 000 so'mdan", image: "images/mehmonxona.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+Boutique+Hotel" },
+  { id: 5, section: "kafe", region: "Qashqadaryo viloyati", name: "Hisor Milliy Taomlari", info: "Shahrisabz — an'anaviy milliy taomlar va restoran", price: "", image: "images/kafe.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+milliy+taomlar" },
+  { id: 6, section: "transport", region: "Qashqadaryo viloyati", name: "Shahrisabz — Qarshi / Samarqand qatnovi", info: "Shaharlararo transport va sayohat yo'nalishlari", price: "25 000 so'mdan", image: "images/xarita.jpg", fallback: "images/xarita.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+avtovokzal" },
+  { id: 7, section: "muzeylar", region: "Qashqadaryo viloyati", name: "Muzeylar — Shahrisabz", info: "Tarix va madaniyat muzeyi eksponatlari", price: "", image: "images/muzey.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+muzeyi" },
+  { id: 8, section: "hunarmandchilik", region: "Qashqadaryo viloyati", name: "Hunarmandchilik — Shahrisabz", info: "Milliy kashtachilik, yog'och o'ymakorligi va kulolchilik", price: "", image: "images/hunarmand.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+hunarmandchilik" }
+];
+
+function readItems() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw === null) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_ITEMS));
+    return DEFAULT_ITEMS.slice();
+  }
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : DEFAULT_ITEMS.slice();
+  } catch (e) {
+    return DEFAULT_ITEMS.slice();
+  }
+}
+
+function writeItems(list) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  renderAdminList();
+}
+
+function loginAdmin() {
+  const pass = document.getElementById("adminPass").value;
+  if (pass === ADMIN_PASS) {
     document.getElementById("loginBox").style.display = "none";
     document.getElementById("panelBox").style.display = "block";
     renderAdminList();
@@ -184,23 +241,9 @@ function checkLogin() {
   }
 }
 
-if (sessionStorage.getItem("turizm_admin_ok") === "1") {
-  document.getElementById("loginBox").style.display = "none";
-  document.getElementById("panelBox").style.display = "block";
-}
-
-function getStoredItems() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch (e) {
-    return [];
-  }
-}
-
 function addAdminItem(e) {
   e.preventDefault();
-  const list = getStoredItems();
+  const list = readItems();
   list.push({
     id: Date.now(),
     section: document.getElementById("secSelect").value,
@@ -212,42 +255,41 @@ function addAdminItem(e) {
     fallback: "images/oqsoroy.jpg",
     location_url: document.getElementById("itemMap").value.trim()
   });
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-  document.getElementById("itemName").value = "";
-  document.getElementById("itemInfo").value = "";
-  document.getElementById("itemPrice").value = "";
-  document.getElementById("itemMap").value = "";
-  renderAdminList();
-  alert("Saqlandi! Endi asosiy saytda ko'rinadi.");
+  writeItems(list);
+  e.target.reset();
+  document.getElementById("itemImg").value = "images/oqsoroy.jpg";
+  alert("Ma'lumot saytga qo'shildi!");
 }
 
 function deleteAdminItem(id) {
-  const list = getStoredItems().filter(x => x.id !== id);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-  renderAdminList();
+  const list = readItems().filter(it => it.id !== id);
+  writeItems(list);
+}
+
+function resetDefaults() {
+  if (confirm("Standart ro'yxat tiklansinmi?")) {
+    writeItems(DEFAULT_ITEMS.slice());
+  }
 }
 
 function renderAdminList() {
-  const list = getStoredItems();
+  const list = readItems().slice().sort((a, b) => b.id - a.id);
   document.getElementById("totalCount").textContent = list.length;
-  const el = document.getElementById("adminList");
+  const wrap = document.getElementById("adminItemsList");
   if (!list.length) {
-    el.innerHTML = "<p style='color:#64748b;'>Hozircha ro'yxat bo'sh. Avval asosiy saytni bir marta oching yoki yuqoridan qo'shing.</p>";
+    wrap.innerHTML = "<p>Hozircha obyektlar yo'q.</p>";
     return;
   }
-  el.innerHTML = list.slice().reverse().map(it => `
+  wrap.innerHTML = list.map(it => `
     <div class="item-row">
-      <div>
-        <strong>${it.name}</strong><br>
-        <small style="color:#475569;">${it.section} • ${it.region}</small>
+      <div class="item-meta">
+        <small>${it.section} • ${it.region}</small>
+        <h4>${it.name}</h4>
+        <p>${it.info}${it.price ? " — <b>" + it.price + "</b>" : ""}</p>
       </div>
-      <button type="button" class="del-btn" onclick="deleteAdminItem(${it.id})">O'chirish</button>
+      <button type="button" class="btn btn-red" onclick="deleteAdminItem(${it.id})">O'chirish</button>
     </div>
   `).join("");
-}
-
-if (sessionStorage.getItem("turizm_admin_ok") === "1") {
-  renderAdminList();
 }
 </script>
 </body>
