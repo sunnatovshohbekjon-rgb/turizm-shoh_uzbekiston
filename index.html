@@ -4,7 +4,7 @@
 
 <head>
 
-<meta charset="UTF-8">
+<meta charset="UTF-8".
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -1072,18 +1072,6 @@ min-height: 82px;
 
 <div class="menu-dropdown" id="menuDropdown">
 
-<button type="button" onclick="openSection('obidalar')">🏛️ Tarixiy Obidalar</button>
-
-<button type="button" onclick="openSection('mehmonxonalar')">🛏️ Mehmonxonalar</button>
-
-<button type="button" onclick="openSection('kafe')">🍽️ Kafe va Restoranlar</button>
-
-<button type="button" onclick="openSection('transport')">🚌 Transport Bo'limi</button>
-
-<button type="button" onclick="openSection('muzeylar')">🏛️ Muzeylar</button>
-
-<button type="button" onclick="openSection('hunarmandchilik')">🏺 Hunarmandchilik</button>
-
 <a href="admin.html">🔐 Admin Panel</a>
 
 </div>
@@ -1425,469 +1413,383 @@ const DEFAULT_ITEMS = [
 
 
 
-const I18N = {
-
-uz: {
-
-searchPh: "Qidiruv...",
-
-welcome: "O'zbekistonga xush kelibiz!",
-
-menu: "Menyu",
-
-obidalar: "Tarixiy Obidalar",
-
-mehmonxonalar: "Mehmonxonalar",
-
-kafe: "Kafe va Restoranlar",
-
-transport: "Transport Bo'limi",
-
-muzeylar: "Muzeylar",
-
-hunarmandchilik: "Hunarmandchilik",
-
-cap1: "Oqsaroy va Amir Temur haykali — Shahrisabz",
-
-cap2: "O'zbekiston xaritasi",
-
-cap3: "Muzeylar — Shahrisabz",
-
-cap4: "Hunarmandchilik — Shahrisabz",
-
-footerPlace: "Qashqadaryo viloyati Shahrisabz",
-
-mapBtn: "📍 Lakatsiya (Xarita)",
-
-pricePrefix: "Narx: "
-
-},
-
-ru: {
-
-searchPh: "Поиск...",
-
-welcome: "Добро пожаловать в Узбекистан!",
-
-menu: "Меню",
-
-obidalar: "Исторические памятники",
-
-mehmonxonalar: "Гостиницы",
-
-kafe: "Кафе и рестораны",
-
-transport: "Транспортный отдел",
-
-muzeylar: "Музеи",
-
-hunarmandchilik: "Ремесленничество",
-
-cap1: "Оксарой и памятник Амира Темура — Шахрисабз",
-
-cap2: "Карта Узбекистана",
-
-cap3: "Музеи — Шахрисабз",
-
-cap4: "Ремесленничество — Шахрисабз",
-
-footerPlace: "Кашкадарьинская область, Шахрисабз",
-
-mapBtn: "📍 Локация (Карта)",
-
-pricePrefix: "Цена: "
-
-},
-
-en: {
-
-searchPh: "Search...",
-
-welcome: "Welcome to Uzbekistan!",
-
-menu: "Menu",
-
-obidalar: "Historical Monuments",
-
-mehmonxonalar: "Hotels",
-
-kafe: "Cafes & Restaurants",
-
-transport: "Transport Section",
-
-muzeylar: "Museums",
-
-hunarmandchilik: "Crafts",
-
-cap1: "Oqsaroy & Amir Temur Monument — Shahrisabz",
-
-cap2: "Map of Uzbekistan",
-
-cap3: "Museums — Shahrisabz",
-
-cap4: "Crafts — Shahrisabz",
-
-footerPlace: "Kashkadarya Region, Shahrisabz",
-
-mapBtn: "📍 Location (Map)",
-
-pricePrefix: "Price: "
-
-}
-
-};
-
-
-
-let currentSection = "";
-
-let selectedRegion = "Qashqadaryo viloyati";
-
-
-
-function getLangPack() {
-
-const code = document.getElementById("langSelect").value || "uz";
-
-return I18N[code] || I18N.uz;
-
-}
-
-
-
-function applyLang() {
-
-const t = getLangPack();
-
-document.getElementById("welcomeText").textContent = t.welcome;
-
-document.getElementById("menuLabel").textContent = t.menu;
-
-document.getElementById("cat-obidalar").textContent = t.obidalar;
-
-document.getElementById("cat-mehmonxonalar").textContent = t.mehmonxonalar;
-
-document.getElementById("cat-kafe").textContent = t.kafe;
-
-document.getElementById("cat-transport").textContent = t.transport;
-
-document.getElementById("cat-muzeylar").textContent = t.muzeylar;
-
-document.getElementById("cat-hunarmandchilik").textContent = t.hunarmandchilik;
-
-document.getElementById("cap-1").textContent = t.cap1;
-
-document.getElementById("cap-2").textContent = t.cap2;
-
-document.getElementById("cap-3").textContent = t.cap3;
-
-document.getElementById("cap-4").textContent = t.cap4;
-
-document.getElementById("footerPlace").textContent = t.footerPlace;
-
-if (!currentSection) {
-
-document.getElementById("qInput").placeholder = t.searchPh;
-
-}
-
-}
-
-
-
-function toggleMenu() {
-
-const dd = document.getElementById("menuDropdown");
-
-dd.style.display = (dd.style.display === "block") ? "none" : "block";
-
-}
-
-
-
-document.addEventListener("click", function(e) {
-
-if (!e.target.closest(".lang-menu-row")) {
-
-document.getElementById("menuDropdown").style.display = "none";
-
-}
-
-});
-
-
-
-function getItems() {
-
-const raw = localStorage.getItem("turizm_shoh_items_v7");
-
-if (!raw) {
-
-localStorage.setItem("turizm_shoh_items_v7", JSON.stringify(DEFAULT_ITEMS));
-
-return DEFAULT_ITEMS;
-
-}
-
-try {
-
-const parsed = JSON.parse(raw);
-
-return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_ITEMS;
-
-} catch (e) {
-
-return DEFAULT_ITEMS;
-
-}
-
-}
-
-
-
-function normalizeMapUrl(v) {
-
-v = String(v || "").trim();
-
-if (!v) return "";
-
-if (/^https?:\/\//i.test(v)) return v;
-
-if (/^maps\.google\.com|^goo\.gl\/maps|^maps\.app\.goo\.gl/i.test(v)) return "https://" + v;
-
-return "https://maps.google.com/?q=" + encodeURIComponent(v);
-
-}
-
-
-
-function openSection(secKey) {
-
-currentSection = secKey;
-
-document.getElementById("menuDropdown").style.display = "none";
-
-document.getElementById("qInput").value = "";
-
-document.getElementById("homeView").style.display = "none";
-
-document.getElementById("sectionView").style.display = "block";
-
-renderSectionView();
-
-window.scrollTo({ top: 0, behavior: "smooth" });
-
-}
-
-
-
-function goHome() {
-
-currentSection = "";
-
-document.getElementById("qInput").value = "";
-
-document.getElementById("qInput").placeholder = getLangPack().searchPh;
-
-document.getElementById("sectionView").style.display = "none";
-
-document.getElementById("homeView").style.display = "block";
-
-window.scrollTo({ top: 0, behavior: "smooth" });
-
-}
-
-
-
-function selectRegionCard(regName) {
-
-selectedRegion = regName;
-
-renderSectionView();
-
-}
-
-
-
-function onSearchSubmit() {
-
-if (!currentSection) {
-
-openSection("obidalar");
-
-return;
-
-}
-
-renderSectionView();
-
-}
-
-
-
-function onSearchLive() {
-
-if (currentSection) {
-
-renderSectionView();
-
-}
-
-}
-
-
-
-function renderSectionView() {
-
-const meta = SECTION_META[currentSection] || SECTION_META.obidalar;
-
-const allItems = getItems();
-
-const q = document.getElementById("qInput").value.trim().toLowerCase();
-
-const t = getLangPack();
-
-
-
-document.getElementById("qInput").placeholder = "Qidiruv: " + meta.title + "...";
-
-document.getElementById("secSubtitle").textContent = meta.title + " — 12 viloyat";
-
-document.getElementById("secTagline").textContent = meta.tagline;
-
-document.getElementById("carouselHeading").textContent = meta.carouselTitle;
-
-document.getElementById("selectedRegionHeading").textContent = selectedRegion + " " + meta.plural;
-
-
-
-
-const carouselEl = document.getElementById("regionCarousel");
-
-carouselEl.innerHTML = REGIONS_12.map(r => {
-
-const count = allItems.filter(it => it.section === currentSection && it.region === r.name).length;
-
-const isAct = (r.name === selectedRegion) ? "active" : "";
-
-return `
-
-<button type="button" class="reg-chip ${isAct}" onclick="selectRegionCard('${r.name.replace(/'/g, "\\'")}')">
-
-<img src="${r.thumb}" alt="" onerror="this.src='images/oqsoroy.jpg'">
-
-<div class="reg-chip-text">
-
-${r.name}
-
-<span class="reg-chip-count">(${count} ta ${meta.emptyWord})</span>
-
-</div>
-
-</button>
-
-`;
-
-}).join("");
-
-
-
-const filtered = allItems.filter(it => {
-
-const okSec = it.section === currentSection;
-
-const okReg = it.region === selectedRegion;
-
-const okQ = !q ||
-
-it.name.toLowerCase().includes(q) ||
-
-it.info.toLowerCase().includes(q) ||
-
-String(it.price || "").toLowerCase().includes(q);
-
-return okSec && okReg && okQ;
-
-}).sort((a, b) => b.id - a.id);
-
-
-
-const contentEl = document.getElementById("sectionContent");
-
-if (!filtered.length) {
-
-contentEl.innerHTML = `
-
-<div class="empty-card">
-
-<div class="empty-ico">${meta.icon}</div>
-
-<p class="empty-title">Hozircha ${meta.emptyWord} kiritilmagan</p>
-
-<p class="empty-sub">Ushbu viloyat bo'yicha ${meta.emptyWord} ro'yxati bo'sh</p>
-
-
-</div>
-
-`;
-
-return;
-
-}
-
-
-
-contentEl.innerHTML = `<div class="items-list">` + filtered.map(it => {
-
-const fb = it.fallback || "images/oqsoroy.jpg";
-
-const mapHref = normalizeMapUrl(it.location_url);
-
-const priceHtml = (it.section === "transport" || it.price)
-
-? `<div class="price-tag">💵 ${t.pricePrefix}${it.price || "Kelishiladi"}</div>`
-
-: "";
-
-return `
-
-<div class="place-card">
-
-<div>
-
-<img src="${it.image || fb}" alt="${it.name}" data-fb="${fb}" onerror="if(this.src.indexOf(this.dataset.fb)===-1){this.src=this.dataset.fb;}">
-
-<div class="place-body">
-
-<small>${it.region}</small>
-
-<h4>${it.name}</h4>
-
-<p>${it.info}</p>
-
-${priceHtml}
-
-</div>
-
-</div>
-
-<div class="place-foot">
-
-${mapHref ? `<a class="map-link" href="${mapHref}" target="_blank" rel="noopener">${t.mapBtn}</a>` : ""}
-
-</div>
-
-</div>
-
-`;
-
-}).join("") + `</div>`;
-
-}
-
-
-
-applyLang();
+const REGION_TR = {
+            "Samarqand viloyati": { ru: "Самаркандская область", en: "Samarkand Region" },
+            "Qashqadaryo viloyati": { ru: "Кашкадарьинская область", en: "Kashkadarya Region" },
+            "Buxoro viloyati": { ru: "Бухарская область", en: "Bukhara Region" },
+            "Xorazm viloyati": { ru: "Хорезмская область", en: "Khorezm Region" },
+            "Toshkent viloyati": { ru: "Ташкентская область", en: "Tashkent Region" },
+            "Farg'ona viloyati": { ru: "Ферганская область", en: "Fergana Region" },
+            "Andijon viloyati": { ru: "Андижанская область", en: "Andijan Region" },
+            "Namangan viloyati": { ru: "Наманганская область", en: "Namangan Region" },
+            "Surxondaryo viloyati": { ru: "Сурхандарьинская область", en: "Surkhandarya Region" },
+            "Navoiy viloyati": { ru: "Навоийская область", en: "Navoiy Region" },
+            "Jizzax viloyati": { ru: "Джизакская область", en: "Jizzakh Region" },
+            "Sirdaryo viloyati": { ru: "Сырдарьинская область", en: "Sirdaryo Region" }
+        };
+
+        const SECTION_TR = {
+            obidalar: {
+                ru: { title: "Исторические памятники", tagline: "Самые известные исторические памятники Узбекистана", carouselTitle: "Исторические памятники по регионам", plural: "— памятники", emptyWord: "исторических памятников" },
+                en: { title: "Historical Monuments", tagline: "Most famous historical monuments of Uzbekistan", carouselTitle: "Historical monuments by region", plural: "Monuments", emptyWord: "historical monuments" }
+            },
+            mehmonxonalar: {
+                ru: { title: "Гостиницы", tagline: "Лучшие гостиницы Узбекистана", carouselTitle: "Гостиницы по регионам", plural: "— гостиницы", emptyWord: "гостиниц" },
+                en: { title: "Hotels", tagline: "Best hotels in Uzbekistan", carouselTitle: "Hotels by region", plural: "Hotels", emptyWord: "hotels" }
+            },
+            kafe: {
+                ru: { title: "Кафе и рестораны", tagline: "Заведения национальной и современной кухни", carouselTitle: "Кафе и рестораны по регионам", plural: "— кафе и рестораны", emptyWord: "кафе и ресторанов" },
+                en: { title: "Cafes & Restaurants", tagline: "National and modern cuisine venues", carouselTitle: "Cafes & restaurants by region", plural: "Cafes & Restaurants", emptyWord: "cafes & restaurants" }
+            },
+            transport: {
+                ru: { title: "Транспортный отдел", tagline: "Удобные междугородние маршруты и цены", carouselTitle: "Транспортные маршруты по регионам", plural: "— транспортные маршруты", emptyWord: "маршрутов" },
+                en: { title: "Transport Section", tagline: "Comfortable intercity routes and fares", carouselTitle: "Transport routes by region", plural: "Transport Routes", emptyWord: "transport routes" }
+            },
+            muzeylar: {
+                ru: { title: "Музеи", tagline: "Выставки богатой истории и культурного наследия", carouselTitle: "Музеи по регионам", plural: "— музеи", emptyWord: "музеев" },
+                en: { title: "Museums", tagline: "Exhibitions of rich history and cultural heritage", carouselTitle: "Museums by region", plural: "Museums", emptyWord: "museums" }
+            },
+            hunarmandchilik: {
+                ru: { title: "Ремесленничество", tagline: "Национальная вышивка, гончарное дело и мастера", carouselTitle: "Ремесленничество по регионам", plural: "— ремесленные мастерские", emptyWord: "объектов ремесел" },
+                en: { title: "Crafts", tagline: "National embroidery, pottery and master artisans", carouselTitle: "Crafts by region", plural: "Craft Workshops", emptyWord: "craft workshops" }
+            }
+        };
+
+        const ITEM_TR = {
+            1: {
+                ru: { name: "Оксарой и памятник Амира Темура — Шахрисабз", info: "Город Шахрисабз — архитектурный памятник эпохи Амира Темура", price: "" },
+                en: { name: "Oqsaroy & Amir Temur Monument — Shahrisabz", info: "Shahrisabz city — architectural monument of the Amir Temur era", price: "" }
+            },
+            2: {
+                ru: { name: "Мемориальный комплекс Дорут Тиловат", info: "Город Шахрисабз — мечеть Кок-Гумбаз и комплекс исторических мавзолеев", price: "" },
+                en: { name: "Dorut Tilovat Memorial Complex", info: "Shahrisabz city — Kok Gumbaz Mosque and historical mausoleum complex", price: "" }
+            },
+            3: {
+                ru: { name: "Крепость Арк в Бухаре", info: "Город Бухара — древняя цитадель Арк и резиденция правителей", price: "" },
+                en: { name: "Ark Fortress of Bukhara", info: "Bukhara city — ancient Ark citadel and royal residence", price: "" }
+            },
+            4: {
+                ru: { name: "Бутик-отель Шахрисабз", info: "Центр Шахрисабза — комфортабельные гостиничные услуги", price: "от 250 000 сум" },
+                en: { name: "Shahrisabz Boutique Hotel", info: "Center of Shahrisabz — comfortable boutique hotel services", price: "from 250,000 UZS" }
+            },
+            5: {
+                ru: { name: "Ресторан национальной кухни «Хисор»", info: "Шахрисабз — традиционные национальные блюда и ресторан", price: "" },
+                en: { name: "Hisor National Cuisine Restaurant", info: "Shahrisabz — traditional national dishes and restaurant", price: "" }
+            },
+            6: {
+                ru: { name: "Маршрут Шахрисабз — Карши / Самарканд", info: "Междугородний транспорт и туристические маршруты", price: "от 25 000 сум" },
+                en: { name: "Shahrisabz — Karshi / Samarkand Route", info: "Intercity transport and tourist travel routes", price: "from 25,000 UZS" }
+            },
+            7: {
+                ru: { name: "Музеи — Шахрисабз", info: "Экспонаты музея истории и материальной культуры", price: "" },
+                en: { name: "Museums — Shahrisabz", info: "Exhibits of the Museum of History and Material Culture", price: "" }
+            },
+            8: {
+                ru: { name: "Ремесленничество — Шахрисабз", info: "Национальная вышивка, резьба по дереву и гончарное дело", price: "" },
+                en: { name: "Crafts — Shahrisabz", info: "National embroidery, woodcarving and traditional pottery", price: "" }
+            }
+        };
+
+        const I18N = {
+            uz: {
+                searchPh: "Qidiruv...",
+                welcome: "O'zbekistonga xush kelibiz!",
+                menu: "Menyu",
+                obidalar: "Tarixiy Obidalar",
+                mehmonxonalar: "Mehmonxonalar",
+                kafe: "Kafe va Restoranlar",
+                transport: "Transport Bo'limi",
+                muzeylar: "Muzeylar",
+                hunarmandchilik: "Hunarmandchilik",
+                adminPanel: "🔐 Admin Panel",
+                backBtn: "← Orqaga",
+                regionsCount: "12 viloyat",
+                countUnit: "ta",
+                cap1: "Oqsaroy va Amir Temur haykali — Shahrisabz",
+                cap2: "O'zbekiston xaritasi",
+                cap3: "Muzeylar — Shahrisabz",
+                cap4: "Hunarmandchilik — Shahrisabz",
+                footerPlace: "Qashqadaryo viloyati Shahrisabz",
+                mapBtn: "📍 Lakatsiya (Xarita)",
+                pricePrefix: "Narx: ",
+                negotiable: "Kelishiladi",
+                emptyTitle: (w) => `Hozircha ${w} kiritilmagan`,
+                emptySub: (w) => `Ushbu viloyat bo'yicha ${w} ro'yxati bo'sh`
+            },
+            ru: {
+                searchPh: "Поиск...",
+                welcome: "Добро пожаловать в Узбекистан!",
+                menu: "Меню",
+                obidalar: "Исторические памятники",
+                mehmonxonalar: "Гостиницы",
+                kafe: "Кафе и рестораны",
+                transport: "Транспортный отдел",
+                muzeylar: "Музеи",
+                hunarmandchilik: "Ремесленничество",
+                adminPanel: "🔐 Панель администратора",
+                backBtn: "← Назад",
+                regionsCount: "12 областей",
+                countUnit: "шт.",
+                cap1: "Оксарой и памятник Амира Темура — Шахрисабз",
+                cap2: "Карта Узбекистана",
+                cap3: "Музеи — Шахрисабз",
+                cap4: "Ремесленничество — Шахрисабз",
+                footerPlace: "Кашкадарьинская область, Шахрисабз",
+                mapBtn: "📍 Локация (Карта)",
+                pricePrefix: "Цена: ",
+                negotiable: "Договорная",
+                emptyTitle: (w) => `Пока нет добавленных ${w}`,
+                emptySub: (w) => `Список ${w} по этому региону пуст`
+            },
+            en: {
+                searchPh: "Search...",
+                welcome: "Welcome to Uzbekistan!",
+                menu: "Menu",
+                obidalar: "Historical Monuments",
+                mehmonxonalar: "Hotels",
+                kafe: "Cafes & Restaurants",
+                transport: "Transport Section",
+                muzeylar: "Museums",
+                hunarmandchilik: "Crafts",
+                adminPanel: "🔐 Admin Panel",
+                backBtn: "← Back",
+                regionsCount: "12 regions",
+                countUnit: "",
+                cap1: "Oqsaroy & Amir Temur Monument — Shahrisabz",
+                cap2: "Map of Uzbekistan",
+                cap3: "Museums — Shahrisabz",
+                cap4: "Crafts — Shahrisabz",
+                footerPlace: "Kashkadarya Region, Shahrisabz",
+                mapBtn: "📍 Location (Map)",
+                pricePrefix: "Price: ",
+                negotiable: "Negotiable",
+                emptyTitle: (w) => `No ${w} added yet`,
+                emptySub: (w) => `The list of ${w} for this region is empty`
+            }
+        };
+
+        let currentSection = "";
+        let selectedRegion = "Qashqadaryo viloyati";
+
+        function getLangCode() {
+            return document.getElementById("langSelect").value || "uz";
+        }
+
+        function getLangPack() {
+            return I18N[getLangCode()] || I18N.uz;
+        }
+
+        function trRegion(regName) {
+            const lang = getLangCode();
+            if (lang === "uz") return regName;
+            return (REGION_TR[regName] && REGION_TR[regName][lang]) || regName;
+        }
+
+        function trSection(secKey) {
+            const lang = getLangCode();
+            const base = SECTION_META[secKey] || SECTION_META.obidalar;
+            if (lang === "uz") return base;
+            const tr = SECTION_TR[secKey] && SECTION_TR[secKey][lang];
+            return tr ? Object.assign({}, base, tr) : base;
+        }
+
+        function trItem(it, field) {
+            const lang = getLangCode();
+            if (lang !== "uz") {
+                if (it[field + "_" + lang]) return it[field + "_" + lang];
+                if (ITEM_TR[it.id] && ITEM_TR[it.id][lang] && ITEM_TR[it.id][lang][field] !== undefined) {
+                    return ITEM_TR[it.id][lang][field];
+                }
+            }
+            return it[field] || "";
+        }
+
+        function applyLang() {
+            const t = getLangPack();
+            document.documentElement.lang = getLangCode();
+            document.getElementById("welcomeText").textContent = t.welcome;
+            document.getElementById("menuLabel").textContent = t.menu;
+            if (document.getElementById("cat-obidalar")) document.getElementById("cat-obidalar").textContent = t.obidalar;
+            if (document.getElementById("cat-mehmonxonalar")) document.getElementById("cat-mehmonxonalar").textContent = t.mehmonxonalar;
+            if (document.getElementById("cat-kafe")) document.getElementById("cat-kafe").textContent = t.kafe;
+            if (document.getElementById("cat-transport")) document.getElementById("cat-transport").textContent = t.transport;
+            if (document.getElementById("cat-muzeylar")) document.getElementById("cat-muzeylar").textContent = t.muzeylar;
+            if (document.getElementById("cat-hunarmandchilik")) document.getElementById("cat-hunarmandchilik").textContent = t.hunarmandchilik;
+
+            const adminEl = document.querySelector("#menuDropdown a[href='admin.html']");
+            if (adminEl) adminEl.textContent = t.adminPanel;
+
+            const backEl = document.querySelector("#sectionView .back-pill");
+            if (backEl) backEl.textContent = t.backBtn;
+
+            document.getElementById("cap-1").textContent = t.cap1;
+            document.getElementById("cap-2").textContent = t.cap2;
+            document.getElementById("cap-3").textContent = t.cap3;
+            document.getElementById("cap-4").textContent = t.cap4;
+            document.getElementById("footerPlace").textContent = t.footerPlace;
+
+            if (!currentSection) {
+                document.getElementById("qInput").placeholder = t.searchPh;
+            } else {
+                renderSectionView();
+            }
+        }
+
+        function toggleMenu() {
+            const dd = document.getElementById("menuDropdown");
+            dd.style.display = (dd.style.display === "block") ? "none" : "block";
+        }
+
+        document.addEventListener("click", function(e) {
+            if (!e.target.closest(".lang-menu-row")) {
+                document.getElementById("menuDropdown").style.display = "none";
+            }
+        });
+
+        function getItems() {
+            const raw = localStorage.getItem("turizm_shoh_items_v7");
+            if (!raw) {
+                localStorage.setItem("turizm_shoh_items_v7", JSON.stringify(DEFAULT_ITEMS));
+                return DEFAULT_ITEMS;
+            }
+            try {
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_ITEMS;
+            } catch (e) {
+                return DEFAULT_ITEMS;
+            }
+        }
+
+        function normalizeMapUrl(v) {
+            v = String(v || "").trim();
+            if (!v) return "";
+            if (/^https?:\/\//i.test(v)) return v;
+            if (/^maps\.google\.com|^goo\.gl\/maps|^maps\.app\.goo\.gl/i.test(v)) return "https://" + v;
+            return "https://maps.google.com/?q=" + encodeURIComponent(v);
+        }
+
+        function openSection(secKey) {
+            currentSection = secKey;
+            document.getElementById("menuDropdown").style.display = "none";
+            document.getElementById("qInput").value = "";
+            document.getElementById("homeView").style.display = "none";
+            document.getElementById("sectionView").style.display = "block";
+            renderSectionView();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function goHome() {
+            currentSection = "";
+            document.getElementById("qInput").value = "";
+            document.getElementById("qInput").placeholder = getLangPack().searchPh;
+            document.getElementById("sectionView").style.display = "none";
+            document.getElementById("homeView").style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function selectRegionCard(regName) {
+            selectedRegion = regName;
+            renderSectionView();
+        }
+
+        function onSearchSubmit() {
+            if (!currentSection) {
+                openSection("obidalar");
+                return;
+            }
+            renderSectionView();
+        }
+
+        function onSearchLive() {
+            if (currentSection) {
+                renderSectionView();
+            }
+        }
+
+        function renderSectionView() {
+            const meta = trSection(currentSection);
+            const allItems = getItems();
+            const q = document.getElementById("qInput").value.trim().toLowerCase();
+            const t = getLangPack();
+
+            document.getElementById("qInput").placeholder = `${t.searchPh.replace("...", "")}: ${meta.title}...`;
+            document.getElementById("secSubtitle").textContent = `${meta.title} — ${t.regionsCount}`;
+            document.getElementById("secTagline").textContent = meta.tagline;
+            document.getElementById("carouselHeading").textContent = meta.carouselTitle;
+            document.getElementById("selectedRegionHeading").textContent = `${trRegion(selectedRegion)} ${meta.plural}`;
+
+            const carouselEl = document.getElementById("regionCarousel");
+            carouselEl.innerHTML = REGIONS_12.map(r => {
+                const count = allItems.filter(it => it.section === currentSection && it.region === r.name).length;
+                const isAct = (r.name === selectedRegion) ? "active" : "";
+                const countLabel = t.countUnit ? `(${count} ${t.countUnit} ${meta.emptyWord})` : `(${count} ${meta.emptyWord})`;
+                return `
+                    <button type="button" class="reg-chip ${isAct}" onclick="selectRegionCard('${r.name.replace(/'/g, "\\'")}')">
+                        <img src="${r.thumb}" alt="" onerror="this.src='images/oqsoroy.jpg'">
+                        <div class="reg-chip-text">
+                            ${trRegion(r.name)}
+                            <span class="reg-chip-count">${countLabel}</span>
+                        </div>
+                    </button>
+                `;
+            }).join("");
+
+            const filtered = allItems.filter(it => {
+                const okSec = it.section === currentSection;
+                const okReg = it.region === selectedRegion;
+                const nameText = trItem(it, "name").toLowerCase();
+                const infoText = trItem(it, "info").toLowerCase();
+                const priceText = trItem(it, "price").toLowerCase();
+                const okQ = !q ||
+                    nameText.includes(q) ||
+                    infoText.includes(q) ||
+                    priceText.includes(q) ||
+                    it.name.toLowerCase().includes(q) ||
+                    it.info.toLowerCase().includes(q);
+                return okSec && okReg && okQ;
+            }).sort((a, b) => b.id - a.id);
+
+            const contentEl = document.getElementById("sectionContent");
+            if (!filtered.length) {
+                contentEl.innerHTML = `
+                    <div class="empty-card">
+                        <div class="empty-ico">${meta.icon}</div>
+                        <p class="empty-title">${t.emptyTitle(meta.emptyWord)}</p>
+                        <p class="empty-sub">${t.emptySub(meta.emptyWord)}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            contentEl.innerHTML = `<div class="items-list">` + filtered.map(it => {
+                const fb = it.fallback || "images/oqsoroy.jpg";
+                const mapHref = normalizeMapUrl(it.location_url);
+                const dispName = trItem(it, "name");
+                const dispInfo = trItem(it, "info");
+                const dispPrice = trItem(it, "price");
+                const priceHtml = (it.section === "transport" || dispPrice)
+                    ? `<div class="price-tag">💵 ${t.pricePrefix}${dispPrice || t.negotiable}</div>`
+                    : "";
+                return `
+                    <div class="place-card">
+                        <div>
+                            <img src="${it.image || fb}" alt="${dispName}" data-fb="${fb}" onerror="if(this.src.indexOf(this.dataset.fb)===-1){this.src=this.dataset.fb;}">
+                            <div class="place-body">
+                                <small>${trRegion(it.region)}</small>
+                                <h4>${dispName}</h4>
+                                <p>${dispInfo}</p>
+                                ${priceHtml}
+                            </div>
+                        </div>
+                        <div class="place-foot">
+                            ${mapHref ? `<a class="map-link" href="${mapHref}" target="_blank" rel="noopener">${t.mapBtn}</a>` : ""}
+                        </div>
+                    </div>
+                `;
+            }).join("") + `</div>`;
+        }
+
+        applyLang();
 
 </script>
 
