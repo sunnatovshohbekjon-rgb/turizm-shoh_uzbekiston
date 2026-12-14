@@ -349,21 +349,6 @@ font-size: 15px;
 font-weight: 700;
 color: #111827;
 }
-.add-outline-btn {
-border: 1.5px solid #0b5ed7;
-background: #eff6ff;
-color: #0b5ed7;
-padding: 6px 12px;
-border-radius: 7px;
-font-size: 12.5px;
-font-weight: 700;
-cursor: pointer;
-white-space: nowrap;
-}
-.add-outline-btn:hover {
-background: #0b5ed7;
-color: #fff;
-}
 
 .empty-card {
 border: 1.5px dashed #cbd5e1;
@@ -385,20 +370,9 @@ font-weight: 700;
 color: #1e293b;
 }
 .empty-sub {
-margin: 0 0 16px;
+margin: 0;
 font-size: 12.5px;
 color: #64748b;
-}
-.add-primary-btn {
-display: inline-block;
-background: #1d3b66;
-color: #fff;
-border: none;
-padding: 9px 18px;
-border-radius: 7px;
-font-size: 13px;
-font-weight: 600;
-cursor: pointer;
 }
 
 .items-list {
@@ -611,7 +585,6 @@ min-height: 82px;
 
 <div class="sec-list-bar">
 <h3 id="selectedRegionHeading">Qashqadaryo viloyati obidalari</h3>
-<button type="button" class="add-outline-btn" id="sectionAddBtn" onclick="openAddModal()">+ Obida qo'shish</button>
 </div>
 
 <div id="sectionContent"></div>
@@ -624,39 +597,6 @@ min-height: 82px;
 <div class="footer-top">2026. TURIZM_SHOH_UZBEKISTON</div>
 <div class="footer-place" id="footerPlace">Qashqadaryo viloyati Shahrisabz</div>
 </div>
-</div>
-</div>
-
-<!-- QO'SHISH MODAL OYNASI -->
-<div id="addModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center; padding:15px;">
-<div style="background:#fff; width:100%; max-width:480px; padding:20px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.2); position:relative;">
-<h3 style="margin-top:0; color:#1e293b;" id="modalTitle">Yangi ma'lumot qo'shish</h3>
-<form onsubmit="saveNewItem(event)">
-<div style="margin-bottom:12px;">
-<label style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">Nomi / Sarlavha:</label>
-<input type="text" id="newItemName" required style="width:100%; padding:9px; border:1.5px solid #cbd5e1; border-radius:7px;">
-</div>
-<div style="margin-bottom:12px;">
-<label style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">Tavsif / Ma'lumot:</label>
-<textarea id="newItemInfo" required style="width:100%; height:70px; padding:9px; border:1.5px solid #cbd5e1; border-radius:7px; resize:none;"></textarea>
-</div>
-<div style="margin-bottom:12px;" id="priceRow">
-<label style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">Narxi (ixtiyoriy):</label>
-<input type="text" id="newItemPrice" style="width:100%; padding:9px; border:1.5px solid #cbd5e1; border-radius:7px;" placeholder="Masalan: 25 000 so'm">
-</div>
-<div style="margin-bottom:12px;">
-<label style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">Rasm manzili (URL / images/...):</label>
-<input type="text" id="newItemImg" style="width:100%; padding:9px; border:1.5px solid #cbd5e1; border-radius:7px;" placeholder="images/oqsoroy.jpg">
-</div>
-<div style="margin-bottom:16px;">
-<label style="display:block; font-size:13px; font-weight:600; margin-bottom:5px;">Xarita (Google Maps manzili):</label>
-<input type="text" id="newItemMap" style="width:100%; padding:9px; border:1.5px solid #cbd5e1; border-radius:7px;" placeholder="https://maps.google.com/...">
-</div>
-<div style="display:flex; gap:10px; justify-content:flex-end;">
-<button type="button" onclick="closeAddModal()" style="padding:9px 15px; border:1.5px solid #cbd5e1; background:#f1f5f9; border-radius:7px; cursor:pointer; font-weight:600;">Bekor qilish</button>
-<button type="submit" style="padding:9px 18px; border:none; background:#0b5ed7; color:#fff; border-radius:7px; cursor:pointer; font-weight:600;">Saqlash</button>
-</div>
-</form>
 </div>
 </div>
 
@@ -685,7 +625,6 @@ tagline: "O'zbekistonning eng mashhur tarixiy yodgorliklari",
 carouselTitle: "Viloyatlar bo'yicha tarixiy obidalar",
 plural: "obidalari",
 emptyWord: "tarixiy obidalar",
-addLabel: "+ Obida qo'shish",
 icon: "🏛️"
 },
 mehmonxonalar: {
@@ -694,7 +633,6 @@ tagline: "O'zbekistondagi eng yaxshi mehmonxonalar",
 carouselTitle: "Viloyatlar bo'yicha mehmonxonalar",
 plural: "mehmonxonalari",
 emptyWord: "mehmonxonalar",
-addLabel: "+ Mehmonxona qo'shish",
 icon: "🏨"
 },
 kafe: {
@@ -703,7 +641,6 @@ tagline: "Milliy va zamonaviy taomlar maskanlari",
 carouselTitle: "Viloyatlar bo'yicha kafe va restoranlar",
 plural: "kafe va restoranlari",
 emptyWord: "kafe va restoranlar",
-addLabel: "+ Kafe qo'shish",
 icon: "🍽️"
 },
 transport: {
@@ -712,7 +649,6 @@ tagline: "Shaharlararo qulay yo'nalishlar va narxlar",
 carouselTitle: "Viloyatlar bo'yicha transport qatnovlari",
 plural: "transport yo'nalishlari",
 emptyWord: "transport yo'nalishlari",
-addLabel: "+ Transport qo'shish",
 icon: "🚌"
 },
 muzeylar: {
@@ -721,7 +657,6 @@ tagline: "Boy tarix va madaniy meros ko'rgazmalari",
 carouselTitle: "Viloyatlar bo'yicha muzeylar",
 plural: "muzeylari",
 emptyWord: "muzeylar",
-addLabel: "+ Muzey qo'shish",
 icon: "🏛️"
 },
 hunarmandchilik: {
@@ -730,7 +665,6 @@ tagline: "Milliy kashtachilik, kulolchilik va usta hunarmandlar",
 carouselTitle: "Viloyatlar bo'yicha hunarmandchilik",
 plural: "hunarmandchilik ustaxonalari",
 emptyWord: "hunarmandchilik obyektlari",
-addLabel: "+ Ustaxona qo'shish",
 icon: "🏺"
 }
 };
@@ -1051,11 +985,6 @@ document.getElementById("secTagline").textContent = meta.tagline;
 document.getElementById("carouselHeading").textContent = meta.carouselTitle;
 document.getElementById("selectedRegionHeading").textContent = `${trRegion(selectedRegion)} ${meta.plural}`;
 
-const addBtn = document.getElementById("sectionAddBtn");
-if (addBtn) {
-addBtn.textContent = meta.addLabel || "+ Qo'shish";
-}
-
 const carouselEl = document.getElementById("regionCarousel");
 carouselEl.innerHTML = REGIONS_12.map(r => {
 const count = allItems.filter(it => it.section === currentSection && it.region === r.name).length;
@@ -1094,7 +1023,6 @@ contentEl.innerHTML = `
 <div class="empty-ico">${meta.icon}</div>
 <p class="empty-title">${t.emptyTitle(meta.emptyWord)}</p>
 <p class="empty-sub">${t.emptySub(meta.emptyWord)}</p>
-<button type="button" class="add-primary-btn" onclick="openAddModal()">${meta.addLabel || "+ Qo'shish"}</button>
 </div>
 `;
 return;
@@ -1126,51 +1054,6 @@ ${mapHref ? `<a class="map-link" href="${mapHref}" target="_blank" rel="noopener
 </div>
 `;
 }).join("") + `</div>`;
-}
-
-function openAddModal() {
-const meta = trSection(currentSection);
-const regLabel = trRegion(selectedRegion);
-document.getElementById("modalTitle").textContent = `${regLabel}ga ${meta.title.toLowerCase()} qo'shish`;
-document.getElementById("priceRow").style.display = (currentSection === "mehmonxonalar" || currentSection === "transport") ? "block" : "none";
-document.getElementById("newItemName").value = "";
-document.getElementById("newItemInfo").value = "";
-document.getElementById("newItemPrice").value = "";
-document.getElementById("newItemImg").value = "images/oqsoroy.jpg";
-document.getElementById("newItemMap").value = "";
-document.getElementById("addModal").style.display = "flex";
-}
-
-function closeAddModal() {
-document.getElementById("addModal").style.display = "none";
-}
-
-function saveNewItem(e) {
-e.preventDefault();
-const name = document.getElementById("newItemName").value.trim();
-const info = document.getElementById("newItemInfo").value.trim();
-const price = document.getElementById("newItemPrice").value.trim();
-const image = document.getElementById("newItemImg").value.trim() || "images/oqsoroy.jpg";
-const map = document.getElementById("newItemMap").value.trim();
-
-const allItems = getItems();
-const newItem = {
-id: Date.now(),
-section: currentSection,
-region: selectedRegion,
-name: name,
-info: info,
-price: price,
-image: image,
-fallback: "images/oqsoroy.jpg",
-location_url: map
-};
-
-allItems.push(newItem);
-localStorage.setItem(STORAGE_KEY, JSON.stringify(allItems));
-closeAddModal();
-renderSectionView();
-alert("Muvaffaqiyatli qo'shildi!");
 }
 
 applyLang();
