@@ -29,15 +29,8 @@ body {
   flex-wrap: wrap;
   margin-bottom: 18px;
 }
-.top-bar h1 {
-  margin: 0;
-  font-size: 20px;
-}
-.top-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
+.top-bar h1 { margin: 0; font-size: 20px; }
+.top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .btn {
   border: none;
   border-radius: 8px;
@@ -73,19 +66,59 @@ input, select, textarea {
   font-size: 13.5px;
   font-family: inherit;
 }
-textarea {
-  height: 75px;
-  resize: vertical;
+textarea { height: 75px; resize: vertical; }
+
+.drop-zone {
+  border: 2px dashed #0b5ed7;
+  border-radius: 10px;
+  background: #f8fbff;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0b5ed7;
 }
-.preview-img {
-  width: 120px;
-  height: 80px;
-  object-fit: cover;
+.drop-zone.dragover {
+  background: #dbeafe;
+}
+
+.preview-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.preview-box {
+  position: relative;
+  width: 96px;
+  height: 70px;
   border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  margin-top: 6px;
+  overflow: hidden;
+  border: 1.5px solid #cbd5e1;
+}
+.preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
+.preview-box button {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: rgba(220, 38, 38, 0.9);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
 .list-wrap {
   margin-top: 24px;
   border-top: 2px solid #e2e8f0;
@@ -114,19 +147,9 @@ textarea {
   border-radius: 7px;
   flex-shrink: 0;
 }
-.item-meta small {
-  color: #0b5ed7;
-  font-weight: 700;
-}
-.item-meta h4 {
-  margin: 4px 0;
-  font-size: 15px;
-}
-.item-meta p {
-  margin: 0;
-  font-size: 13px;
-  color: #475569;
-}
+.item-meta small { color: #0b5ed7; font-weight: 700; }
+.item-meta h4 { margin: 4px 0; font-size: 15px; }
+.item-meta p { margin: 0; font-size: 13px; color: #475569; }
 </style>
 </head>
 <body>
@@ -152,7 +175,7 @@ textarea {
       <div class="grid-2">
         <div>
           <label>Bo'lim</label>
-          <select id="secSelect" onchange="onSecChange()">
+          <select id="secSelect">
             <option value="obidalar">Tarixiy Obidalar</option>
             <option value="mehmonxonalar">Mehmonxonalar</option>
             <option value="kafe">Kafe va Restoranlar</option>
@@ -198,11 +221,16 @@ textarea {
 
       <div class="grid-2">
         <div>
-          <label>Rasm faylini yuklash (kompyuter/telefondan)</label>
-          <input type="file" id="itemFile" accept="image/*" onchange="handleFileSelect(event)">
-          <label style="margin-top:8px;">Yoki rasm manzili (URL / images/...)</label>
-          <input type="text" id="itemImg" value="images/oqsoroy.jpg" oninput="updatePreview()">
-          <img id="imgPreview" class="preview-img" src="images/oqsoroy.jpg" alt="Ko'rinish">
+          <label>Barcha turdagi rasmlarni yuklang (JPG, PNG, WEBP, GIF, BMP, SVG...)</label>
+          <div class="drop-zone" id="dropZone" onclick="document.getElementById('itemFiles').click()">
+            📁 Rasmlarni tanlash uchun bosing yoki shu yerga tashlang
+          </div>
+          <input type="file" id="itemFiles" multiple style="display:none;" onchange="handleMultiFiles(event)">
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            <input type="text" id="itemUrlInput" placeholder="Yoki rasm havolasi (https://... / images/rasm.jpg)">
+            <button type="button" class="btn btn-blue" onclick="addUrlImage()">+ Qo'sh</button>
+          </div>
+          <div id="previewGrid" class="preview-grid"></div>
         </div>
         <div>
           <label>Xarita havolasi (Google Maps)</label>
@@ -221,7 +249,9 @@ textarea {
 </div>
 
 <script>
-const STORAGE_KEY = "turizm_shoh_items_v9";
+const DB_NAME = "TurizmShohDB";
+const STORE_NAME = "items";
+const SYNC_KEY = "turizm_shoh_sync_ts";
 const ADMIN_PASS = "1234";
 
 const SECTION_DEFAULT_IMG = {
@@ -234,33 +264,62 @@ const SECTION_DEFAULT_IMG = {
 };
 
 const DEFAULT_ITEMS = [
-  { id: 1, section: "obidalar", region: "Qashqadaryo viloyati", name: "Oqsaroy va Amir Temur haykali — Shahrisabz", info: "Shahrisabz shahri — Amir Temur davri me'moriy yodgorligi", price: "", image: "images/oqsoroy.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.0566,66.8289" },
-  { id: 2, section: "obidalar", region: "Qashqadaryo viloyati", name: "Dorut Tilovat majmuasi", info: "Shahrisabz shahri — Ko'k gumbaz va tarixiy maqbaralar majmuasi", price: "", image: "images/dorut_tilovat.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=39.0512,66.8261" },
-  { id: 3, section: "obidalar", region: "Buxoro viloyati", name: "Buxoro Arki (Ark qal'asi)", info: "Buxoro shahri — qadimiy Ark qal'asi va hukmdorlar qarorgohi", price: "", image: "https://upload.wikimedia.org/wikipedia/commons/6/69/Ark_of_Bukhara_2023.9.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=39.7778,64.4106" },
-  { id: 4, section: "mehmonxonalar", region: "Qashqadaryo viloyati", name: "Shahrisabz Boutique Hotel", info: "Shahrisabz markazi — qulay mehmonxona xizmatlari", price: "250 000 so'mdan", image: "images/mehmonxona.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+Boutique+Hotel" },
-  { id: 5, section: "kafe", region: "Qashqadaryo viloyati", name: "Hisor Milliy Taomlari", info: "Shahrisabz — an'anaviy milliy taomlar va restoran", price: "", image: "images/kafe.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+milliy+taomlar" },
-  { id: 6, section: "transport", region: "Qashqadaryo viloyati", name: "Shahrisabz — Qarshi / Samarqand qatnovi", info: "Shaharlararo transport va sayohat yo'nalishlari", price: "25 000 so'mdan", image: "images/xarita.jpg", fallback: "images/xarita.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+avtovokzal" },
-  { id: 7, section: "muzeylar", region: "Qashqadaryo viloyati", name: "Muzeylar — Shahrisabz", info: "Tarix va madaniyat muzeyi eksponatlari", price: "", image: "images/muzey.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+muzeyi" },
-  { id: 8, section: "hunarmandchilik", region: "Qashqadaryo viloyati", name: "Hunarmandchilik — Shahrisabz", info: "Milliy kashtachilik, yog'och o'ymakorligi va kulolchilik", price: "", image: "images/hunarmand.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+hunarmandchilik" }
+  { id: 1, section: "obidalar", region: "Qashqadaryo viloyati", name: "Oqsaroy va Amir Temur haykali — Shahrisabz", info: "Shahrisabz shahri — Amir Temur davri me'moriy yodgorligi", price: "", images: ["images/oqsoroy.jpg"], image: "images/oqsoroy.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.0566,66.8289" },
+  { id: 2, section: "obidalar", region: "Qashqadaryo viloyati", name: "Dorut Tilovat majmuasi", info: "Shahrisabz shahri — Ko'k gumbaz va tarixiy maqbaralar majmuasi", price: "", images: ["images/dorut_tilovat.jpg"], image: "images/dorut_tilovat.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=39.0512,66.8261" },
+  { id: 3, section: "obidalar", region: "Buxoro viloyati", name: "Buxoro Arki (Ark qal'asi)", info: "Buxoro shahri — qadimiy Ark qal'asi va hukmdorlar qarorgohi", price: "", images: ["https://upload.wikimedia.org/wikipedia/commons/6/69/Ark_of_Bukhara_2023.9.jpg"], image: "https://upload.wikimedia.org/wikipedia/commons/6/69/Ark_of_Bukhara_2023.9.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=39.7778,64.4106" },
+  { id: 4, section: "mehmonxonalar", region: "Qashqadaryo viloyati", name: "Shahrisabz Boutique Hotel", info: "Shahrisabz markazi — qulay mehmonxona xizmatlari", price: "250 000 so'mdan", images: ["images/mehmonxona.jpg"], image: "images/mehmonxona.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+Boutique+Hotel" },
+  { id: 5, section: "kafe", region: "Qashqadaryo viloyati", name: "Hisor Milliy Taomlari", info: "Shahrisabz — an'anaviy milliy taomlar va restoran", price: "", images: ["images/kafe.jpg"], image: "images/kafe.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+milliy+taomlar" },
+  { id: 6, section: "transport", region: "Qashqadaryo viloyati", name: "Shahrisabz — Qarshi / Samarqand qatnovi", info: "Shaharlararo transport va sayohat yo'nalishlari", price: "25 000 so'mdan", images: ["images/xarita.jpg"], image: "images/xarita.jpg", fallback: "images/xarita.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+avtovokzal" },
+  { id: 7, section: "muzeylar", region: "Qashqadaryo viloyati", name: "Muzeylar — Shahrisabz", info: "Tarix va madaniyat muzeyi eksponatlari", price: "", images: ["images/muzey.jpg"], image: "images/muzey.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+muzeyi" },
+  { id: 8, section: "hunarmandchilik", region: "Qashqadaryo viloyati", name: "Hunarmandchilik — Shahrisabz", info: "Milliy kashtachilik, yog'och o'ymakorligi va kulolchilik", price: "", images: ["images/hunarmand.jpg"], image: "images/hunarmand.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+hunarmandchilik" }
 ];
 
-function readItems() {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  if (raw === null) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_ITEMS));
-    return DEFAULT_ITEMS.slice();
-  }
-  try {
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : DEFAULT_ITEMS.slice();
-  } catch (e) {
-    return DEFAULT_ITEMS.slice();
-  }
+let pendingImages = [];
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+        db.createObjectStore(STORE_NAME, { keyPath: "id" });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
 }
 
-function writeItems(list) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-  renderAdminList();
+async function readItems() {
+  const db = await openDB();
+  return new Promise((resolve) => {
+    const tx = db.transaction(STORE_NAME, "readonly");
+    const req = tx.objectStore(STORE_NAME).getAll();
+    req.onsuccess = async () => {
+      if (!req.result || !req.result.length) {
+        await writeItems(DEFAULT_ITEMS);
+        resolve(DEFAULT_ITEMS.slice());
+      } else {
+        resolve(req.result);
+      }
+    };
+  });
+}
+
+async function writeItems(list) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, "readwrite");
+    const store = tx.objectStore(STORE_NAME);
+    store.clear();
+    list.forEach(item => store.put(item));
+    tx.oncomplete = () => {
+      localStorage.setItem(SYNC_KEY, String(Date.now()));
+      renderAdminList();
+      resolve();
+    };
+    tx.onerror = () => reject(tx.error);
+  });
 }
 
 function loginAdmin() {
@@ -274,47 +333,90 @@ function loginAdmin() {
   }
 }
 
-function onSecChange() {
-  const sec = document.getElementById("secSelect").value;
-  const defImg = SECTION_DEFAULT_IMG[sec] || "images/oqsoroy.jpg";
-  document.getElementById("itemImg").value = defImg;
-  document.getElementById("imgPreview").src = defImg;
-}
-
-function updatePreview() {
-  const val = document.getElementById("itemImg").value.trim();
-  if (val) document.getElementById("imgPreview").src = val;
-}
-
-function handleFileSelect(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    const img = new Image();
-    img.onload = function() {
-      const canvas = document.createElement("canvas");
-      const maxW = 800;
-      const scale = img.width > maxW ? (maxW / img.width) : 1;
-      canvas.width = img.width * scale;
-      canvas.height = img.height * scale;
-      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-      const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
-      document.getElementById("itemImg").value = dataUrl;
-      document.getElementById("imgPreview").src = dataUrl;
+function fileToUniversalDataUrl(file) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const rawDataUrl = ev.target.result;
+      const img = new Image();
+      img.onload = function() {
+        try {
+          const canvas = document.createElement("canvas");
+          const maxW = 1280;
+          const scale = img.width > maxW ? (maxW / img.width) : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          const outType = (file.type === "image/png" || file.type === "image/webp" || file.type === "image/svg+xml")
+            ? "image/png" : "image/jpeg";
+          resolve(canvas.toDataURL(outType, 0.85));
+        } catch (err) {
+          resolve(rawDataUrl);
+        }
+      };
+      img.onerror = function() {
+        resolve(rawDataUrl);
+      };
+      img.src = rawDataUrl;
     };
-    img.src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
+    reader.readAsDataURL(file);
+  });
 }
 
-function addAdminItem(e) {
+async function processFiles(fileList) {
+  const files = Array.from(fileList || []);
+  for (const f of files) {
+    const dataUrl = await fileToUniversalDataUrl(f);
+    pendingImages.push(dataUrl);
+  }
+  renderPendingPreviews();
+}
+
+async function handleMultiFiles(e) {
+  await processFiles(e.target.files);
+  e.target.value = "";
+}
+
+const dropZone = document.getElementById("dropZone");
+dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("dragover"); });
+dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+dropZone.addEventListener("drop", async (e) => {
+  e.preventDefault();
+  dropZone.classList.remove("dragover");
+  await processFiles(e.dataTransfer.files);
+});
+
+function addUrlImage() {
+  const inp = document.getElementById("itemUrlInput");
+  const val = inp.value.trim();
+  if (!val) return;
+  pendingImages.push(val);
+  inp.value = "";
+  renderPendingPreviews();
+}
+
+function removePendingImage(idx) {
+  pendingImages.splice(idx, 1);
+  renderPendingPreviews();
+}
+
+function renderPendingPreviews() {
+  const grid = document.getElementById("previewGrid");
+  grid.innerHTML = pendingImages.map((src, i) => `
+    <div class="preview-box">
+      <img src="${src}" alt="">
+      <button type="button" onclick="removePendingImage(${i})">×</button>
+    </div>
+  `).join("");
+}
+
+async function addAdminItem(e) {
   e.preventDefault();
   const sec = document.getElementById("secSelect").value;
   const fb = SECTION_DEFAULT_IMG[sec] || "images/muzey.jpg";
-  const imgVal = document.getElementById("itemImg").value.trim() || fb;
+  const imgs = pendingImages.length ? pendingImages.slice() : [fb];
 
-  const list = readItems();
+  const list = await readItems();
   list.push({
     id: Date.now(),
     section: sec,
@@ -322,48 +424,53 @@ function addAdminItem(e) {
     name: document.getElementById("itemName").value.trim(),
     info: document.getElementById("itemInfo").value.trim(),
     price: document.getElementById("itemPrice").value.trim(),
-    image: imgVal,
+    images: imgs,
+    image: imgs[0],
     fallback: fb,
     location_url: document.getElementById("itemMap").value.trim()
   });
-  writeItems(list);
+  await writeItems(list);
   e.target.reset();
-  onSecChange();
-  alert("Ma'lumot saytga qo'shildi!");
+  pendingImages = [];
+  renderPendingPreviews();
+  alert("Ma'lumot va " + imgs.length + " ta rasm saytga qo'shildi!");
 }
 
-function deleteAdminItem(id) {
-  const list = readItems().filter(it => it.id !== id);
-  writeItems(list);
+async function deleteAdminItem(id) {
+  const list = (await readItems()).filter(it => it.id !== id);
+  await writeItems(list);
 }
 
-function resetDefaults() {
+async function resetDefaults() {
   if (confirm("Standart ro'yxat tiklansinmi?")) {
-    writeItems(DEFAULT_ITEMS.slice());
+    await writeItems(DEFAULT_ITEMS.slice());
   }
 }
 
-function renderAdminList() {
-  const list = readItems().slice().sort((a, b) => b.id - a.id);
+async function renderAdminList() {
+  const list = (await readItems()).slice().sort((a, b) => b.id - a.id);
   document.getElementById("totalCount").textContent = list.length;
   const wrap = document.getElementById("adminItemsList");
   if (!list.length) {
     wrap.innerHTML = "<p>Hozircha obyektlar yo'q.</p>";
     return;
   }
-  wrap.innerHTML = list.map(it => `
-    <div class="item-row">
-      <div class="item-left">
-        <img class="item-thumb" src="${it.image}" alt="" onerror="this.src='${it.fallback || "images/muzey.jpg"}'">
-        <div class="item-meta">
-          <small>${it.section} • ${it.region}</small>
-          <h4>${it.name}</h4>
-          <p>${it.info}${it.price ? " — <b>" + it.price + "</b>" : ""}</p>
+  wrap.innerHTML = list.map(it => {
+    const imgs = (Array.isArray(it.images) && it.images.length) ? it.images : [it.image || it.fallback];
+    return `
+      <div class="item-row">
+        <div class="item-left">
+          <img class="item-thumb" src="${imgs[0]}" alt="" onerror="this.src='${it.fallback || "images/muzey.jpg"}'">
+          <div class="item-meta">
+            <small>${it.section} • ${it.region} • 📷 ${imgs.length} ta rasm</small>
+            <h4>${it.name}</h4>
+            <p>${it.info}${it.price ? " — <b>" + it.price + "</b>" : ""}</p>
+          </div>
         </div>
+        <button type="button" class="btn btn-red" onclick="deleteAdminItem(${it.id})">O'chirish</button>
       </div>
-      <button type="button" class="btn btn-red" onclick="deleteAdminItem(${it.id})">O'chirish</button>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
 </script>
 </body>
