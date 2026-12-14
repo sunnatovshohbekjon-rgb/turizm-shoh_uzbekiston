@@ -200,10 +200,10 @@ html, body {
 .place-foot { padding: 0 12px 12px; }
 .map-link { display: block; text-align: center; padding: 8px 12px; background: #15803d; color: #fff; text-decoration: none; border-radius: 7px; font-size: 13px; font-weight: 600; }
 
-/* Admin panel styles */
 .adm-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
 .adm-bar h2 { margin: 0; font-size: 19px; }
 .btn { border: none; border-radius: 8px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .btn-blue { background: #0b5ed7; color: #fff; }
 .btn-green { background: #15803d; color: #fff; }
 .btn-red { background: #dc2626; color: #fff; }
@@ -266,6 +266,7 @@ html, body {
 .adm-meta small { color: #0b5ed7; font-weight: 700; }
 .adm-meta h4 { margin: 3px 0; font-size: 14.5px; }
 .adm-meta p { margin: 0; font-size: 12.5px; color: #475569; }
+.status-note { margin-top: 8px; font-size: 12.5px; color: #0b5ed7; font-weight: 600; min-height: 18px; }
 
 .footer-divider { height: 3px; background: #0b3d7a; margin: 14px 0 10px; border-radius: 2px; }
 .footer-box { text-align: center; }
@@ -295,7 +296,6 @@ html, body {
 <button type="submit" aria-label="Qidirish">🔍</button>
 </form>
 
-<!-- 1. ASOSIY SAHIFA -->
 <div id="homeView">
 <div class="top-header">
 <div class="hero-box">
@@ -378,7 +378,6 @@ html, body {
 <div id="homeItemsContent"></div>
 </div>
 
-<!-- 2. BO'LIM SAHIFASI -->
 <div id="sectionView" style="display:none;">
 <div class="sec-header">
 <button type="button" class="back-pill" onclick="goHome()">← Orqaga</button>
@@ -402,7 +401,6 @@ html, body {
 <div id="sectionContent"></div>
 </div>
 
-<!-- 3. ADMIN PANEL SAHIFASI (SHU FAYL ICHIDA) -->
 <div id="adminView" style="display:none;">
 <div class="adm-bar">
 <h2>🔐 Admin Panel — TURIZM_SHOH_UZBEKISTON</h2>
@@ -455,7 +453,7 @@ html, body {
 
 <div class="adm-grid">
 <div>
-<label class="adm-label">Nomi / Sarlavha</label>
+<label class="adm-label">Nomi / Sarlavha (RU/EN avtomatik tarjima qilinadi)</label>
 <input type="text" class="adm-input" id="itemName" required placeholder="Masalan: Registon maydoni">
 </div>
 <div>
@@ -465,7 +463,7 @@ html, body {
 </div>
 
 <div style="margin-bottom:12px;">
-<label class="adm-label">Tavsif / Ma'lumot</label>
+<label class="adm-label">Tavsif / Ma'lumot (RU/EN avtomatik tarjima qilinadi)</label>
 <textarea class="adm-textarea" id="itemInfo" required placeholder="Obyekt haqida qisqacha ma'lumot..."></textarea>
 </div>
 
@@ -488,7 +486,8 @@ html, body {
 </div>
 </div>
 
-<button type="submit" class="btn btn-green">+ Saytga qo'shish</button>
+<button type="submit" class="btn btn-green" id="saveItemBtn">+ Saytga qo'shish va RU/EN tarjima qilish</button>
+<div class="status-note" id="adminStatusNote"></div>
 </form>
 
 <div class="adm-list">
@@ -509,9 +508,9 @@ html, body {
 </div>
 
 <script>
-const DB_NAME = "TurizmShohDB_v2";
+const DB_NAME = "TurizmShohDB_v4";
 const STORE_NAME = "items";
-const LS_KEY = "turizm_shoh_items_v12";
+const LS_KEY = "turizm_shoh_items_v14";
 const ADMIN_PASS = "1234";
 
 const REGIONS_12 = [
@@ -548,14 +547,14 @@ const SECTION_META = {
 };
 
 const DEFAULT_ITEMS = [
-  { id: 1, section: "obidalar", region: "Qashqadaryo viloyati", name: "Oqsaroy va Amir Temur haykali — Shahrisabz", info: "Shahrisabz shahri — Amir Temur davri me'moriy yodgorligi", price: "", images: ["images/oqsoroy.jpg"], image: "images/oqsoroy.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.0566,66.8289" },
-  { id: 2, section: "obidalar", region: "Qashqadaryo viloyati", name: "Dorut Tilovat majmuasi", info: "Shahrisabz shahri — Ko'k gumbaz va tarixiy maqbaralar majmuasi", price: "", images: ["images/dorut_tilovat.jpg"], image: "images/dorut_tilovat.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=39.0512,66.8261" },
-  { id: 3, section: "obidalar", region: "Buxoro viloyati", name: "Buxoro Arki (Ark qal'asi)", info: "Buxoro shahri — qadimiy Ark qal'asi va hukmdorlar qarorgohi", price: "", images: ["https://upload.wikimedia.org/wikipedia/commons/6/69/Ark_of_Bukhara_2023.9.jpg"], image: "https://upload.wikimedia.org/wikipedia/commons/6/69/Ark_of_Bukhara_2023.9.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=39.7778,64.4106" },
-  { id: 4, section: "mehmonxonalar", region: "Qashqadaryo viloyati", name: "Shahrisabz Boutique Hotel", info: "Shahrisabz markazi — qulay mehmonxona xizmatlari", price: "250 000 so'mdan", images: ["images/mehmonxona.jpg"], image: "images/mehmonxona.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+Boutique+Hotel" },
-  { id: 5, section: "kafe", region: "Qashqadaryo viloyati", name: "Hisor Milliy Taomlari", info: "Shahrisabz — an'anaviy milliy taomlar va restoran", price: "", images: ["images/kafe.jpg"], image: "images/kafe.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+milliy+taomlar" },
-  { id: 6, section: "transport", region: "Qashqadaryo viloyati", name: "Shahrisabz — Qarshi / Samarqand qatnovi", info: "Shaharlararo transport va sayohat yo'nalishlari", price: "25 000 so'mdan", images: ["images/xarita.jpg"], image: "images/xarita.jpg", fallback: "images/xarita.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+avtovokzal" },
-  { id: 7, section: "muzeylar", region: "Qashqadaryo viloyati", name: "Muzeylar — Shahrisabz", info: "Tarix va madaniyat muzeyi eksponatlari", price: "", images: ["images/muzey.jpg"], image: "images/muzey.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+muzeyi" },
-  { id: 8, section: "hunarmandchilik", region: "Qashqadaryo viloyati", name: "Hunarmandchilik — Shahrisabz", info: "Milliy kashtachilik, yog'och o'ymakorligi va kulolchilik", price: "", images: ["images/hunarmand.jpg"], image: "images/hunarmand.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+hunarmandchilik" }
+  { id: 1, section: "obidalar", region: "Qashqadaryo viloyati", name: "Oqsaroy va Amir Temur haykali — Shahrisabz", name_ru: "Оксарой и памятник Амира Темура — Шахрисабз", name_en: "Oqsaroy & Amir Temur Monument — Shahrisabz", info: "Shahrisabz shahri — Amir Temur davri me'moriy yodgorligi", info_ru: "Город Шахрисабз — архитектурный памятник эпохи Амира Темура", info_en: "Shahrisabz city — architectural monument of the Amir Temur era", price: "", price_ru: "", price_en: "", images: ["images/oqsoroy.jpg"], image: "images/oqsoroy.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.0566,66.8289" },
+  { id: 2, section: "obidalar", region: "Qashqadaryo viloyati", name: "Dorut Tilovat majmuasi", name_ru: "Мемориальный комплекс Дорут Тиловат", name_en: "Dorut Tilovat Memorial Complex", info: "Shahrisabz shahri — Ko'k gumbaz va tarixiy maqbaralar majmuasi", info_ru: "Город Шахрисабз — мечеть Кок-Гумбаз и комплекс исторических мавзолеев", info_en: "Shahrisabz city — Kok Gumbaz Mosque and historical mausoleum complex", price: "", price_ru: "", price_en: "", images: ["images/dorut_tilovat.jpg"], image: "images/dorut_tilovat.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=39.0512,66.8261" },
+  { id: 3, section: "obidalar", region: "Buxoro viloyati", name: "Buxoro Arki (Ark qal'asi)", name_ru: "Крепость Арк в Бухаре", name_en: "Ark Fortress of Bukhara", info: "Buxoro shahri — qadimiy Ark qal'asi va hukmdorlar qarorgohi", info_ru: "Город Бухара — древняя цитадель Арк и резиденция правителей", info_en: "Bukhara city — ancient Ark citadel and royal residence", price: "", price_ru: "", price_en: "", images: ["https://upload.wikimedia.org/wikipedia/commons/6/69/Ark_of_Bukhara_2023.9.jpg"], image: "https://upload.wikimedia.org/wikipedia/commons/6/69/Ark_of_Bukhara_2023.9.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=39.7778,64.4106" },
+  { id: 4, section: "mehmonxonalar", region: "Qashqadaryo viloyati", name: "Shahrisabz Boutique Hotel", name_ru: "Бутик-отель Шахрисабз", name_en: "Shahrisabz Boutique Hotel", info: "Shahrisabz markazi — qulay mehmonxona xizmatlari", info_ru: "Центр Шахрисабза — комфортабельные гостиничные услуги", info_en: "Center of Shahrisabz — comfortable boutique hotel services", price: "250 000 so'mdan", price_ru: "от 250 000 сум", price_en: "from 250,000 UZS", images: ["images/mehmonxona.jpg"], image: "images/mehmonxona.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+Boutique+Hotel" },
+  { id: 5, section: "kafe", region: "Qashqadaryo viloyati", name: "Hisor Milliy Taomlari", name_ru: "Ресторан национальной кухни «Хисор»", name_en: "Hisor National Cuisine Restaurant", info: "Shahrisabz — an'anaviy milliy taomlar va restoran", info_ru: "Шахрисабз — традиционные национальные блюда и ресторан", info_en: "Shahrisabz — traditional national dishes and restaurant", price: "", price_ru: "", price_en: "", images: ["images/kafe.jpg"], image: "images/kafe.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+milliy+taomlar" },
+  { id: 6, section: "transport", region: "Qashqadaryo viloyati", name: "Shahrisabz — Qarshi / Samarqand qatnovi", name_ru: "Маршрут Шахрисабз — Карши / Самарканд", name_en: "Shahrisabz — Karshi / Samarkand Route", info: "Shaharlararo transport va sayohat yo'nalishlari", info_ru: "Междугородний транспорт и туристические маршруты", info_en: "Intercity transport and tourist travel routes", price: "25 000 so'mdan", price_ru: "от 25 000 сум", price_en: "from 25,000 UZS", images: ["images/xarita.jpg"], image: "images/xarita.jpg", fallback: "images/xarita.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+avtovokzal" },
+  { id: 7, section: "muzeylar", region: "Qashqadaryo viloyati", name: "Muzeylar — Shahrisabz", name_ru: "Музеи — Шахрисабз", name_en: "Museums — Shahrisabz", info: "Tarix va madaniyat muzeyi eksponatlari", info_ru: "Экспонаты музея истории и материальной культуры", info_en: "Exhibits of the Museum of History and Material Culture", price: "", price_ru: "", price_en: "", images: ["images/muzey.jpg"], image: "images/muzey.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+muzeyi" },
+  { id: 8, section: "hunarmandchilik", region: "Qashqadaryo viloyati", name: "Hunarmandchilik — Shahrisabz", name_ru: "Ремесленничество — Шахрисабз", name_en: "Crafts — Shahrisabz", info: "Milliy kashtachilik, yog'och o'ymakorligi va kulolchilik", info_ru: "Национальная вышивка, резьба по дереву и гончарное дело", info_en: "National embroidery, woodcarving and traditional pottery", price: "", price_ru: "", price_en: "", images: ["images/hunarmand.jpg"], image: "images/hunarmand.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+hunarmandchilik" }
 ];
 
 const REGION_TR = {
@@ -582,17 +581,6 @@ const SECTION_TR = {
   hunarmandchilik: { ru: { title: "Ремесленничество", tagline: "Национальная вышивка, гончарное дело и мастера", carouselTitle: "Ремесленничество по регионам", plural: "— ремесленные мастерские", emptyWord: "объектов ремесел" }, en: { title: "Crafts", tagline: "National embroidery, pottery and master artisans", carouselTitle: "Crafts by region", plural: "Craft Workshops", emptyWord: "craft workshops" } }
 };
 
-const ITEM_TR = {
-  1: { ru: { name: "Оксарой и памятник Амира Темура — Шахрисабз", info: "Город Шахрисабз — архитектурный памятник эпохи Амира Темура", price: "" }, en: { name: "Oqsaroy & Amir Temur Monument — Shahrisabz", info: "Shahrisabz city — architectural monument of the Amir Temur era", price: "" } },
-  2: { ru: { name: "Мемориальный комплекс Дорут Тиловат", info: "Город Шахрисабз — мечеть Кок-Гумбаз и комплекс исторических мавзолеев", price: "" }, en: { name: "Dorut Tilovat Memorial Complex", info: "Shahrisabz city — Kok Gumbaz Mosque and historical mausoleum complex", price: "" } },
-  3: { ru: { name: "Крепость Арк в Бухаре", info: "Город Бухара — древняя цитадель Арк и резиденция правителей", price: "" }, en: { name: "Ark Fortress of Bukhara", info: "Bukhara city — ancient Ark citadel and royal residence", price: "" } },
-  4: { ru: { name: "Бутик-отель Шахрисабз", info: "Центр Шахрисабза — комфортабельные гостиничные услуги", price: "от 250 000 сум" }, en: { name: "Shahrisabz Boutique Hotel", info: "Center of Shahrisabz — comfortable boutique hotel services", price: "from 250,000 UZS" } },
-  5: { ru: { name: "Ресторан национальной кухни «Хисор»", info: "Шахрисабз — традиционные национальные блюда и ресторан", price: "" }, en: { name: "Hisor National Cuisine Restaurant", info: "Shahrisabz — traditional national dishes and restaurant", price: "" } },
-  6: { ru: { name: "Маршрут Шахрисабз — Карши / Самарканд", info: "Междугородний транспорт и туристические маршруты", price: "от 25 000 сум" }, en: { name: "Shahrisabz — Karshi / Samarkand Route", info: "Intercity transport and tourist travel routes", price: "from 25,000 UZS" } },
-  7: { ru: { name: "Музеи — Шахрисабз", info: "Экспонаты музея истории и материальной культуры", price: "" }, en: { name: "Museums — Shahrisabz", info: "Exhibits of the Museum of History and Material Culture", price: "" } },
-  8: { ru: { name: "Ремесленничество — Шахрисабз", info: "Национальная вышивка, резьба по дереву и гончарное дело", price: "" }, en: { name: "Crafts — Shahrisabz", info: "National embroidery, woodcarving and traditional pottery", price: "" } }
-};
-
 const I18N = {
   uz: { searchPh: "Qidiruv...", welcome: "O'zbekistonga xush kelibiz!", menu: "Menyu", obidalar: "Tarixiy Obidalar", mehmonxonalar: "Mehmonxonalar", kafe: "Kafe va Restoranlar", transport: "Transport Bo'limi", muzeylar: "Muzeylar", hunarmandchilik: "Hunarmandchilik", adminPanel: "🔐 Admin Panel", backBtn: "← Orqaga", regionsCount: "12 viloyat", countUnit: "ta", cap1: "Oqsaroy va Amir Temur haykali — Shahrisabz", cap2: "O'zbekiston xaritasi", cap3: "Muzeylar — Shahrisabz", cap4: "Hunarmandchilik — Shahrisabz", footerPlace: "Qashqadaryo viloyati Shahrisabz", mapBtn: "📍 Lakatsiya (Xarita)", pricePrefix: "Narx: ", negotiable: "Kelishiladi", allRegions: "Barcha viloyatlar (12 viloyat)", homeRegTitle: "12 viloyat bo'yicha kiritilgan ma'lumotlar va obidalar", emptyTitle: (w) => `Hozircha ${w} kiritilmagan`, emptySub: (w) => `Ushbu viloyat bo'yicha ${w} ro'yxati bo'sh` },
   ru: { searchPh: "Поиск...", welcome: "Добро пожаловать в Узбекистан!", menu: "Меню", obidalar: "Исторические памятники", mehmonxonalar: "Гостиницы", kafe: "Кафе и рестораны", transport: "Транспортный отдел", muzeylar: "Музеи", hunarmandchilik: "Ремесленничество", adminPanel: "🔐 Панель администратора", backBtn: "← Назад", regionsCount: "12 областей", countUnit: "шт.", cap1: "Оксарой и памятник Амира Темура — Шахрисабз", cap2: "Карта Узбекистана", cap3: "Музеи — Шахрисабз", cap4: "Ремесленничество — Шахрисабз", footerPlace: "Кашкадарьинская область, Шахрисабз", mapBtn: "📍 Локация (Карта)", pricePrefix: "Цена: ", negotiable: "Договорная", allRegions: "Все области (12 областей)", homeRegTitle: "Добавленные объекты и памятники по 12 областям", emptyTitle: (w) => `Пока нет добавленных ${w}`, emptySub: (w) => `Список ${w} по этому региону пуст` },
@@ -603,7 +591,7 @@ let currentView = "home";
 let currentSection = "";
 let selectedRegion = "Qashqadaryo viloyati";
 let homeSelectedRegion = "ALL";
-let cachedItems = DEFAULT_ITEMS.slice();
+let cachedItems = [];
 let pendingImages = [];
 const slideIndexMap = {};
 
@@ -621,11 +609,40 @@ function openDB() {
   });
 }
 
-async function loadItems() {
-  let dbList = [];
+function readLS() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function writeLS(list) {
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(list));
+  } catch (e) {
+    try {
+      const compact = list.map(it => {
+        const copy = Object.assign({}, it);
+        if (Array.isArray(copy.images) && copy.images.length > 2) {
+          copy.images = copy.images.slice(0, 2);
+        }
+        return copy;
+      });
+      localStorage.setItem(LS_KEY, JSON.stringify(compact));
+    } catch (err) {}
+  }
+}
+
+async function initStore() {
+  const lsData = readLS();
+  let dbData = [];
   try {
     const db = await openDB();
-    dbList = await new Promise((resolve) => {
+    dbData = await new Promise((resolve) => {
       const tx = db.transaction(STORE_NAME, "readonly");
       const req = tx.objectStore(STORE_NAME).getAll();
       req.onsuccess = () => resolve(req.result || []);
@@ -633,33 +650,31 @@ async function loadItems() {
     });
   } catch (e) {}
 
-  let lsList = [];
-  try {
-    const raw = localStorage.getItem(LS_KEY);
-    if (raw) lsList = JSON.parse(raw) || [];
-  } catch (e) {}
-
-  if (dbList.length > 0) {
-    cachedItems = dbList;
-  } else if (lsList.length > 0) {
-    cachedItems = lsList;
+  if (dbData.length > 0) {
+    cachedItems = dbData;
+    if (!lsData || lsData.length !== dbData.length) writeLS(dbData);
+  } else if (lsData && lsData.length > 0) {
+    cachedItems = lsData;
+    await persistAll(lsData);
+  } else if (lsData && Array.isArray(lsData) && lsData.length === 0) {
+    cachedItems = [];
   } else {
     cachedItems = DEFAULT_ITEMS.slice();
-    await saveItems(cachedItems);
+    await persistAll(cachedItems);
   }
   return cachedItems;
 }
 
-async function saveItems(list) {
+async function persistAll(list) {
   cachedItems = list.slice();
-  try { localStorage.setItem(LS_KEY, JSON.stringify(list)); } catch (e) {}
+  writeLS(cachedItems);
   try {
     const db = await openDB();
     await new Promise((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, "readwrite");
       const store = tx.objectStore(STORE_NAME);
       store.clear();
-      list.forEach(item => store.put(item));
+      cachedItems.forEach(item => store.put(item));
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
     });
@@ -679,13 +694,107 @@ function trSection(secKey) {
 function trItem(it, field) {
   const lang = getLangCode();
   if (lang !== "uz") {
-    if (it[field + "_" + lang]) return it[field + "_" + lang];
-    if (ITEM_TR[it.id] && ITEM_TR[it.id][lang] && ITEM_TR[it.id][lang][field] !== undefined) return ITEM_TR[it.id][lang][field];
+    const val = it[field + "_" + lang];
+    if (val && String(val).trim()) return val;
   }
   return it[field] || "";
 }
 
-function applyLang() {
+function localFallbackTranslate(text, targetLang) {
+  const s = String(text || "").trim();
+  if (!s) return "";
+  const mapRu = {
+    "viloyati": "область",
+    "shahri": "город",
+    "maydoni": "площадь",
+    "majmuasi": "комплекс",
+    "muzeyi": "музей",
+    "mehmonxona": "гостиница",
+    "restoran": "ресторан",
+    "tarixiy": "исторический",
+    "obida": "памятник",
+    "so'mdan": "сум",
+    "so'm": "сум",
+    "narx": "цена"
+  };
+  const mapEn = {
+    "viloyati": "Region",
+    "shahri": "City",
+    "maydoni": "Square",
+    "majmuasi": "Complex",
+    "muzeyi": "Museum",
+    "mehmonxona": "Hotel",
+    "restoran": "Restaurant",
+    "tarixiy": "Historical",
+    "obida": "Monument",
+    "so'mdan": "UZS",
+    "so'm": "UZS",
+    "narx": "Price"
+  };
+  const dict = targetLang === "ru" ? mapRu : mapEn;
+  let out = s;
+  Object.keys(dict).forEach((k) => {
+    out = out.replace(new RegExp(k, "gi"), dict[k]);
+  });
+  return out;
+}
+
+async function autoTranslateUzTo(text, targetLang) {
+  const clean = String(text || "").trim();
+  if (!clean) return "";
+  try {
+    const url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(clean) + "&langpair=uz|" + encodeURIComponent(targetLang);
+    const resp = await fetch(url);
+    if (resp.ok) {
+      const data = await resp.json();
+      const translated = data && data.responseData && data.responseData.translatedText;
+      if (translated && translated.trim() && !/MYMEMORY WARNING/i.test(translated)) {
+        return translated.trim();
+      }
+    }
+  } catch (e) {}
+  return localFallbackTranslate(clean, targetLang);
+}
+
+async function translateItemFields(item) {
+  const [nameRu, nameEn, infoRu, infoEn, priceRu, priceEn] = await Promise.all([
+    item.name_ru || autoTranslateUzTo(item.name, "ru"),
+    item.name_en || autoTranslateUzTo(item.name, "en"),
+    item.info_ru || autoTranslateUzTo(item.info, "ru"),
+    item.info_en || autoTranslateUzTo(item.info, "en"),
+    item.price ? (item.price_ru || autoTranslateUzTo(item.price, "ru")) : Promise.resolve(""),
+    item.price ? (item.price_en || autoTranslateUzTo(item.price, "en")) : Promise.resolve("")
+  ]);
+  return Object.assign({}, item, {
+    name_ru: nameRu,
+    name_en: nameEn,
+    info_ru: infoRu,
+    info_en: infoEn,
+    price_ru: priceRu,
+    price_en: priceEn
+  });
+}
+
+async function ensureTranslationsForCurrentLang() {
+  const lang = getLangCode();
+  if (lang === "uz") return;
+  let changed = false;
+  const updated = [];
+  for (const it of cachedItems) {
+    if (!it["name_" + lang] || !it["info_" + lang]) {
+      const tr = await translateItemFields(it);
+      updated.push(tr);
+      changed = true;
+    } else {
+      updated.push(it);
+    }
+  }
+  if (changed) {
+    await persistAll(updated);
+  }
+}
+
+async function applyLang() {
   const t = getLangPack();
   document.documentElement.lang = getLangCode();
   document.getElementById("welcomeText").textContent = t.welcome;
@@ -704,12 +813,17 @@ function applyLang() {
   document.getElementById("cap-3").textContent = t.cap3;
   document.getElementById("cap-4").textContent = t.cap4;
   document.getElementById("footerPlace").textContent = t.footerPlace;
+
   if (currentView === "home") {
     document.getElementById("qInput").placeholder = t.searchPh;
     renderHomeItems();
   } else if (currentView === "section") {
     renderSectionView();
   }
+
+  await ensureTranslationsForCurrentLang();
+  if (currentView === "home") renderHomeItems();
+  else if (currentView === "section") renderSectionView();
 }
 
 function toggleMenu() {
@@ -918,7 +1032,6 @@ function renderSectionView() {
   contentEl.innerHTML = buildCardsHtml(filtered, false);
 }
 
-/* ADMIN PANEL FUNKSIYALARI */
 function loginAdmin() {
   const pass = document.getElementById("adminPass").value;
   if (pass === ADMIN_PASS) {
@@ -939,13 +1052,13 @@ function fileToUniversalDataUrl(file) {
       img.onload = function() {
         try {
           const canvas = document.createElement("canvas");
-          const maxW = 1000;
+          const maxW = 900;
           const scale = img.width > maxW ? (maxW / img.width) : 1;
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
           canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
           const outType = (file.type === "image/png" || file.type === "image/webp") ? "image/png" : "image/jpeg";
-          resolve(canvas.toDataURL(outType, 0.80));
+          resolve(canvas.toDataURL(outType, 0.78));
         } catch (err) {
           resolve(rawDataUrl);
         }
@@ -1006,13 +1119,17 @@ function renderPendingPreviews() {
 
 async function addAdminItem(e) {
   e.preventDefault();
+  const btn = document.getElementById("saveItemBtn");
+  const statusEl = document.getElementById("adminStatusNote");
+  btn.disabled = true;
+  statusEl.textContent = "⏳ Rus va ingliz tillariga avtomatik tarjima qilinib, saqlanmoqda...";
+
   const sec = document.getElementById("secSelect").value;
   const reg = document.getElementById("regSelect").value;
   const fb = SECTION_DEFAULT_IMG[sec] || "images/muzey.jpg";
   const imgs = pendingImages.length ? pendingImages.slice() : [fb];
 
-  const list = cachedItems.slice();
-  list.push({
+  const rawItem = {
     id: Date.now(),
     section: sec,
     region: reg,
@@ -1023,27 +1140,32 @@ async function addAdminItem(e) {
     image: imgs[0],
     fallback: fb,
     location_url: document.getElementById("itemMap").value.trim()
-  });
+  };
 
-  await saveItems(list);
+  const translatedItem = await translateItemFields(rawItem);
+  const nextList = cachedItems.slice();
+  nextList.push(translatedItem);
+  await persistAll(nextList);
+
   homeSelectedRegion = reg;
   selectedRegion = reg;
   e.target.reset();
   pendingImages = [];
   renderPendingPreviews();
   renderAdminList();
-  alert("Qo'shildi! Endi 'Asosiy saytga qaytish' tugmasini bosing — " + reg + " bo'limida darhol chiqadi.");
+  btn.disabled = false;
+  statusEl.textContent = "✅ Saqlandi va RU/EN tillariga tarjima qilindi!";
 }
 
 async function deleteAdminItem(id) {
-  const list = cachedItems.filter(it => it.id !== id);
-  await saveItems(list);
+  const nextList = cachedItems.filter(it => it.id !== id);
+  await persistAll(nextList);
   renderAdminList();
 }
 
 async function resetDefaults() {
   if (confirm("Standart ro'yxat tiklansinmi?")) {
-    await saveItems(DEFAULT_ITEMS.slice());
+    await persistAll(DEFAULT_ITEMS.slice());
     renderAdminList();
   }
 }
@@ -1063,7 +1185,7 @@ function renderAdminList() {
         <div class="adm-row-left">
           <img class="adm-thumb" src="${imgs[0]}" alt="" onerror="this.src='${it.fallback || "images/muzey.jpg"}'">
           <div class="adm-meta">
-            <small>${it.section} • ${it.region} • 📷 ${imgs.length} ta rasm</small>
+            <small>${it.section} • ${it.region} • 📷 ${imgs.length} ta rasm • 🌐 RU/EN</small>
             <h4>${it.name}</h4>
             <p>${it.info}${it.price ? " — <b>" + it.price + "</b>" : ""}</p>
           </div>
@@ -1074,7 +1196,7 @@ function renderAdminList() {
   }).join("");
 }
 
-loadItems().then(() => applyLang());
+initStore().then(() => applyLang());
 </script>
 </body>
 </html>
