@@ -406,12 +406,15 @@ html, body {
 <h2>🔐 Admin Panel — TURIZM_SHOH_UZBEKISTON</h2>
 <div style="display:flex; gap:8px; flex-wrap:wrap;">
 <button type="button" class="btn btn-gray" onclick="goHome()">← Asosiy saytga qaytish</button>
+<button type="button" class="btn btn-blue" onclick="exportBackupJson()">📥 Zaxira yuklash</button>
+<button type="button" class="btn btn-gray" onclick="document.getElementById('importBackupFile').click()">📤 Zaxiradan tiklash</button>
+<input type="file" id="importBackupFile" accept="application/json,.json" style="display:none;" onchange="importBackupJson(event)">
 <button type="button" class="btn btn-gray" onclick="resetDefaults()">Standart ro'yxatni tiklash</button>
 </div>
 </div>
 
 <div id="loginBox">
-<p>Admin panelga kirish uchun parolni kiriting ():</p>
+<p>Admin panelga kirish uchun parolni kiriting:</p>
 <div style="display:flex; gap:8px; max-width:320px;">
 <input type="password" class="adm-input" id="adminPass" placeholder="Parol" onkeydown="if(event.key==='Enter'){loginAdmin();}">
 <button type="button" class="btn btn-blue" onclick="loginAdmin()">Kirish</button>
@@ -508,10 +511,10 @@ html, body {
 </div>
 
 <script>
-const DB_NAME = "TurizmShohDB_v5";
+const DB_NAME = "TurizmShohDB_v6";
 const STORE_NAME = "items";
-const LS_KEY = "turizm_shoh_items_v15";
-const LS_FLAG_KEY = "turizm_shoh_initialized_v15";
+const LS_KEY = "turizm_shoh_items_v16";
+const LS_FLAG_KEY = "turizm_shoh_initialized_v16";
 const ADMIN_PASS = "1234";
 
 const REGIONS_12 = [
@@ -596,7 +599,6 @@ let cachedItems = [];
 let pendingImages = [];
 const slideIndexMap = {};
 
-// --- XOTIRA QISMI (IndexedDB + localStorage sinxron va xavfsiz saqlash) ---
 function openDB() {
   return new Promise((resolve, reject) => {
     if (!("indexedDB" in window)) {
@@ -630,8 +632,8 @@ function writeLS(list) {
   try {
     localStorage.setItem(LS_KEY, JSON.stringify(list));
     localStorage.setItem(LS_FLAG_KEY, "1");
+    return true;
   } catch (e) {
-    // Agar rasm hajmi sabab localStorage sig'masa, faqat tashqi havolali rasmlarni zaxiralaymiz
     try {
       const lightList = list.map(it => {
         const copy = Object.assign({}, it);
@@ -642,7 +644,10 @@ function writeLS(list) {
       });
       localStorage.setItem(LS_KEY, JSON.stringify(lightList));
       localStorage.setItem(LS_FLAG_KEY, "1");
-    } catch (err) {}
+      return true;
+    } catch (err) {
+      return false;
+    }
   }
 }
 
@@ -686,7 +691,10 @@ function writeDBAll(list) {
 
 async function initStore() {
   const [dbData, lsData] = await Promise.all([readDBAll(), Promise.resolve(readLS())]);
-  const initializedBefore = localStorage.getItem(LS_FLAG_KEY) === "1";
+  let initializedBefore = false;
+  try {
+    initializedBefore = localStorage.getItem(LS_FLAG_KEY) === "1";
+  } catch (e) {}
 
   if (Array.isArray(dbData) && dbData.length > 0) {
     cachedItems = dbData;
@@ -695,7 +703,6 @@ async function initStore() {
     cachedItems = lsData;
     await writeDBAll(lsData);
   } else if (initializedBefore || (Array.isArray(lsData) && lsData.length === 0)) {
-    // Foydalanuvchi ro'yxatni ataylab bo'shatgan bo'lsa, standart ro'yxatni qayta tiklamaymiz
     cachedItems = [];
   } else {
     cachedItems = DEFAULT_ITEMS.slice();
@@ -706,10 +713,47 @@ async function initStore() {
 
 async function persistAll(list) {
   cachedItems = Array.isArray(list) ? list.slice() : [];
-  writeLS(cachedItems);
-  await writeDBAll(cachedItems);
+  const lsOk = writeLS(cachedItems);
+  const dbOk = await writeDBAll(cachedItems);
+  return lsOk || dbOk;
 }
-// --- XOTIRA QISMI TUGADI ---
+
+function exportBackupJson() {
+  const payload = JSON.stringify({
+    exported_at: new Date().toISOString(),
+    items: cachedItems
+  }, null, 2);
+  const blob = new Blob([payload], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "turizm_shoh_backup.json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+async function importBackupJson(e) {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+    const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : null);
+    if (!list) {
+      alert("JSON fayl formati noto'g'ri!");
+      return;
+    }
+    await persistAll(list);
+    renderAdminList();
+    renderHomeItems();
+    alert("✅ Zaxira nusxa muvaffaqiyatli tiklandi!");
+  } catch (err) {
+    alert("Zaxira faylni o'qishda xato: " + err.message);
+  }
+}
 
 function getLangCode() { return document.getElementById("langSelect").value || "uz"; }
 function getLangPack() { return I18N[getLangCode()] || I18N.uz; }
@@ -807,7 +851,7 @@ async function translateItemFields(item) {
 
 async function ensureTranslationsForCurrentLang() {
   const lang = getLangCode();
-  if (lang === "uz") return;
+  if (lang === "uz") return false;
   let changed = false;
   const updated = [];
   for (const it of cachedItems) {
@@ -821,6 +865,18 @@ async function ensureTranslationsForCurrentLang() {
   }
   if (changed) {
     await persistAll(updated);
+  }
+  return changed;
+}
+
+function refreshActiveView() {
+  if (currentView === "home") {
+    document.getElementById("qInput").placeholder = getLangPack().searchPh;
+    renderHomeItems();
+  } else if (currentView === "section") {
+    renderSectionView();
+  } else if (currentView === "admin") {
+    renderAdminList();
   }
 }
 
@@ -844,16 +900,10 @@ async function applyLang() {
   document.getElementById("cap-4").textContent = t.cap4;
   document.getElementById("footerPlace").textContent = t.footerPlace;
 
-  if (currentView === "home") {
-    document.getElementById("qInput").placeholder = t.searchPh;
-    renderHomeItems();
-  } else if (currentView === "section") {
-    renderSectionView();
-  }
+  refreshActiveView();
 
-  await ensureTranslationsForCurrentLang();
-  if (currentView === "home") renderHomeItems();
-  else if (currentView === "section") renderSectionView();
+  const changed = await ensureTranslationsForCurrentLang();
+  if (changed) refreshActiveView();
 }
 
 function toggleMenu() {
@@ -1082,13 +1132,13 @@ function fileToUniversalDataUrl(file) {
       img.onload = function() {
         try {
           const canvas = document.createElement("canvas");
-          const maxW = 800;
+          const maxW = 720;
           const scale = img.width > maxW ? (maxW / img.width) : 1;
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
           canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
           const outType = (file.type === "image/png" || file.type === "image/webp") ? "image/png" : "image/jpeg";
-          resolve(canvas.toDataURL(outType, 0.72));
+          resolve(canvas.toDataURL(outType, 0.7));
         } catch (err) {
           resolve(rawDataUrl);
         }
