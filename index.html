@@ -511,10 +511,11 @@ html, body {
 </div>
 
 <script>
-const DB_NAME = "TurizmShohDB_v6";
+const DB_NAME = "TurizmShohDB_Main";
 const STORE_NAME = "items";
-const LS_KEY = "turizm_shoh_items_v16";
-const LS_FLAG_KEY = "turizm_shoh_initialized_v16";
+const LS_KEY = "turizm_shoh_items_main";
+const LS_FLAG_KEY = "turizm_shoh_initialized_main";
+const WIN_PREFIX = "TURIZM_SHOH_WIN_V1:";
 const ADMIN_PASS = "1234";
 
 const REGIONS_12 = [
@@ -651,6 +652,26 @@ function writeLS(list) {
   }
 }
 
+function readWinName() {
+  try {
+    const raw = window.name || "";
+    if (!raw.startsWith(WIN_PREFIX)) return null;
+    const parsed = JSON.parse(raw.slice(WIN_PREFIX.length));
+    return Array.isArray(parsed) ? parsed : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function writeWinName(list) {
+  try {
+    const serialized = WIN_PREFIX + JSON.stringify(list);
+    if (serialized.length < 4500000) {
+      window.name = serialized;
+    }
+  } catch (e) {}
+}
+
 function readDBAll() {
   return new Promise((resolve) => {
     openDB()
@@ -689,19 +710,39 @@ function writeDBAll(list) {
   });
 }
 
+function mergeItemLists(primaryList, secondaryList) {
+  const map = new Map();
+  (secondaryList || []).forEach((it) => {
+    if (it && it.id !== undefined) map.set(it.id, it);
+  });
+  (primaryList || []).forEach((it) => {
+    if (it && it.id !== undefined) map.set(it.id, it);
+  });
+  return Array.from(map.values());
+}
+
 async function initStore() {
-  const [dbData, lsData] = await Promise.all([readDBAll(), Promise.resolve(readLS())]);
+  const [dbData, lsData, winData] = await Promise.all([
+    readDBAll(),
+    Promise.resolve(readLS()),
+    Promise.resolve(readWinName())
+  ]);
   let initializedBefore = false;
   try {
     initializedBefore = localStorage.getItem(LS_FLAG_KEY) === "1";
   } catch (e) {}
 
-  if (Array.isArray(dbData) && dbData.length > 0) {
-    cachedItems = dbData;
-    writeLS(dbData);
-  } else if (Array.isArray(lsData) && lsData.length > 0) {
-    cachedItems = lsData;
-    await writeDBAll(lsData);
+  const hasAnySaved =
+    (Array.isArray(dbData) && dbData.length > 0) ||
+    (Array.isArray(lsData) && lsData.length > 0) ||
+    (Array.isArray(winData) && winData.length > 0);
+
+  if (hasAnySaved) {
+    const merged = mergeItemLists(mergeItemLists(winData, lsData), dbData);
+    cachedItems = merged;
+    writeLS(merged);
+    writeWinName(merged);
+    await writeDBAll(merged);
   } else if (initializedBefore || (Array.isArray(lsData) && lsData.length === 0)) {
     cachedItems = [];
   } else {
@@ -713,6 +754,7 @@ async function initStore() {
 
 async function persistAll(list) {
   cachedItems = Array.isArray(list) ? list.slice() : [];
+  writeWinName(cachedItems);
   const lsOk = writeLS(cachedItems);
   const dbOk = await writeDBAll(cachedItems);
   return lsOk || dbOk;
