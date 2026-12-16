@@ -369,13 +369,6 @@ html, body {
 <div class="show-caption" id="cap-4">Hunarmandchilik — Shahrisabz</div>
 </div>
 </div>
-
-<h4 class="reg-carousel-title" id="homeRegTitle">12 viloyat bo'yicha kiritilgan ma'lumotlar va obidalar</h4>
-<div class="reg-carousel" id="homeRegionCarousel"></div>
-<div class="sec-list-bar">
-<h3 id="homeSelectedRegHeading">Barcha viloyatlar (12 viloyat)</h3>
-</div>
-<div id="homeItemsContent"></div>
 </div>
 
 <div id="sectionView" style="display:none;">
@@ -578,15 +571,14 @@ const SECTION_TR = {
 };
 
 const I18N = {
-  uz: { searchPh: "Qidiruv...", welcome: "O'zbekistonga xush kelibiz!", menu: "Menyu", obidalar: "Tarixiy Obidalar", mehmonxonalar: "Mehmonxonalar", kafe: "Kafe va Restoranlar", transport: "Transport Bo'limi", muzeylar: "Muzeylar", hunarmandchilik: "Hunarmandchilik", adminPanel: "🔐 Admin Panel", backBtn: "← Orqaga", regionsCount: "12 viloyat", countUnit: "ta", cap1: "Oqsaroy va Amir Temur haykali — Shahrisabz", cap2: "O'zbekiston xaritasi", cap3: "Muzeylar — Shahrisabz", cap4: "Hunarmandchilik — Shahrisabz", footerPlace: "Qashqadaryo viloyati Shahrisabz", mapBtn: "📍 Lakatsiya (Xarita)", pricePrefix: "Narx: ", negotiable: "Kelishiladi", allRegions: "Barcha viloyatlar (12 viloyat)", homeRegTitle: "12 viloyat bo'yicha kiritilgan ma'lumotlar va obidalar", emptyTitle: (w) => `Hozircha ${w} kiritilmagan`, emptySub: (w) => `Ushbu viloyat bo'yicha ${w} ro'yxati bo'sh` },
-  ru: { searchPh: "Поиск...", welcome: "Добро пожаловать в Узбекистан!", menu: "Меню", obidalar: "Исторические памятники", mehmonxonalar: "Гостиницы", kafe: "Кафе и рестораны", transport: "Транспортный отдел", muzeylar: "Музеи", hunarmandchilik: "Ремесленничество", adminPanel: "🔐 Панель администратора", backBtn: "← Назад", regionsCount: "12 областей", countUnit: "шт.", cap1: "Оксарой и памятник Амира Темура — Шахрисабз", cap2: "Карта Узбекистана", cap3: "Музеи — Шахрисабз", cap4: "Ремесленничество — Шахрисабз", footerPlace: "Кашкадарьинская область, Шахрисабз", mapBtn: "📍 Локация (Карта)", pricePrefix: "Цена: ", negotiable: "Договорная", allRegions: "Все области (12 областей)", homeRegTitle: "Добавленные объекты и памятники по 12 областям", emptyTitle: (w) => `Пока нет добавленных ${w}`, emptySub: (w) => `Список ${w} по этому региону пуст` },
-  en: { searchPh: "Search...", welcome: "Welcome to Uzbekistan!", menu: "Menu", obidalar: "Historical Monuments", mehmonxonalar: "Hotels", kafe: "Cafes & Restaurants", transport: "Transport Section", muzeylar: "Museums", hunarmandchilik: "Crafts", adminPanel: "🔐 Admin Panel", backBtn: "← Back", regionsCount: "12 regions", countUnit: "", cap1: "Oqsaroy & Amir Temur Monument — Shahrisabz", cap2: "Map of Uzbekistan", cap3: "Museums — Shahrisabz", cap4: "Crafts — Shahrisabz", footerPlace: "Kashkadarya Region, Shahrisabz", mapBtn: "📍 Location (Map)", pricePrefix: "Price: ", negotiable: "Negotiable", allRegions: "All Regions (12 regions)", homeRegTitle: "Added places & monuments across 12 regions", emptyTitle: (w) => `No ${w} added yet`, emptySub: (w) => `The list of ${w} for this region is empty` }
+  uz: { searchPh: "Qidiruv...", welcome: "O'zbekistonga xush kelibiz!", menu: "Menyu", obidalar: "Tarixiy Obidalar", mehmonxonalar: "Mehmonxonalar", kafe: "Kafe va Restoranlar", transport: "Transport Bo'limi", muzeylar: "Muzeylar", hunarmandchilik: "Hunarmandchilik", adminPanel: "🔐 Admin Panel", backBtn: "← Orqaga", regionsCount: "12 viloyat", countUnit: "ta", cap1: "Oqsaroy va Amir Temur haykali — Shahrisabz", cap2: "O'zbekiston xaritasi", cap3: "Muzeylar — Shahrisabz", cap4: "Hunarmandchilik — Shahrisabz", footerPlace: "Qashqadaryo viloyati Shahrisabz", mapBtn: "📍 Lakatsiya (Xarita)", pricePrefix: "Narx: ", negotiable: "Kelishiladi", emptyTitle: (w) => `Hozircha ${w} kiritilmagan`, emptySub: (w) => `Ushbu viloyat bo'yicha ${w} ro'yxati bo'sh` },
+  ru: { searchPh: "Поиск...", welcome: "Добро пожаловать в Узбекистан!", menu: "Меню", obidalar: "Исторические памятники", mehmonxonalar: "Гостиницы", kafe: "Кафе и рестораны", transport: "Транспортный отдел", muzeylar: "Музеи", hunarmandchilik: "Ремесленничество", adminPanel: "🔐 Панель администратора", backBtn: "← Назад", regionsCount: "12 областей", countUnit: "шт.", cap1: "Оксарой и памятник Амира Темура — Шахрисабз", cap2: "Карта Узбекистана", cap3: "Музеи — Шахрисабз", cap4: "Ремесленничество — Шахрисабз", footerPlace: "Кашкадарьинская область, Шахрисабз", mapBtn: "📍 Локация (Карта)", pricePrefix: "Цена: ", negotiable: "Договорная", emptyTitle: (w) => `Пока нет добавленных ${w}`, emptySub: (w) => `Список ${w} по этому региону пуст` },
+  en: { searchPh: "Search...", welcome: "Welcome to Uzbekistan!", menu: "Menu", obidalar: "Historical Monuments", mehmonxonalar: "Hotels", kafe: "Cafes & Restaurants", transport: "Transport Section", muzeylar: "Museums", hunarmandchilik: "Crafts", adminPanel: "🔐 Admin Panel", backBtn: "← Back", regionsCount: "12 regions", countUnit: "", cap1: "Oqsaroy & Amir Temur Monument — Shahrisabz", cap2: "Map of Uzbekistan", cap3: "Museums — Shahrisabz", cap4: "Crafts — Shahrisabz", footerPlace: "Kashkadarya Region, Shahrisabz", mapBtn: "📍 Location (Map)", pricePrefix: "Price: ", negotiable: "Negotiable", emptyTitle: (w) => `No ${w} added yet`, emptySub: (w) => `The list of ${w} for this region is empty` }
 };
 
 let currentView = "home";
 let currentSection = "";
 let selectedRegion = "Qashqadaryo viloyati";
-let homeSelectedRegion = "ALL";
 let pendingImages = [];
 const slideIndexMap = {};
 
@@ -629,7 +621,6 @@ function mergeItemLists(primaryList, secondaryList) {
   return Array.from(map.values());
 }
 
-// Sahifa ochilishi bilanoq sinxron xotiradan darhol o'qish
 let cachedItems = mergeItemLists(readWinName(), readLS());
 
 function openDB() {
@@ -791,7 +782,7 @@ async function importBackupJson(e) {
     }
     await persistAll(list);
     renderAdminList();
-    renderHomeItems();
+    if (currentView === "section") renderSectionView();
     alert("✅ Zaxira nusxa muvaffaqiyatli tiklandi!");
   } catch (err) {
     alert("Zaxira faylni o'qishda xato: " + err.message);
@@ -918,7 +909,6 @@ async function ensureTranslationsForCurrentLang() {
 function refreshActiveView() {
   if (currentView === "home") {
     document.getElementById("qInput").placeholder = getLangPack().searchPh;
-    renderHomeItems();
   } else if (currentView === "section") {
     renderSectionView();
   } else if (currentView === "admin") {
@@ -937,7 +927,6 @@ async function applyLang() {
   document.getElementById("cat-transport").textContent = t.transport;
   document.getElementById("cat-muzeylar").textContent = t.muzeylar;
   document.getElementById("cat-hunarmandchilik").textContent = t.hunarmandchilik;
-  document.getElementById("homeRegTitle").textContent = t.homeRegTitle;
   document.getElementById("adminMenuBtn").textContent = t.adminPanel;
   document.querySelector("#sectionView .back-pill").textContent = t.backBtn;
   document.getElementById("cap-1").textContent = t.cap1;
@@ -988,7 +977,6 @@ function goHome() {
   document.getElementById("qInput").value = "";
   document.getElementById("qInput").placeholder = getLangPack().searchPh;
   switchView("home");
-  renderHomeItems();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -1001,9 +989,32 @@ function normalizeMapUrl(v) {
 }
 
 function selectRegionCard(regName) { selectedRegion = regName; renderSectionView(); }
-function selectHomeRegion(regName) { homeSelectedRegion = regName; renderHomeItems(); }
-function onSearchSubmit() { if (currentView === "section") renderSectionView(); else renderHomeItems(); }
-function onSearchLive() { if (currentView === "section") renderSectionView(); else renderHomeItems(); }
+
+function runTopSearch() {
+  const q = document.getElementById("qInput").value.trim().toLowerCase();
+  if (!q) {
+    if (currentView === "section") renderSectionView();
+    return;
+  }
+  const match = cachedItems.find(it =>
+    trItem(it, "name").toLowerCase().includes(q) ||
+    trItem(it, "info").toLowerCase().includes(q) ||
+    trRegion(it.region).toLowerCase().includes(q) ||
+    it.name.toLowerCase().includes(q) ||
+    it.info.toLowerCase().includes(q)
+  );
+  if (match) {
+    currentSection = match.section;
+    selectedRegion = match.region;
+    switchView("section");
+    renderSectionView();
+  } else if (currentView === "section") {
+    renderSectionView();
+  }
+}
+
+function onSearchSubmit() { runTopSearch(); }
+function onSearchLive() { if (currentView === "section") renderSectionView(); }
 
 function stepSlide(itemId, delta) {
   const it = cachedItems.find(x => x.id === itemId);
@@ -1057,55 +1068,6 @@ ${mapHref ? `<a class="map-link" href="${mapHref}" target="_blank" rel="noopener
 </div>
 </div>`;
   }).join("") + `</div>`;
-}
-
-function renderHomeItems() {
-  const allItems = cachedItems;
-  const q = document.getElementById("qInput").value.trim().toLowerCase();
-  const t = getLangPack();
-
-  const homeCarouselEl = document.getElementById("homeRegionCarousel");
-  const allChip = `
-<button type="button" class="reg-chip ${homeSelectedRegion === "ALL" ? "active" : ""}" onclick="selectHomeRegion('ALL')">
-<img src="images/xarita.jpg" alt="" onerror="this.style.display='none'">
-<div class="reg-chip-text">${t.allRegions}<span class="reg-chip-count">(${allItems.length} ${t.countUnit})</span></div>
-</button>`;
-
-  homeCarouselEl.innerHTML = allChip + REGIONS_12.map(r => {
-    const count = allItems.filter(it => it.region === r.name).length;
-    const isAct = (r.name === homeSelectedRegion) ? "active" : "";
-    return `
-<button type="button" class="reg-chip ${isAct}" onclick="selectHomeRegion('${r.name.replace(/'/g, "\\'")}')">
-<img src="${r.thumb}" alt="" data-fb="${r.fb}" onerror="if(this.src.indexOf(this.dataset.fb)===-1){this.src=this.dataset.fb;}">
-<div class="reg-chip-text">${trRegion(r.name)}<span class="reg-chip-count">(${count} ${t.countUnit})</span></div>
-</button>`;
-  }).join("");
-
-  document.getElementById("homeSelectedRegHeading").textContent =
-    homeSelectedRegion === "ALL" ? t.allRegions : trRegion(homeSelectedRegion);
-
-  const filtered = allItems.filter(it => {
-    const okReg = (homeSelectedRegion === "ALL") || (it.region === homeSelectedRegion);
-    const okQ = !q ||
-      trItem(it, "name").toLowerCase().includes(q) ||
-      trItem(it, "info").toLowerCase().includes(q) ||
-      trRegion(it.region).toLowerCase().includes(q) ||
-      it.name.toLowerCase().includes(q) ||
-      it.info.toLowerCase().includes(q);
-    return okReg && okQ;
-  }).sort((a, b) => b.id - a.id);
-
-  const homeContentEl = document.getElementById("homeItemsContent");
-  if (!filtered.length) {
-    homeContentEl.innerHTML = `
-<div class="empty-card">
-<div class="empty-ico">🏛️</div>
-<p class="empty-title">${t.emptyTitle("ma'lumotlar")}</p>
-<p class="empty-sub">${t.emptySub("ma'lumotlar")}</p>
-</div>`;
-    return;
-  }
-  homeContentEl.innerHTML = buildCardsHtml(filtered, true);
 }
 
 function renderSectionView() {
@@ -1267,7 +1229,6 @@ async function addAdminItem(e) {
     location_url: document.getElementById("itemMap").value.trim()
   };
 
-  // Avval darhol xotiraga saqlaymiz (sahifa yangilansa ham yo'qolmasligi uchun)
   const immediateList = cachedItems.slice();
   immediateList.push(baseItem);
   await persistAll(immediateList);
@@ -1276,13 +1237,11 @@ async function addAdminItem(e) {
   const finalList = cachedItems.map(x => x.id === baseItem.id ? translatedItem : x);
   await persistAll(finalList);
 
-  homeSelectedRegion = reg;
   selectedRegion = reg;
   e.target.reset();
   pendingImages = [];
   renderPendingPreviews();
   renderAdminList();
-  renderHomeItems();
   btn.disabled = false;
   statusEl.textContent = "✅ Brauzer xotirasiga doimiy saqlandi va RU/EN tillariga tarjima qilindi!";
 }
@@ -1291,14 +1250,14 @@ async function deleteAdminItem(id) {
   const nextList = cachedItems.filter(it => it.id !== id);
   await persistAll(nextList);
   renderAdminList();
-  renderHomeItems();
+  if (currentView === "section") renderSectionView();
 }
 
 async function clearAllItems() {
   if (confirm("Barcha kiritilgan obyektlar o'chirilsinmi?")) {
     await persistAll([]);
     renderAdminList();
-    renderHomeItems();
+    if (currentView === "section") renderSectionView();
   }
 }
 
@@ -1333,7 +1292,6 @@ window.addEventListener("beforeunload", () => {
   writeLS(cachedItems);
 });
 
-renderHomeItems();
 initStore().then(() => applyLang());
 </script>
 </body>
