@@ -409,7 +409,7 @@ html, body {
 <button type="button" class="btn btn-blue" onclick="exportBackupJson()">📥 Zaxira yuklash</button>
 <button type="button" class="btn btn-gray" onclick="document.getElementById('importBackupFile').click()">📤 Zaxiradan tiklash</button>
 <input type="file" id="importBackupFile" accept="application/json,.json" style="display:none;" onchange="importBackupJson(event)">
-<button type="button" class="btn btn-gray" onclick="resetDefaults()">Standart ro'yxatni tiklash</button>
+<button type="button" class="btn btn-gray" onclick="clearAllItems()">Ro'yxatni tozalash</button>
 </div>
 </div>
 
@@ -551,16 +551,7 @@ const SECTION_META = {
   hunarmandchilik: { title: "Hunarmandchilik", tagline: "Milliy kashtachilik, kulolchilik va usta hunarmandlar", carouselTitle: "Viloyatlar bo'yicha hunarmandchilik", plural: "hunarmandchilik ustaxonalari", emptyWord: "hunarmandchilik obyektlari", defaultFallback: "images/hunarmand.jpg", icon: "🏺" }
 };
 
-const DEFAULT_ITEMS = [
-  { id: 1, section: "obidalar", region: "Qashqadaryo viloyati", name: "Oqsaroy va Amir Temur haykali — Shahrisabz", name_ru: "Оксарой и памятник Амира Темура — Шахрисабз", name_en: "Oqsaroy & Amir Temur Monument — Shahrisabz", info: "Shahrisabz shahri — Amir Temur davri me'moriy yodgorligi", info_ru: "Город Шахрисабз — архитектурный памятник эпохи Амира Темура", info_en: "Shahrisabz city — architectural monument of the Amir Temur era", price: "", price_ru: "", price_en: "", images: ["images/oqsoroy.jpg"], image: "images/oqsoroy.jpg", fallback: "images/oqsoroy.jpg", location_url: "https://maps.google.com/?q=39.0566,66.8289" },
-  { id: 2, section: "obidalar", region: "Qashqadaryo viloyati", name: "Dorut Tilovat majmuasi", name_ru: "Мемориальный комплекс Дорут Тиловат", name_en: "Dorut Tilovat Memorial Complex", info: "Shahrisabz shahri — Ko'k gumbaz va tarixiy maqbaralar majmuasi", info_ru: "Город Шахрисабз — мечеть Кок-Гумбаз и комплекс исторических мавзолеев", info_en: "Shahrisabz city — Kok Gumbaz Mosque and historical mausoleum complex", price: "", price_ru: "", price_en: "", images: ["images/dorut_tilovat.jpg"], image: "images/dorut_tilovat.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=39.0512,66.8261" },
-  { id: 3, section: "obidalar", region: "Buxoro viloyati", name: "Buxoro Arki (Ark qal'asi)", name_ru: "Крепость Арк в Бухаре", name_en: "Ark Fortress of Bukhara", info: "Buxoro shahri — qadimiy Ark qal'asi va hukmdorlar qarorgohi", info_ru: "Город Бухара — древняя цитадель Арк и резиденция правителей", info_en: "Bukhara city — ancient Ark citadel and royal residence", price: "", price_ru: "", price_en: "", images: ["https://upload.wikimedia.org/wikipedia/commons/6/69/Ark_of_Bukhara_2023.9.jpg"], image: "https://upload.wikimedia.org/wikipedia/commons/6/69/Ark_of_Bukhara_2023.9.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=39.7778,64.4106" },
-  { id: 4, section: "mehmonxonalar", region: "Qashqadaryo viloyati", name: "Shahrisabz Boutique Hotel", name_ru: "Бутик-отель Шахрисабз", name_en: "Shahrisabz Boutique Hotel", info: "Shahrisabz markazi — qulay mehmonxona xizmatlari", info_ru: "Центр Шахрисабза — комфортабельные гостиничные услуги", info_en: "Center of Shahrisabz — comfortable boutique hotel services", price: "250 000 so'mdan", price_ru: "от 250 000 сум", price_en: "from 250,000 UZS", images: ["images/mehmonxona.jpg"], image: "images/mehmonxona.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+Boutique+Hotel" },
-  { id: 5, section: "kafe", region: "Qashqadaryo viloyati", name: "Hisor Milliy Taomlari", name_ru: "Ресторан национальной кухни «Хисор»", name_en: "Hisor National Cuisine Restaurant", info: "Shahrisabz — an'anaviy milliy taomlar va restoran", info_ru: "Шахрисабз — традиционные национальные блюда и ресторан", info_en: "Shahrisabz — traditional national dishes and restaurant", price: "", price_ru: "", price_en: "", images: ["images/kafe.jpg"], image: "images/kafe.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+milliy+taomlar" },
-  { id: 6, section: "transport", region: "Qashqadaryo viloyati", name: "Shahrisabz — Qarshi / Samarqand qatnovi", name_ru: "Маршрут Шахрисабз — Карши / Самарканд", name_en: "Shahrisabz — Karshi / Samarkand Route", info: "Shaharlararo transport va sayohat yo'nalishlari", info_ru: "Междугородний транспорт и туристические маршруты", info_en: "Intercity transport and tourist travel routes", price: "25 000 so'mdan", price_ru: "от 25 000 сум", price_en: "from 25,000 UZS", images: ["images/xarita.jpg"], image: "images/xarita.jpg", fallback: "images/xarita.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+avtovokzal" },
-  { id: 7, section: "muzeylar", region: "Qashqadaryo viloyati", name: "Muzeylar — Shahrisabz", name_ru: "Музеи — Шахрисабз", name_en: "Museums — Shahrisabz", info: "Tarix va madaniyat muzeyi eksponatlari", info_ru: "Экспонаты музея истории и материальной культуры", info_en: "Exhibits of the Museum of History and Material Culture", price: "", price_ru: "", price_en: "", images: ["images/muzey.jpg"], image: "images/muzey.jpg", fallback: "images/muzey.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+muzeyi" },
-  { id: 8, section: "hunarmandchilik", region: "Qashqadaryo viloyati", name: "Hunarmandchilik — Shahrisabz", name_ru: "Ремесленничество — Шахрисабз", name_en: "Crafts — Shahrisabz", info: "Milliy kashtachilik, yog'och o'ymakorligi va kulolchilik", info_ru: "Национальная вышивка, резьба по дереву и гончарное дело", info_en: "National embroidery, woodcarving and traditional pottery", price: "", price_ru: "", price_en: "", images: ["images/hunarmand.jpg"], image: "images/hunarmand.jpg", fallback: "images/hunarmand.jpg", location_url: "https://maps.google.com/?q=Shahrisabz+hunarmandchilik" }
-];
+const DEFAULT_ITEMS = [];
 
 const REGION_TR = {
   "Samarqand viloyati": { ru: "Самаркандская область", en: "Samarkand Region" },
@@ -596,9 +587,50 @@ let currentView = "home";
 let currentSection = "";
 let selectedRegion = "Qashqadaryo viloyati";
 let homeSelectedRegion = "ALL";
-let cachedItems = [];
 let pendingImages = [];
 const slideIndexMap = {};
+
+function readLS() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw === null) return null;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function readWinName() {
+  try {
+    const raw = window.name || "";
+    if (!raw.startsWith(WIN_PREFIX)) return null;
+    const parsed = JSON.parse(raw.slice(WIN_PREFIX.length));
+    return Array.isArray(parsed) ? parsed : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function mergeItemLists(primaryList, secondaryList) {
+  const map = new Map();
+  (secondaryList || []).forEach((it) => {
+    if (it && it.id !== undefined) map.set(it.id, Object.assign({}, it));
+  });
+  (primaryList || []).forEach((it) => {
+    if (it && it.id !== undefined) {
+      const prev = map.get(it.id);
+      const prevImgs = Array.isArray(prev && prev.images) ? prev.images.filter(Boolean) : [];
+      const curImgs = Array.isArray(it.images) ? it.images.filter(Boolean) : [];
+      const bestImgs = curImgs.length ? curImgs : prevImgs;
+      map.set(it.id, Object.assign({}, prev || {}, it, bestImgs.length ? { images: bestImgs, image: bestImgs[0] } : {}));
+    }
+  });
+  return Array.from(map.values());
+}
+
+// Sahifa ochilishi bilanoq sinxron xotiradan darhol o'qish
+let cachedItems = mergeItemLists(readWinName(), readLS());
 
 function openDB() {
   return new Promise((resolve, reject) => {
@@ -618,21 +650,10 @@ function openDB() {
   });
 }
 
-function readLS() {
-  try {
-    const raw = localStorage.getItem(LS_KEY);
-    if (raw === null) return null;
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : null;
-  } catch (e) {
-    return null;
-  }
-}
-
 function writeLS(list) {
   try {
-    localStorage.setItem(LS_KEY, JSON.stringify(list));
     localStorage.setItem(LS_FLAG_KEY, "1");
+    localStorage.setItem(LS_KEY, JSON.stringify(list));
     return true;
   } catch (e) {
     try {
@@ -644,7 +665,6 @@ function writeLS(list) {
         return copy;
       });
       localStorage.setItem(LS_KEY, JSON.stringify(lightList));
-      localStorage.setItem(LS_FLAG_KEY, "1");
       return true;
     } catch (err) {
       return false;
@@ -652,21 +672,10 @@ function writeLS(list) {
   }
 }
 
-function readWinName() {
-  try {
-    const raw = window.name || "";
-    if (!raw.startsWith(WIN_PREFIX)) return null;
-    const parsed = JSON.parse(raw.slice(WIN_PREFIX.length));
-    return Array.isArray(parsed) ? parsed : null;
-  } catch (e) {
-    return null;
-  }
-}
-
 function writeWinName(list) {
   try {
     const serialized = WIN_PREFIX + JSON.stringify(list);
-    if (serialized.length < 4500000) {
+    if (serialized.length < 4800000) {
       window.name = serialized;
     }
   } catch (e) {}
@@ -710,23 +719,13 @@ function writeDBAll(list) {
   });
 }
 
-function mergeItemLists(primaryList, secondaryList) {
-  const map = new Map();
-  (secondaryList || []).forEach((it) => {
-    if (it && it.id !== undefined) map.set(it.id, it);
-  });
-  (primaryList || []).forEach((it) => {
-    if (it && it.id !== undefined) map.set(it.id, it);
-  });
-  return Array.from(map.values());
-}
-
 async function initStore() {
-  const [dbData, lsData, winData] = await Promise.all([
-    readDBAll(),
-    Promise.resolve(readLS()),
-    Promise.resolve(readWinName())
-  ]);
+  const syncMerged = mergeItemLists(readWinName(), readLS());
+  if (syncMerged.length > 0) {
+    cachedItems = syncMerged;
+  }
+
+  const dbData = await readDBAll();
   let initializedBefore = false;
   try {
     initializedBefore = localStorage.getItem(LS_FLAG_KEY) === "1";
@@ -734,17 +733,19 @@ async function initStore() {
 
   const hasAnySaved =
     (Array.isArray(dbData) && dbData.length > 0) ||
-    (Array.isArray(lsData) && lsData.length > 0) ||
-    (Array.isArray(winData) && winData.length > 0);
+    syncMerged.length > 0;
 
   if (hasAnySaved) {
-    const merged = mergeItemLists(mergeItemLists(winData, lsData), dbData);
+    const merged = mergeItemLists(syncMerged, dbData);
     cachedItems = merged;
     writeLS(merged);
     writeWinName(merged);
     await writeDBAll(merged);
-  } else if (initializedBefore || (Array.isArray(lsData) && lsData.length === 0)) {
+  } else if (initializedBefore || Array.isArray(dbData)) {
     cachedItems = [];
+    writeLS([]);
+    writeWinName([]);
+    await writeDBAll([]);
   } else {
     cachedItems = DEFAULT_ITEMS.slice();
     await persistAll(cachedItems);
@@ -859,8 +860,11 @@ async function autoTranslateUzTo(text, targetLang) {
   const clean = String(text || "").trim();
   if (!clean) return "";
   try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 3500);
     const url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(clean) + "&langpair=uz|" + encodeURIComponent(targetLang);
-    const resp = await fetch(url);
+    const resp = await fetch(url, { signal: ctrl.signal });
+    clearTimeout(timer);
     if (resp.ok) {
       const data = await resp.json();
       const translated = data && data.responseData && data.responseData.translatedText;
@@ -1174,13 +1178,12 @@ function fileToUniversalDataUrl(file) {
       img.onload = function() {
         try {
           const canvas = document.createElement("canvas");
-          const maxW = 720;
+          const maxW = 640;
           const scale = img.width > maxW ? (maxW / img.width) : 1;
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
           canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          const outType = (file.type === "image/png" || file.type === "image/webp") ? "image/png" : "image/jpeg";
-          resolve(canvas.toDataURL(outType, 0.7));
+          resolve(canvas.toDataURL("image/jpeg", 0.65));
         } catch (err) {
           resolve(rawDataUrl);
         }
@@ -1244,14 +1247,14 @@ async function addAdminItem(e) {
   const btn = document.getElementById("saveItemBtn");
   const statusEl = document.getElementById("adminStatusNote");
   btn.disabled = true;
-  statusEl.textContent = "⏳ Rus va ingliz tillariga avtomatik tarjima qilinib, xotiraga saqlanmoqda...";
+  statusEl.textContent = "⏳ Xotiraga saqlanmoqda va RU/EN tillariga tarjima qilinmoqda...";
 
   const sec = document.getElementById("secSelect").value;
   const reg = document.getElementById("regSelect").value;
   const fb = SECTION_DEFAULT_IMG[sec] || "images/muzey.jpg";
   const imgs = pendingImages.length ? pendingImages.slice() : [fb];
 
-  const rawItem = {
+  const baseItem = {
     id: Date.now(),
     section: sec,
     region: reg,
@@ -1264,10 +1267,14 @@ async function addAdminItem(e) {
     location_url: document.getElementById("itemMap").value.trim()
   };
 
-  const translatedItem = await translateItemFields(rawItem);
-  const nextList = cachedItems.slice();
-  nextList.push(translatedItem);
-  await persistAll(nextList);
+  // Avval darhol xotiraga saqlaymiz (sahifa yangilansa ham yo'qolmasligi uchun)
+  const immediateList = cachedItems.slice();
+  immediateList.push(baseItem);
+  await persistAll(immediateList);
+
+  const translatedItem = await translateItemFields(baseItem);
+  const finalList = cachedItems.map(x => x.id === baseItem.id ? translatedItem : x);
+  await persistAll(finalList);
 
   homeSelectedRegion = reg;
   selectedRegion = reg;
@@ -1275,20 +1282,23 @@ async function addAdminItem(e) {
   pendingImages = [];
   renderPendingPreviews();
   renderAdminList();
+  renderHomeItems();
   btn.disabled = false;
-  statusEl.textContent = "✅ Xotiraga saqlandi va RU/EN tillariga tarjima qilindi!";
+  statusEl.textContent = "✅ Brauzer xotirasiga doimiy saqlandi va RU/EN tillariga tarjima qilindi!";
 }
 
 async function deleteAdminItem(id) {
   const nextList = cachedItems.filter(it => it.id !== id);
   await persistAll(nextList);
   renderAdminList();
+  renderHomeItems();
 }
 
-async function resetDefaults() {
-  if (confirm("Standart ro'yxat tiklansinmi?")) {
-    await persistAll(DEFAULT_ITEMS.slice());
+async function clearAllItems() {
+  if (confirm("Barcha kiritilgan obyektlar o'chirilsinmi?")) {
+    await persistAll([]);
     renderAdminList();
+    renderHomeItems();
   }
 }
 
@@ -1318,6 +1328,12 @@ function renderAdminList() {
   }).join("");
 }
 
+window.addEventListener("beforeunload", () => {
+  writeWinName(cachedItems);
+  writeLS(cachedItems);
+});
+
+renderHomeItems();
 initStore().then(() => applyLang());
 </script>
 </body>
